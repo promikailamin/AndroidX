@@ -554,8 +554,6 @@ ACTION_VIEW
     <string name="system_settings_title_setting_vibration">Titreşim ayarı</string>
     <string name="title_community">Sosyal Ağ</string>
     <string name="title_compatible_chrome_browser">Chrome Tarayıcı Gerekli</string>
-    <string name="title_discord_community">Discord</string>
-    <string name="title_telegram_community">Telegram</string>
     <string name="title_androidx">AndroidX</string>
     <string name="view_panel_title_layouts">Düzenler</string>
     <string name="view_panel_title_widgets">Widget\'lar</string>

@@ -555,8 +555,6 @@ ACTION_VIEW
     <string name="system_settings_title_setting_vibration">د لړزې تنظیمات</string>
     <string name="title_community">ټولنیزه شبکه</string>
     <string name="title_compatible_chrome_browser">د کروم لټونګر ته اړتیا ده</string>
-    <string name="title_discord_community">ډیسکارډ</string>
-    <string name="title_telegram_community">ټیلیګرام</string>
     <string name="title_androidx">AndroidX</string>
     <string name="view_panel_title_layouts">ډیزاینونه (Layouts)</string>
     <string name="view_panel_title_widgets">ویجټونه</string>

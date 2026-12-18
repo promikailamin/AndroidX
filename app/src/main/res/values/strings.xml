@@ -556,8 +556,6 @@ ACTION_VIEW
     <string name="system_settings_title_setting_vibration">Setting vibration</string>
     <string name="title_community">Social Network</string>
     <string name="title_compatible_chrome_browser">Chrome Browser Required</string>
-    <string name="title_discord_community">Discord</string>
-    <string name="title_telegram_community">Telegram</string>
     <string name="title_androidx">AndroidX</string>
     <string name="view_panel_title_layouts">Layouts</string>
     <string name="view_panel_title_widgets">Widgets</string>
