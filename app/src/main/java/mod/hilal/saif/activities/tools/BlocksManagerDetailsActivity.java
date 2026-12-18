@@ -1,6 +1,6 @@
 package mod.hilal.saif.activities.tools;
 
-import static pro.sketchware.utility.GsonUtils.getGson;
+import static pro.androidx.utility.GsonUtils.getGson;
 
 import android.animation.ObjectAnimator;
 import android.content.Intent;
@@ -41,14 +41,14 @@ import dev.pranav.filepicker.FilePickerCallback;
 import dev.pranav.filepicker.FilePickerDialogFragment;
 import dev.pranav.filepicker.FilePickerOptions;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ActivityBlocksManagerDetailsBinding;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.ActivityBlocksManagerDetailsBinding;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
 
-    private static final String BLOCK_EXPORT_PATH = new File(FileUtil.getExternalStorageDir(), ".sketchware/resources/block/export/").getAbsolutePath();
+    private static final String BLOCK_EXPORT_PATH = new File(FileUtil.getExternalStorageDir(), ".androidx/resources/block/export/").getAbsolutePath();
 
     private final ArrayList<HashMap<String, Object>> filtered_list = new ArrayList<>();
     private final ArrayList<Integer> reference_list = new ArrayList<>();
@@ -115,7 +115,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                 intent.putExtra("pallet", String.valueOf(palette));
                 startActivity(intent);
             } else {
-                SketchwareUtil.toastError(getString(R.string.blocks_manager_invalid_palette_color, palette - 9));
+                AndroidXUtil.toastError(getString(R.string.blocks_manager_invalid_palette_color, palette - 9));
             }
         });
     }
@@ -129,15 +129,15 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
             @Override
             public void onFileSelected(File file) {
                 if (FileUtil.readFile(file.getAbsolutePath()).isEmpty()) {
-                    SketchwareUtil.toastError(getString(R.string.blocks_manager_selected_file_empty));
+                    AndroidXUtil.toastError(getString(R.string.blocks_manager_selected_file_empty));
                 } else if (FileUtil.readFile(file.getAbsolutePath()).equals("[]")) {
-                    SketchwareUtil.toastError(getString(R.string.blocks_manager_selected_file_empty));
+                    AndroidXUtil.toastError(getString(R.string.blocks_manager_selected_file_empty));
                 } else {
                     try {
                         ArrayList<HashMap<String, Object>> readMap = getGson().fromJson(FileUtil.readFile(file.getAbsolutePath()), Helper.TYPE_MAP_LIST);
                         _importBlocks(readMap);
                     } catch (JsonParseException e) {
-                        SketchwareUtil.toastError(getString(R.string.blocks_manager_invalid_json_file));
+                        AndroidXUtil.toastError(getString(R.string.blocks_manager_invalid_json_file));
                     }
                 }
             }
@@ -206,9 +206,9 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                     String safeName = paletteString.replace("\\", "\\\\").replace("/", "\\s");
                     String exportTo = new File(BLOCK_EXPORT_PATH, safeName + ".json").getAbsolutePath();
                     FileUtil.writeFile(exportTo, getGson().toJson(filtered_list));
-                    SketchwareUtil.toast(getString(R.string.blocks_manager_exported_blocks_to, exportTo), Toast.LENGTH_LONG);
+                    AndroidXUtil.toast(getString(R.string.blocks_manager_exported_blocks_to, exportTo), Toast.LENGTH_LONG);
                 } else {
-                    SketchwareUtil.toastError(getString(R.string.blocks_manager_invalid_palette_name, palette - 9));
+                    AndroidXUtil.toastError(getString(R.string.blocks_manager_invalid_palette_name, palette - 9));
                 }
         } else {
                 return false;
@@ -261,7 +261,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                 // fall-through to shared error handling
             }
 
-            SketchwareUtil.showFailedToParseJsonDialog(this, new File(pallet_path), "Custom Block Palettes", v -> _refreshLists());
+            AndroidXUtil.showFailedToParseJsonDialog(this, new File(pallet_path), "Custom Block Palettes", v -> _refreshLists());
             pallet_list = new ArrayList<>();
         }
 
@@ -278,7 +278,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                 // fall-through to shared error handling
             }
 
-            SketchwareUtil.showFailedToParseJsonDialog(this, new File(blocks_path), "Custom Blocks", v -> _refreshLists());
+            AndroidXUtil.showFailedToParseJsonDialog(this, new File(blocks_path), "Custom Blocks", v -> _refreshLists());
             all_blocks_list = new ArrayList<>();
         }
 
@@ -293,7 +293,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                         filtered_list.add(block);
                     }
                 } catch (NumberFormatException e) {
-                    SketchwareUtil.toastError(getString(R.string.blocks_manager_invalid_palette_entry_in_block, i + 1));
+                    AndroidXUtil.toastError(getString(R.string.blocks_manager_invalid_palette_entry_in_block, i + 1));
                 }
             }
         }
@@ -349,7 +349,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                         intent.putExtra("pos", String.valueOf(position));
                         startActivity(intent);
                     } else {
-                        SketchwareUtil.toastError(getString(R.string.blocks_manager_invalid_palette_color, palette - 9));
+                        AndroidXUtil.toastError(getString(R.string.blocks_manager_invalid_palette_color, palette - 9));
                     }
             } else if (itemTitle.equals(getString(R.string.blocks_manager_move_to_palette))) {
                     _changePallette(position);
@@ -375,9 +375,9 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
 
         if (blockName instanceof String) {
             if (((String) blockName).matches("(?s).*_copy[0-9][0-9]")) {
-                block.put("name", ((String) blockName).replaceAll("_copy[0-9][0-9]", "_copy" + SketchwareUtil.getRandom(11, 99)));
+                block.put("name", ((String) blockName).replaceAll("_copy[0-9][0-9]", "_copy" + AndroidXUtil.getRandom(11, 99)));
             } else {
-                block.put("name", blockName + "_copy" + SketchwareUtil.getRandom(11, 99));
+                block.put("name", blockName + "_copy" + AndroidXUtil.getRandom(11, 99));
             }
         }
         all_blocks_list.add(position + 1, block);
@@ -406,7 +406,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
             if (name instanceof String) {
                 paletteNames.add((String) name);
             } else {
-                SketchwareUtil.toastError(getString(R.string.blocks_manager_invalid_custom_block_palette_name, j + 1));
+                AndroidXUtil.toastError(getString(R.string.blocks_manager_invalid_custom_block_palette_name, j + 1));
             }
         }
 
@@ -492,7 +492,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                     names.add((String) blockName);
                     validIndices.add(i);
                 } else {
-                    SketchwareUtil.toastError(getString(R.string.blocks_manager_invalid_import_block_name, i + 1));
+                    AndroidXUtil.toastError(getString(R.string.blocks_manager_invalid_import_block_name, i + 1));
                 }
             }
             MaterialAlertDialogBuilder import_dialog = new MaterialAlertDialogBuilder(this);
@@ -509,23 +509,23 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                         int[] result = appendNonDuplicateBlocks(blocks, toAdd::contains);
                         FileUtil.writeFile(blocks_path, getGson().toJson(all_blocks_list));
                         _refreshLists();
-                        SketchwareUtil.toast(importResultMessage(result));
+                        AndroidXUtil.toast(importResultMessage(result));
                     })
                     .setNegativeButton(R.string.blocks_manager_reverse, (dialog, which) -> {
                         int[] result = appendNonDuplicateBlocks(blocks, i -> validIndices.contains(i) && !toAdd.contains(i));
                         FileUtil.writeFile(blocks_path, getGson().toJson(all_blocks_list));
                         _refreshLists();
-                        SketchwareUtil.toast(importResultMessage(result));
+                        AndroidXUtil.toast(importResultMessage(result));
                     })
                     .setNeutralButton(R.string.blocks_manager_all, (dialog, which) -> {
                         int[] result = appendNonDuplicateBlocks(blocks, validIndices::contains);
                         FileUtil.writeFile(blocks_path, getGson().toJson(all_blocks_list));
                         _refreshLists();
-                        SketchwareUtil.toast(importResultMessage(result));
+                        AndroidXUtil.toast(importResultMessage(result));
                     })
                     .show();
         } catch (Exception e) {
-            SketchwareUtil.toastError(getString(R.string.blocks_manager_error_occurred_bracket, e.getMessage()));
+            AndroidXUtil.toastError(getString(R.string.blocks_manager_error_occurred_bracket, e.getMessage()));
         }
     }
 
@@ -646,14 +646,14 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                         try {
                             color = Color.parseColor((String) blockColor);
                         } catch (IllegalArgumentException e) {
-                            SketchwareUtil.toastError(getString(R.string.blocks_manager_invalid_color_entry_in_block, position + 1));
+                            AndroidXUtil.toastError(getString(R.string.blocks_manager_invalid_color_entry_in_block, position + 1));
                         }
 
                         if (color != -1) {
                             spec.getBackground().setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
                         }
                     } else {
-                        SketchwareUtil.toastError(getString(R.string.blocks_manager_invalid_color_entry_in_block, position + 1));
+                        AndroidXUtil.toastError(getString(R.string.blocks_manager_invalid_color_entry_in_block, position + 1));
                     }
                 } else {
                     HashMap<String, Object> paletteObject = pallet_list.get(palette - 9);
@@ -666,7 +666,7 @@ public class BlocksManagerDetailsActivity extends BaseAppCompatActivity {
                                     PorterDuff.Mode.MULTIPLY
                             ));
                         } catch (IllegalArgumentException e) {
-                            SketchwareUtil.toastError(getString(R.string.blocks_manager_invalid_color_in_custom_block_palette, palette - 8));
+                            AndroidXUtil.toastError(getString(R.string.blocks_manager_invalid_color_in_custom_block_palette, palette - 8));
                         }
                     }
                 }

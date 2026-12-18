@@ -23,9 +23,9 @@ import dev.aldi.sayuti.block.ExtraBlockFile;
 import mod.hey.studios.editor.manage.block.ExtraBlockInfo;
 import mod.hey.studios.editor.manage.block.v2.BlockLoader;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class CustomBlocksManager {
     private final Context context;
@@ -108,7 +108,7 @@ public class CustomBlocksManager {
         }
 
         File customBlocksConfig = new File(Environment.getExternalStorageDirectory(),
-                ".sketchware/data/" + sc_id + "/custom_blocks");
+                ".androidx/data/" + sc_id + "/custom_blocks");
         if (customBlocksConfig.exists()) {
             try {
                 custom_blocks = new Gson().fromJson(
@@ -116,7 +116,7 @@ public class CustomBlocksManager {
                         new TypeToken<ArrayList<ExtraBlockInfo>>() {
                         }.getType());
             } catch (Exception e) {
-                SketchwareUtil.toastError(Helper.getResString(R.string.custom_blocks_failed_to_get_custom_blocks, e.getMessage()));
+                AndroidXUtil.toastError(Helper.getResString(R.string.custom_blocks_failed_to_get_custom_blocks, e.getMessage()));
             }
         }
 
@@ -150,7 +150,7 @@ public class CustomBlocksManager {
     /*public String getCustomBlocksJsonPath() {
         return new File(
             Environment.getExternalStorageDirectory(),
-            ".sketchware/data/" + sc_id + "/custom_blocks")
+            ".androidx/data/" + sc_id + "/custom_blocks")
             .getAbsolutePath();
     }
 
@@ -180,7 +180,7 @@ import a.a.a.eC;
 import a.a.a.jC;
 import mod.hey.studios.editor.manage.block.v2.BlockLoader;
 import mod.hey.studios.editor.manage.block.ExtraBlockInfo;
-import pro.sketchware.utility.FileUtil;
+import pro.androidx.utility.FileUtil;
 import com.google.gson.Gson;
 import java.io.File;
 import android.os.Environment;
@@ -239,7 +239,7 @@ public class CustomBlocksManager {
     
     
     public String getCustomBlocksJsonPath() {
-        return new File(Environment.getExternalStorageDirectory(), ".sketchware/data/"+sc_id+"/custom_blocks").getAbsolutePath();
+        return new File(Environment.getExternalStorageDirectory(), ".androidx/data/"+sc_id+"/custom_blocks").getAbsolutePath();
     }
     
     

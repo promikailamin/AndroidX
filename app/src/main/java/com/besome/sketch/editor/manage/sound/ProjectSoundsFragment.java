@@ -39,12 +39,12 @@ import a.a.a.UiUtils;
 import a.a.a.oB;
 import a.a.a.qA;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrManageSoundListBinding;
-import pro.sketchware.databinding.ManageSoundBinding;
-import pro.sketchware.databinding.ManageSoundListItemBinding;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.FrManageSoundListBinding;
+import pro.androidx.databinding.ManageSoundBinding;
+import pro.androidx.databinding.ManageSoundListItemBinding;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class ProjectSoundsFragment extends qA {
 
@@ -61,7 +61,7 @@ public class ProjectSoundsFragment extends qA {
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
                     sounds.add(result.getData().getParcelableExtra("project_resource"));
-                    SketchwareUtil.toast(Helper.getResString(R.string.design_manager_message_add_complete));
+                    AndroidXUtil.toast(Helper.getResString(R.string.design_manager_message_add_complete));
 
                     if (adapter != null) {
                         adapter.notifyDataSetChanged();
@@ -77,7 +77,7 @@ public class ProjectSoundsFragment extends qA {
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null && adapter != null) {
                     sounds.set(adapter.lastSelectedSound, result.getData().getParcelableExtra("project_resource"));
-                    SketchwareUtil.toast(Helper.getResString(R.string.design_manager_message_edit_complete));
+                    AndroidXUtil.toast(Helper.getResString(R.string.design_manager_message_edit_complete));
                     adapter.notifyDataSetChanged();
                     updateNoSoundsTextVisibility();
                     if (getActivity() instanceof ManageSoundActivity) {
@@ -163,7 +163,7 @@ public class ProjectSoundsFragment extends qA {
 
         actBinding.btnDelete.setOnClickListener(view -> {
             if (sounds.isEmpty()) {
-                SketchwareUtil.toast(Helper.getResString(R.string.common_message_no_item_delete));
+                AndroidXUtil.toast(Helper.getResString(R.string.common_message_no_item_delete));
             } else if (!UiUtils.a() && isSelecting) {
                 for (int i = sounds.size() - 1; i >= 0; i--) {
                     ProjectResourceBean projectResourceBean = sounds.get(i);
@@ -174,7 +174,7 @@ public class ProjectSoundsFragment extends qA {
                 }
                 adapter.notifyDataSetChanged();
                 adapter.stopPlayback();
-                SketchwareUtil.toast(Helper.getResString(R.string.common_message_complete_delete));
+                AndroidXUtil.toast(Helper.getResString(R.string.common_message_complete_delete));
             }
             setSelecting(false);
             updateNoSoundsTextVisibility();
@@ -314,9 +314,9 @@ public class ProjectSoundsFragment extends qA {
                 }
                 unavailableNames.append(name);
             }
-            SketchwareUtil.toast(Helper.getResString(R.string.common_message_name_unavailable) + "\n[" + unavailableNames + "]");
+            AndroidXUtil.toast(Helper.getResString(R.string.common_message_name_unavailable) + "\n[" + unavailableNames + "]");
         } else {
-            SketchwareUtil.toast(Helper.getResString(R.string.design_manager_message_import_complete));
+            AndroidXUtil.toast(Helper.getResString(R.string.design_manager_message_import_complete));
             sounds.addAll(newResources);
             adapter.notifyDataSetChanged();
         }

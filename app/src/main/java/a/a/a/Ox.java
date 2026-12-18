@@ -34,9 +34,9 @@ import java.util.regex.Pattern;
 import dev.aldi.sayuti.editor.injection.AppCompatInjection;
 import mod.agus.jcoderz.beans.ViewBeans;
 import mod.jbk.util.LogUtil;
-import pro.sketchware.managers.inject.InjectRootLayoutManager;
-import pro.sketchware.utility.InjectAttributeHandler;
-import pro.sketchware.xml.XmlBuilder;
+import pro.androidx.managers.inject.InjectRootLayoutManager;
+import pro.androidx.utility.InjectAttributeHandler;
+import pro.androidx.xml.XmlBuilder;
 
 @SuppressLint("RtlHardcoded")
 public class Ox {

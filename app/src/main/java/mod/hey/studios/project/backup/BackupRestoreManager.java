@@ -26,11 +26,11 @@ import dev.pranav.filepicker.FilePickerCallback;
 import dev.pranav.filepicker.FilePickerDialogFragment;
 import dev.pranav.filepicker.FilePickerOptions;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.activities.main.fragments.projects.ProjectsFragment;
-import pro.sketchware.databinding.ProgressMsgBoxBinding;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.activities.main.fragments.projects.ProjectsFragment;
+import pro.androidx.databinding.ProgressMsgBoxBinding;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class BackupRestoreManager {
 
@@ -74,7 +74,7 @@ public class BackupRestoreManager {
         checkboxContainer.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.MATCH_PARENT));
-        int dip = (int) SketchwareUtil.getDip(8);
+        int dip = (int) AndroidXUtil.getDip(8);
         checkboxContainer.setPadding(dip, dip, dip, dip);
 
         CompoundButton.OnCheckedChangeListener listener = (buttonView, isChecked) -> {
@@ -240,9 +240,9 @@ public class BackupRestoreManager {
             dlg.dismiss();
 
             if (bm.getOutFile() != null) {
-                SketchwareUtil.toast(Helper.getResString(R.string.backup_created_to, bm.getOutFile().getAbsolutePath()));
+                AndroidXUtil.toast(Helper.getResString(R.string.backup_created_to, bm.getOutFile().getAbsolutePath()));
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.backup_error_with_message, bm.error), Toast.LENGTH_LONG);
+                AndroidXUtil.toastError(Helper.getResString(R.string.backup_error_with_message, bm.error), Toast.LENGTH_LONG);
             }
         }
     }
@@ -305,12 +305,12 @@ public class BackupRestoreManager {
             dlg.dismiss();
 
             if (!bm.isRestoreSuccess() || error) {
-                SketchwareUtil.toastError(Helper.getResString(R.string.backup_restore_failed, bm.error), Toast.LENGTH_LONG);
+                AndroidXUtil.toastError(Helper.getResString(R.string.backup_restore_failed, bm.error), Toast.LENGTH_LONG);
             } else if (projectsFragment != null) {
                 projectsFragment.refreshProjectsList();
-                SketchwareUtil.toast(Helper.getResString(R.string.common_word_restored_successfully));
+                AndroidXUtil.toast(Helper.getResString(R.string.common_word_restored_successfully));
             } else {
-                SketchwareUtil.toast(Helper.getResString(R.string.backup_restored_successfully_refresh), Toast.LENGTH_LONG);
+                AndroidXUtil.toast(Helper.getResString(R.string.backup_restored_successfully_refresh), Toast.LENGTH_LONG);
             }
 
             if (onComplete != null) {

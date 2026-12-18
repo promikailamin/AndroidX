@@ -1,6 +1,6 @@
 package mod.hilal.saif.activities.tools;
 
-import static pro.sketchware.utility.GsonUtils.getGson;
+import static pro.androidx.utility.GsonUtils.getGson;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
@@ -40,13 +40,13 @@ import java.util.regex.Pattern;
 import a.a.a.Rs;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.lib.PCP;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ActivityBlocksManagerCreatorBinding;
-import pro.sketchware.lib.base.BaseTextWatcher;
-import pro.sketchware.lib.highlighter.SimpleHighlighter;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.PropertiesUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.ActivityBlocksManagerCreatorBinding;
+import pro.androidx.lib.base.BaseTextWatcher;
+import pro.androidx.lib.highlighter.SimpleHighlighter;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.PropertiesUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
 
@@ -193,12 +193,12 @@ public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
         binding.cancel.setOnClickListener(Helper.getBackPressedClickListener(this));
         binding.save.setOnClickListener(v -> {
             if (!PropertiesUtil.isHexColor(Helper.getText(binding.colour))) {
-                SketchwareUtil.showMessage(getApplicationContext(), getString(R.string.blocks_manager_invalid_hex_color));
+                AndroidXUtil.showMessage(getApplicationContext(), getString(R.string.blocks_manager_invalid_hex_color));
                 return;
             }
             Matcher matcher = PARAM_PATTERN.matcher(Helper.getText(binding.spec));
             if (matcher.find()) {
-                SketchwareUtil.showMessage(getApplicationContext(), getString(R.string.blocks_manager_invalid_block_params));
+                AndroidXUtil.showMessage(getApplicationContext(), getString(R.string.blocks_manager_invalid_block_params));
                 return;
             }
             if (Helper.getText(binding.type).isEmpty()) {
@@ -272,9 +272,9 @@ public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
         textView.setPadding(
-                (int) SketchwareUtil.getDip(8),
+                (int) AndroidXUtil.getDip(8),
                 0,
-                (int) SketchwareUtil.getDip(8),
+                (int) AndroidXUtil.getDip(8),
                 0
         );
         textView.setTextColor(MaterialColors.getColor(textView, R.attr.colorPrimary));
@@ -447,14 +447,14 @@ public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
                     if (name instanceof String) {
                         id_detector.add((String) name);
                     } else {
-                        SketchwareUtil.toastError(getString(R.string.blocks_manager_custom_block_invalid_name_in_palette, i));
+                        AndroidXUtil.toastError(getString(R.string.blocks_manager_custom_block_invalid_name_in_palette, i));
                     }
                 }
                 return;
             }
         } catch (JsonParseException e) {
         }
-        SketchwareUtil.showFailedToParseJsonDialog(this, new File(path), "Custom Blocks", v -> getBlockList());
+        AndroidXUtil.showFailedToParseJsonDialog(this, new File(path), "Custom Blocks", v -> getBlockList());
         blocksList = new ArrayList<>();
     }
 
@@ -504,7 +504,7 @@ public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
         tempMap.put("palette", String.valueOf(blockPosition));
         blocksList.add(tempMap);
         FileUtil.writeFile(path, getGson().toJson(blocksList));
-        SketchwareUtil.toast(getString(R.string.common_word_saved));
+        AndroidXUtil.toast(getString(R.string.common_word_saved));
         finish();
     }
 
@@ -529,7 +529,7 @@ public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
         tempMap.put("palette", blocksList.get(position).get("palette"));
         blocksList.add(position, tempMap);
         FileUtil.writeFile(path, getGson().toJson(blocksList));
-        SketchwareUtil.toast(getString(R.string.common_word_saved));
+        AndroidXUtil.toast(getString(R.string.common_word_saved));
         finish();
     }
 
@@ -550,7 +550,7 @@ public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
         tempMap.put("imports", Helper.getText(binding.customImport));
         tempMap.put("code", Helper.getText(binding.code));
         FileUtil.writeFile(path, getGson().toJson(blocksList));
-        SketchwareUtil.toast(getString(R.string.common_word_saved));
+        AndroidXUtil.toast(getString(R.string.common_word_saved));
         finish();
     }
 }

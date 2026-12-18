@@ -20,8 +20,8 @@ import a.a.a.MA;
 import a.a.a.Np;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageFontBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageFontBinding;
 
 public class ManageFontActivity extends BaseAppCompatActivity {
 

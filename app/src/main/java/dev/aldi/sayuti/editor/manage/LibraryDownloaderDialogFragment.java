@@ -36,10 +36,10 @@ import mod.hey.studios.build.BuildSettings;
 import mod.hey.studios.util.Helper;
 import mod.jbk.build.BuiltInLibraries;
 import mod.pranav.dependency.resolver.DependencyResolver;
-import pro.sketchware.R;
-import pro.sketchware.databinding.LibraryDownloaderDialogBinding;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.LibraryDownloaderDialogBinding;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
     private LibraryDownloaderDialogBinding binding;
@@ -224,7 +224,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                     handler.post(() -> {
                         if (!isAdded() || binding == null) return;
                         setDownloadState(false);
-                        SketchwareUtil.showAnErrorOccurredDialog(getActivity(), Helper.getResString(R.string.library_downloader_dependency_not_found, dep));
+                        AndroidXUtil.showAnErrorOccurredDialog(getActivity(), Helper.getResString(R.string.library_downloader_dependency_not_found, dep));
                     });
                 }
 
@@ -253,7 +253,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                     handler.post(() -> {
                         if (!isAdded() || binding == null) return;
                         setDownloadState(false);
-                        SketchwareUtil.showAnErrorOccurredDialog(getActivity(),
+                        AndroidXUtil.showAnErrorOccurredDialog(getActivity(),
                                 Helper.getResString(R.string.library_downloader_failed_to_resolve_dependency, dependencyName, Log.getStackTraceString(error)));
                     });
                 }
@@ -317,7 +317,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                         item.setError(e.getMessage());
                         dependencyAdapter.updateDependency(item);
                         setDownloadState(false);
-                        SketchwareUtil.showAnErrorOccurredDialog(getActivity(),
+                        AndroidXUtil.showAnErrorOccurredDialog(getActivity(),
                                 "Downloading dependency '" + dep + "' failed: " + Log.getStackTraceString(e));
                     });
                 }
@@ -346,7 +346,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                         item.setError(Helper.getResString(R.string.library_downloader_dexing_failed, e.getMessage()));
                         dependencyAdapter.updateDependency(item);
                         setDownloadState(false);
-                        SketchwareUtil.showAnErrorOccurredDialog(getActivity(),
+                        AndroidXUtil.showAnErrorOccurredDialog(getActivity(),
                                 Helper.getResString(R.string.library_downloader_dexing_dependency_failed, dependency, Log.getStackTraceString(e)));
                     });
                 }
@@ -354,7 +354,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                 @Override
                 public void onTaskCompleted(@NonNull List<String> dependencies) {
                     handler.post(() -> {
-                        SketchwareUtil.toast(Helper.getResString(R.string.library_downloader_library_downloaded));
+                        AndroidXUtil.toast(Helper.getResString(R.string.library_downloader_library_downloaded));
                         if (!notAssociatedWithProject) {
                             var fileContent = FileUtil.readFile(localLibFile);
                             var enabledLibs = gson.fromJson(fileContent, Helper.TYPE_MAP_LIST);

@@ -8,8 +8,8 @@ import android.widget.LinearLayout;
 import androidx.annotation.DrawableRes;
 
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.WidgetLayoutBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.WidgetLayoutBinding;
 
 public class BaseWidget extends LinearLayout {
     @DrawableRes

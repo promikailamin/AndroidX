@@ -20,9 +20,9 @@ import com.besome.sketch.editor.manage.view.PresetSettingActivity;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrManageViewListBinding;
-import pro.sketchware.databinding.ManageViewCustomListItemBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.FrManageViewListBinding;
+import pro.androidx.databinding.ManageViewCustomListItemBinding;
 
 public class xw extends qA {
 

@@ -17,18 +17,16 @@ import a.a.a.bB;
 import a.a.a.UiUtils;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ProgramInfoBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.ProgramInfoBinding;
 
 public class ProgramInfoActivity extends BaseAppCompatActivity {
 
     private static final int ITEM_SYSTEM_INFORMATION = 1;
     private static final int ITEM_DOCS_LOG = 4;
-    private static final int ITEM_SOCIAL_NETWORK = 5;
-    private static final int ITEM_DISCORD = 6;
-    private static final int ITEM_TELEGRAM = 8;
     private static final int ITEM_OPEN_SOURCE_LICENSES = 15;
     private static final int ITEM_SUGGEST_IDEAS = 17;
+    private static final int ITEM_GITHUB = 9;
 
     private ProgramInfoBinding binding;
 
@@ -122,9 +120,7 @@ public class ProgramInfoActivity extends BaseAppCompatActivity {
                     case ITEM_DOCS_LOG -> openUrl(Helper.getResString(R.string.link_docs_url));
                     case ITEM_SUGGEST_IDEAS ->
                             openUrl(Helper.getResString(R.string.link_ideas_url));
-                    case ITEM_TELEGRAM ->
-                            openUrl(Helper.getResString(R.string.link_telegram_invite));
-                    case ITEM_DISCORD -> openUrl(Helper.getResString(R.string.link_discord_invite));
+                    case ITEM_GITHUB -> openUrl(Helper.getResString(R.string.link_github_url));
                 }
             }
         }
@@ -147,9 +143,7 @@ public class ProgramInfoActivity extends BaseAppCompatActivity {
 
         addTwoLineItem(ITEM_DOCS_LOG, R.string.program_information_title_docs, R.string.link_docs_url);
         addTwoLineItem(ITEM_SUGGEST_IDEAS, R.string.program_information_title_suggest_ideas, R.string.link_ideas_url);
-        addSingleLineItem(ITEM_SOCIAL_NETWORK, R.string.title_community);
-        addTwoLineItem(ITEM_DISCORD, R.string.title_discord_community, R.string.link_discord_invite);
-        addTwoLineItem(ITEM_TELEGRAM, R.string.title_telegram_community, R.string.link_telegram_invite);
+        addTwoLineItem(ITEM_GITHUB, R.string.common_word_github, R.string.link_github_url);
         addSingleLineItem(ITEM_SYSTEM_INFORMATION, R.string.program_information_title_system_information);
         addSingleLineItem(ITEM_OPEN_SOURCE_LICENSES, R.string.program_information_title_open_source_license, true);
     }

@@ -16,9 +16,9 @@ import a.a.a.Kw;
 import a.a.a.UiUtils;
 import a.a.a.sq;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PropertyPopupSelectorGravityBinding;
-import pro.sketchware.databinding.PropertySelectorItemBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.PropertyPopupSelectorGravityBinding;
+import pro.androidx.databinding.PropertySelectorItemBinding;
 
 @SuppressLint("ViewConstructor")
 public class PropertyGravityItem extends RelativeLayout implements View.OnClickListener {

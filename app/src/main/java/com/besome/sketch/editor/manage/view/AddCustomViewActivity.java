@@ -19,8 +19,8 @@ import a.a.a.bB;
 import a.a.a.rq;
 import a.a.a.uq;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageScreenCustomViewAddBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageScreenCustomViewAddBinding;
 
 public class AddCustomViewActivity extends BaseDialogActivity implements View.OnClickListener {
 

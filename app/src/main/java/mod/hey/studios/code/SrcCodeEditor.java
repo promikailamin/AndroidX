@@ -1,6 +1,6 @@
 package mod.hey.studios.code;
 
-import static pro.sketchware.utility.GsonUtils.getGson;
+import static pro.androidx.utility.GsonUtils.getGson;
 
 import android.app.Activity;
 import android.content.Context;
@@ -61,14 +61,14 @@ import io.github.rosemoe.sora.widget.schemes.SchemeVS2019;
 import mod.hey.studios.util.Helper;
 import mod.jbk.code.CodeEditorColorSchemes;
 import mod.jbk.code.CodeEditorLanguages;
-import pro.sketchware.R;
-import pro.sketchware.activities.preview.LayoutPreviewActivity;
-import pro.sketchware.databinding.CodeEditorHsBinding;
-import pro.sketchware.utility.EditorUtils;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
-import pro.sketchware.utility.ThemeUtils;
-import pro.sketchware.utility.UI;
+import pro.androidx.R;
+import pro.androidx.activities.preview.LayoutPreviewActivity;
+import pro.androidx.databinding.CodeEditorHsBinding;
+import pro.androidx.utility.EditorUtils;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
+import pro.androidx.utility.ThemeUtils;
+import pro.androidx.utility.UI;
 
 public class SrcCodeEditor extends BaseAppCompatActivity {
     public static final String FLAG_FROM_ANDROID_MANIFEST = "from_android_manifest";
@@ -365,7 +365,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
         binding.editor.setTextSize(16);
 
         if (fromAndroidManifest) {
-            String filePath = FileUtil.getExternalStorageDir() + "/.sketchware/data/" + scId + "/Injection/androidmanifest/activities_components.json";
+            String filePath = FileUtil.getExternalStorageDir() + "/.androidx/data/" + scId + "/Injection/androidmanifest/activities_components.json";
             if (FileUtil.isExistFile(filePath)) {
                 ArrayList<HashMap<String, Object>> arrayList = getGson()
                         .fromJson(FileUtil.readFile(filePath), Helper.TYPE_MAP_LIST);
@@ -447,7 +447,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
         beforeContent = binding.editor.getText().toString();
 
         if (fromAndroidManifest) {
-            String filePath = FileUtil.getExternalStorageDir() + "/.sketchware/data/" + scId + "/Injection/androidmanifest/activities_components.json";
+            String filePath = FileUtil.getExternalStorageDir() + "/.androidx/data/" + scId + "/Injection/androidmanifest/activities_components.json";
             if (FileUtil.isExistFile(filePath)) {
                 ArrayList<HashMap<String, Object>> activitiesComponents = getGson()
                         .fromJson(FileUtil.readFile(filePath), Helper.TYPE_MAP_LIST);
@@ -458,7 +458,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
                     if (activitiesComponents.get(i).get("name").equals(activityName)) {
                         activitiesComponents.get(i).put("value", beforeContent);
                         FileUtil.writeFile(filePath, getGson().toJson(activitiesComponents));
-                        SketchwareUtil.toast(Helper.getResString(R.string.common_word_saved));
+                        AndroidXUtil.toast(Helper.getResString(R.string.common_word_saved));
                         return;
                     }
                 }
@@ -477,7 +477,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
             }
         } else FileUtil.writeFile(getIntent().getStringExtra("content"), beforeContent);
 
-        SketchwareUtil.toast(Helper.getResString(R.string.common_word_saved));
+        AndroidXUtil.toast(Helper.getResString(R.string.common_word_saved));
     }
 
     private void loadToolbar() {
@@ -534,7 +534,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
                                 ss = Lx.j(ss, true);
                             } catch (Exception e) {
                                 err = true;
-                                SketchwareUtil.toastError(Helper.getResString(R.string.code_editor_incorrectly_nested_parentheses));
+                                AndroidXUtil.toastError(Helper.getResString(R.string.code_editor_incorrectly_nested_parentheses));
                             }
 
                             if (!err) binding.editor.setText(ss);
@@ -545,10 +545,10 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
                             if (format != null) {
                                 binding.editor.setText(format);
                             } else {
-                                SketchwareUtil.toastError(Helper.getResString(R.string.code_editor_failed_to_format_xml), Toast.LENGTH_LONG);
+                                AndroidXUtil.toastError(Helper.getResString(R.string.code_editor_failed_to_format_xml), Toast.LENGTH_LONG);
                             }
                         } else {
-                            SketchwareUtil.toast(Helper.getResString(R.string.code_editor_only_java_xml_formattable));
+                            AndroidXUtil.toast(Helper.getResString(R.string.code_editor_only_java_xml_formattable));
                         }
                         break;
 

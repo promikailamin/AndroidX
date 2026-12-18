@@ -20,9 +20,9 @@ import a.a.a.UiUtils;
 import a.a.a.sq;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PropertyPopupSelectorSingleBinding;
-import pro.sketchware.databinding.PropertySelectorItemBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.PropertyPopupSelectorSingleBinding;
+import pro.androidx.databinding.PropertySelectorItemBinding;
 
 @SuppressLint("ViewConstructor")
 public class PropertySelectorItem extends RelativeLayout implements View.OnClickListener {

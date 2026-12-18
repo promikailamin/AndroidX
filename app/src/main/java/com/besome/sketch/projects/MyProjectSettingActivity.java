@@ -51,14 +51,14 @@ import mod.hey.studios.project.ProjectSettings;
 import mod.hey.studios.util.Helper;
 import mod.hey.studios.util.ProjectFile;
 import mod.hilal.saif.activities.tools.ConfigActivity;
-import pro.sketchware.R;
-import pro.sketchware.activities.iconcreator.IconCreatorActivity;
-import pro.sketchware.control.VersionDialog;
-import pro.sketchware.databinding.MyprojectSettingBinding;
-import pro.sketchware.lib.validator.AppNameValidator;
-import pro.sketchware.lib.validator.PackageNameValidator;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.activities.iconcreator.IconCreatorActivity;
+import pro.androidx.control.VersionDialog;
+import pro.androidx.databinding.MyprojectSettingBinding;
+import pro.androidx.lib.validator.AppNameValidator;
+import pro.androidx.lib.validator.PackageNameValidator;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class MyProjectSettingActivity extends BaseAppCompatActivity implements View.OnClickListener {
 
@@ -475,7 +475,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
         ThemeManager.ThemePreset randomTheme = ThemeManager.generateRandomTheme();
         applyTheme(randomTheme);
 
-        SketchwareUtil.toast(Helper.getResString(R.string.theme_random_generated));
+        AndroidXUtil.toast(Helper.getResString(R.string.theme_random_generated));
     }
 
     private void applyTheme(ThemeManager.ThemePreset theme) {
@@ -548,7 +548,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                 data.put("isIconAdaptive", activity.isIconAdaptive);
                 data.put("sc_ver_code", Helper.getText(activity.binding.verCode));
                 data.put("sc_ver_name", Helper.getText(activity.binding.verName));
-                data.put("sketchware_ver", DeviceUtils.d(activity.getApplicationContext()));
+                data.put("androidx_ver", DeviceUtils.d(activity.getApplicationContext()));
                 for (int i = 0; i < activity.themeColorKeys.length; i++) {
                     data.put(activity.themeColorKeys[i], activity.projectThemeColors[i]);
                 }
@@ -560,7 +560,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                 data.put("isIconAdaptive", activity.isIconAdaptive);
                 data.put("sc_ver_code", Helper.getText(activity.binding.verCode));
                 data.put("sc_ver_name", Helper.getText(activity.binding.verName));
-                data.put("sketchware_ver", DeviceUtils.d(activity.getApplicationContext()));
+                data.put("androidx_ver", DeviceUtils.d(activity.getApplicationContext()));
                 for (int i = 0; i < activity.themeColorKeys.length; i++) {
                     data.put(activity.themeColorKeys[i], activity.projectThemeColors[i]);
                 }

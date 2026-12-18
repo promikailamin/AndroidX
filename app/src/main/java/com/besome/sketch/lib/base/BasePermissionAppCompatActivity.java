@@ -10,7 +10,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import a.a.a.Sp;
 import a.a.a.UiUtils;
-import pro.sketchware.R;
+import pro.androidx.R;
 
 public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActivity {
 

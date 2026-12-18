@@ -240,7 +240,7 @@ class oB @JvmOverloads constructor(@JvmField var a: Boolean = false) {
     @Throws(Exception::class)
     fun b(bArr: ByteArray): ByteArray {
         val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
-        val keyBytes = "sketchwaresecure".toByteArray()
+        val keyBytes = "androidxsecure".toByteArray()
         cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(keyBytes, "AES"), IvParameterSpec(keyBytes))
         return cipher.doFinal(bArr)
     }
@@ -275,7 +275,7 @@ class oB @JvmOverloads constructor(@JvmField var a: Boolean = false) {
     @Throws(Exception::class)
     fun c(bArr: ByteArray): ByteArray {
         val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
-        val keyBytes = "sketchwaresecure".toByteArray()
+        val keyBytes = "androidxsecure".toByteArray()
         cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(keyBytes, "AES"), IvParameterSpec(keyBytes))
         return cipher.doFinal(bArr)
     }

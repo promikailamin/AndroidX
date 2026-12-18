@@ -20,7 +20,7 @@
     <string name="common_message_name_unavailable">اوسنی نوم د کارولو وړ نه دی</string>
     <string name="common_message_permission_denied">اجازه رد شوه</string>
     <string name="common_message_permission_need_load_project">موږ د پروژو د ساتلو او پورته کولو لپاره د حافظې اجازې ته اړتیا لرو</string>
-    <string name="common_message_permission_storage">د عکسونو، رسنیو او دوتنو د لاسرسي لپاره، مهرباني وکړئ په راتلونکي پړاو کې Sketchware ته اجازه ورکړئ</string>
+    <string name="common_message_permission_storage">د عکسونو، رسنیو او دوتنو د لاسرسي لپاره، مهرباني وکړئ په راتلونکي پړاو کې AndroidX ته اجازه ورکړئ</string>
     <string name="common_message_permission_storage1">"اجازه رد شوه.
 مهرباني وکړئ د حافظې اجازې ورکولو لپاره په «تنظیمات» کلیک وکړئ. له دې اجازې پرته، ځینې ځانګړتیاوې ممکن په سمه توګه کار ونکړي"</string>
     <string name="common_message_permission_title_storage">اجازې ته اړتیا ده</string>
@@ -495,7 +495,7 @@ ACTION_CALL, ACTION_DIAL
  tel:number (tel:12345678)
 
 ACTION_VIEW
- url type (http://sketchware.io)"</string>
+ url type (https://github.com/promikailamin/AndroidX)"</string>
     <string name="property_description_edittext_ime_options">"دا کار نه کوي کله چې single_line د 'false' په توګه وي او input_type د 'text' په توګه وي"</string>
     <string name="property_divider_height">د بېلوونکي لوړوالی</string>
     <string name="property_first_day_of_week">د اونۍ لومړۍ ورځ</string>
@@ -557,7 +557,7 @@ ACTION_VIEW
     <string name="title_compatible_chrome_browser">د کروم لټونګر ته اړتیا ده</string>
     <string name="title_discord_community">ډیسکارډ</string>
     <string name="title_telegram_community">ټیلیګرام</string>
-    <string name="title_sketchware">سکیچویر پرو (Sketchware Pro)</string>
+    <string name="title_androidx">AndroidX</string>
     <string name="view_panel_title_layouts">ډیزاینونه (Layouts)</string>
     <string name="view_panel_title_widgets">ویجټونه</string>
     <string name="view_widget_favorites_delete_message">آیا ډاډه یاست چې غواړئ خپل خوندي شوی ویجټ له «زما ټولګه» څخه ړنګ کړئ؟ دا عمل نشي بېرته ګرځیدلی.</string>
@@ -609,7 +609,7 @@ ACTION_VIEW
     <string name="code_shrinker_warning">د R8/ProGuard کارول ممکن تر یوې کچې خطرناک وي. ډاډ ترلاسه کړئ چې د سمو قوانینو ترتیب کولو دوتنه چمتو کړئ ترڅو ستاسو پروژه خرابه نشي.</string>
     <string name="code_shrinker_rules">د کوډ کوچني کولو قوانین</string>
     <string name="code_shrinker_configure_shrinker">د قوانینو دوتنې په سمولو سره R8/ProGuard تنظیم کړئ. دا پړاو اړین دی ځکه چې له سم تنظیم پرته، پروګارډ ممکن ستاسو پروژه خرابه کړي.</string>
-    <string name="code_shrinker_full_mode_def">د دې په کارولو سره، تاسو کولی شئ ځانګړي سیمه ییز کتابتونونه تنظیم کړئ ترڅو د R8/ProGuard په پروسه کې شامل شي. (یادونه: د دې فعالول به ستاسو د ټاکل شویو سیمه ییزو کتابتونونو DEX دوتنې له پامه وغورځوي او سکیچویر به مجبور کړي چې هغوی په ډیکس بدل کړي، چې د کمپایل وخت به څرګند ډول ورو کړي.)</string>
+    <string name="code_shrinker_full_mode_def">د دې په کارولو سره، تاسو کولی شئ ځانګړي سیمه ییز کتابتونونه تنظیم کړئ ترڅو د R8/ProGuard په پروسه کې شامل شي. (یادونه: د دې فعالول به ستاسو د ټاکل شویو سیمه ییزو کتابتونونو DEX دوتنې له پامه وغورځوي او AndroidX به مجبور کړي چې هغوی په ډیکس بدل کړي، چې د کمپایل وخت به څرګند ډول ورو کړي.)</string>
     <string name="code_shrinker_generate_debug_files">د ډیبګ دوتنې جوړول</string>
     <string name="local_library_manager_dependency_example">بیلګه: org.ow2.asm:asm:9.5</string>
     <string name="local_library_manager_download">یو کتابتون ښکته کړئ</string>
@@ -619,8 +619,8 @@ ACTION_VIEW
     <string name="local_library_manager_skip_downloading_dependencies">د فرعي انحصاري ګانو ښکته کول پریږدئ</string>
     <string name="signatures_title">لاسلیکونه</string>
     <string name="settings_appearance">بڼه (Appearance)</string>
-    <string name="settings_appearance_description">د سکیچویر بڼه بدله کړئ</string>
-    <string name="settings_appearance_theme">د سکیچویر موضوع</string>
+    <string name="settings_appearance_description">د AndroidX بڼه بدله کړئ</string>
+    <string name="settings_appearance_theme">د AndroidX موضوع</string>
     <string name="settings_appearance_theme_system">د سیسټم اصلیت</string>
     <string name="settings_appearance_theme_light">روښانه موضوع</string>
     <string name="settings_appearance_theme_dark">تاریکه موضوع</string>
@@ -640,13 +640,13 @@ ACTION_VIEW
     <string name="assets_manager_rename">نوم بدلول</string>
 
     <!--  about the team screen  data  -->
-    <string name="about_title">د سکیچویر پرو په اړه</string>
+    <string name="about_title">د AndroidX په اړه</string>
     <string name="about_team_title">ټیم</string>
     <string name="about_changelog_title">د بدلونونو تاریخچه</string>
     <string name="about_beta_changes_title">د بیټا بدلونونه</string>
     <string name="about_loading_title">معلومات ترلاسه کیږي...</string>
     <string name="about_loading_subtitle">وارتا کوئ، دا به له یوې ثانیې څخه زیات ونه نیسي.</string>
-    <string name="about_joindiscord">زموږ ډیسکارډ سرور ته ورشئ</string>
+    <string name="about_open_github">په GitHub کې خلاص کړئ</string>
 
     <!--  links  -->
     <string name="github_api_error_message">یوه تېروتنه رامنځته شوه. مهرباني وکړئ لږ انتظار وکړئ او بیا هڅه وکړئ.</string>
@@ -759,7 +759,7 @@ ACTION_VIEW
     <string name="pref_show_all_variable_blocks">ټول متغیر بلاکونه وښودل شي</string>
     <string name="pref_every_single_available_block_will">هر یو موجود بلاک به وښودل شي. د پېلټونو پرانیستل به ورو کړي!</string>
     <string name="pref_show_all_blocks_of_palettes">د پېلټونو ټول بلاکونه وښودل شي</string>
-    <string name="pref_the_default_directory_is_internal">اصلي پوښۍ /Internal storage/.sketchware/backups/ ده.</string>
+    <string name="pref_the_default_directory_is_internal">اصلي پوښۍ /Internal storage/.androidx/backups/ ده.</string>
     <string name="pref_automatically_installs_project_apks">د روټ لاسرسي په کارولو سره د جوړولو وروسته په اتوماتيک ډول د پروژې APK ګانې نصبوي.</string>
     <string name="pref_install_projects_with_root_access">د روټ لاسرسي سره پروژې نصب کړئ</string>
     <string name="pref_opens_projects_automatically_after">د روټ په کارولو سره د اتوماتیک نصبولو وروسته په اتوماتيک ډول پروژې پرانیزي.</string>
@@ -770,7 +770,7 @@ ACTION_VIEW
     <string name="pref_enable_block_text_input_highlightin">د بلاک متن دننه کولو رنګول فعال کړئ</string>
     <string name="pref_default_is_quot_projectname_v">اصلي بڼه &amp;quot;$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)&amp;quot; ده</string>
     <string name="pref_backup_filename_format">د بیک اپ دوتنې نوم فارمټ</string>
-    <string name="pref_show_floating_build_progress_when">کله چې سکیچویر پرو ودرول شي، د لامبو وهونکي جوړولو پرمختګ وښودل شي. د پوښښ اجازې ته اړتیا لري.</string>
+    <string name="pref_show_floating_build_progress_when">کله چې AndroidX ودرول شي، د لامبو وهونکي جوړولو پرمختګ وښودل شي. د پوښښ اجازې ته اړتیا لري.</string>
     <string name="pref_background_building">د شالید جوړول (Background building)</string>
     <string name="msg_add_to_androidmanifest">انډرایډ مینیفیسټ ته اضافه کول</string>
     <string name="msg_edit_with">سره سمول...</string>
@@ -884,7 +884,7 @@ ACTION_VIEW
     <string name="msg_merge_and_skip">يوځای کول او پرېښودل</string>
     <string name="msg_merge_and_replace">يوځای کول او بدلول</string>
     <string name="msg_color_hex_code">د رنګ هیکس کوډ</string>
-    <string name="msg_the_generated_aab_file_must">"جوړه شوې .aab دوتنه باید لاسلیک شي.\nخپل کېسټور (keystore) /Internal storage/sketchware/keystore/release_key.jks ته کاپي کړئ او د الیاس پټنوم دننه کړئ."</string>
+    <string name="msg_the_generated_aab_file_must">"جوړه شوې .aab دوتنه باید لاسلیک شي.\nخپل کېسټور (keystore) /Internal storage/androidx/keystore/release_key.jks ته کاپي کړئ او د الیاس پټنوم دننه کړئ."</string>
     <string name="common_word_understood">"پوه شوم"</string>
     <string name="title_finished_exporting_aab">"د AAB صادرول پای ته ورسېدل"</string>
     <string name="msg_click_on_confirm_to_delete">"د ټاکل شوي پېښې د ړنګولو لپاره په تایید کلیک وکړئ."</string>

@@ -44,11 +44,11 @@ import a.a.a.UiUtils;
 import a.a.a.wB;
 import mod.hey.studios.project.ProjectSettings;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PropertyGridItemBinding;
-import pro.sketchware.databinding.PropertyGroupItemBinding;
-import pro.sketchware.databinding.PropertyPopupSaveToFavoriteBinding;
-import pro.sketchware.databinding.ViewPropertyBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.PropertyGridItemBinding;
+import pro.androidx.databinding.PropertyGroupItemBinding;
+import pro.androidx.databinding.PropertyPopupSaveToFavoriteBinding;
+import pro.androidx.databinding.ViewPropertyBinding;
 
 public class ViewProperty extends LinearLayout implements Kw {
 

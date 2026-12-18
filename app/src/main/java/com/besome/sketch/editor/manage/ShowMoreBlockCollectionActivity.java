@@ -28,10 +28,10 @@ import a.a.a.Ts;
 import a.a.a.bB;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.BlockUtil;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageCollectionShowBlockBinding;
-import pro.sketchware.tools.ImageFactory;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageCollectionShowBlockBinding;
+import pro.androidx.tools.ImageFactory;
+import pro.androidx.utility.AndroidXUtil;
 
 public class ShowMoreBlockCollectionActivity extends BaseAppCompatActivity implements View.OnClickListener {
 
@@ -172,7 +172,7 @@ public class ShowMoreBlockCollectionActivity extends BaseAppCompatActivity imple
             addBlocks(moreBlock.blocks);
             resizeBottomViews();
         } else {
-            SketchwareUtil.toastError(Helper.getResString(R.string.show_more_block_collection_cant_open_corrupt_more_block));
+            AndroidXUtil.toastError(Helper.getResString(R.string.show_more_block_collection_cant_open_corrupt_more_block));
             finish();
         }
     }
@@ -194,9 +194,9 @@ public class ShowMoreBlockCollectionActivity extends BaseAppCompatActivity imple
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == 12) {
             if (ImageFactory.saveBitmap(binding.editor.getChildAt(0), moreBlockName).exists()) {
-                SketchwareUtil.toast(Helper.getResString(R.string.show_block_collection_saved_block_image_to, moreBlockName));
+                AndroidXUtil.toast(Helper.getResString(R.string.show_block_collection_saved_block_image_to, moreBlockName));
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.show_block_collection_couldnt_save_image));
+                AndroidXUtil.toastError(Helper.getResString(R.string.show_block_collection_couldnt_save_image));
             }
         }
 

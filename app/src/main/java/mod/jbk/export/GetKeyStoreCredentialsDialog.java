@@ -15,9 +15,9 @@ import java.util.LinkedList;
 
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.DialogKeystoreCredentialsBinding;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.DialogKeystoreCredentialsBinding;
+import pro.androidx.utility.AndroidXUtil;
 
 public class GetKeyStoreCredentialsDialog {
 
@@ -78,7 +78,7 @@ public class GetKeyStoreCredentialsDialog {
                     ));
                 }
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.get_key_store_credentials_keystore_not_found));
+                AndroidXUtil.toastError(Helper.getResString(R.string.get_key_store_credentials_keystore_not_found));
             }
         } else if (mode == SigningMode.TESTKEY) {
             dialogInterface.dismiss();

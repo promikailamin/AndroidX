@@ -20,7 +20,7 @@ Please make room and try again"</string>
     <string name="common_message_name_unavailable">Current name is unavailable</string>
     <string name="common_message_permission_denied">Permission denied</string>
     <string name="common_message_permission_need_load_project">We need your permission to Storage to save and load projects</string>
-    <string name="common_message_permission_storage">To access photos, media, and files, please give Sketchware permission in the next step</string>
+    <string name="common_message_permission_storage">To access photos, media, and files, please give AndroidX permission in the next step</string>
     <string name="common_message_permission_storage1">"Permission Denied.
 Please click on Settings to allow permission for Storage. Without this permission, some features may not function properly"</string>
     <string name="common_message_permission_title_storage">Permission Required</string>
@@ -496,7 +496,7 @@ ACTION_CALL, ACTION_DIAL
  tel:number (tel:12345678)
 
 ACTION_VIEW
- url type (http://sketchware.io)"</string>
+ url type (https://github.com/promikailamin/AndroidX)"</string>
     <string name="property_description_edittext_ime_options">"It does not work when single_line is 'false' and input_type is 'text'"</string>
     <string name="property_divider_height">Divider height</string>
     <string name="property_first_day_of_week">firstDayOfWeek</string>
@@ -558,7 +558,7 @@ ACTION_VIEW
     <string name="title_compatible_chrome_browser">Chrome Browser Required</string>
     <string name="title_discord_community">Discord</string>
     <string name="title_telegram_community">Telegram</string>
-    <string name="title_sketchware">Sketchware Pro</string>
+    <string name="title_androidx">AndroidX</string>
     <string name="view_panel_title_layouts">Layouts</string>
     <string name="view_panel_title_widgets">Widgets</string>
     <string name="view_widget_favorites_delete_message">Are you sure you want to delete your saved widget from My Collection? This action can not be undone.</string>
@@ -613,7 +613,7 @@ ACTION_VIEW
     <string name="code_shrinker_full_mode_def">Use specific local libraries in the shrinking process.</string>
     <string name="code_shrinking_full_mode_count">Full mode (%1$d selected)</string>
     <string name="code_shrinking_full_mode_none">Full mode (none selected)</string>
-    <string name="code_shrinking_full_mode_note">Note: this ignores the selected libraries\' DEX files and forces Sketchware to compile them to dex, making builds noticeably slower.</string>
+    <string name="code_shrinking_full_mode_note">Note: this ignores the selected libraries\' DEX files and forces AndroidX to compile them to dex, making builds noticeably slower.</string>
     <string name="code_shrinking_full_mode_empty">Add a local library first to use Full mode.</string>
     <string name="code_shrinking_full_mode_select_all">Select all</string>
     <string name="code_shrinking_full_mode_clear">Clear</string>
@@ -642,7 +642,7 @@ ACTION_VIEW
     <string name="code_shrinking_enable_stringfog">StringFog</string>
     <string name="code_shrinking_stringfog_hint">Encrypts string constants at compile time. Works with any protection mode.</string>
     <string name="code_shrinking_debug">Debug mode</string>
-    <string name="code_shrinking_debug_hint">Writes engine logs, worker counts and thread/heap telemetry to /Internal storage/.sketchware/debug.txt.</string>
+    <string name="code_shrinking_debug_hint">Writes engine logs, worker counts and thread/heap telemetry to /Internal storage/.androidx/debug.txt.</string>
     <string name="code_shrinking_debug_note">Note: detailed logging can slow builds on devices with slow storage I/O.</string>
     <string name="shrinker_skipped_r8">R8 skipped: failed on this device. Log saved to %1$s</string>
     <string name="shrinker_skipped_proguard">ProGuard skipped: failed on this device. Log saved to %1$s</string>
@@ -654,8 +654,8 @@ ACTION_VIEW
     <string name="local_library_manager_skip_downloading_dependencies">Skip downloading sub-dependencies</string>
     <string name="signatures_title">Signatures</string>
     <string name="settings_appearance">Appearance</string>
-    <string name="settings_appearance_description">Change the Sketchware appearance</string>
-    <string name="settings_appearance_theme">Sketchware Theme</string>
+    <string name="settings_appearance_description">Change the AndroidX appearance</string>
+    <string name="settings_appearance_theme">AndroidX Theme</string>
     <string name="settings_appearance_theme_system">System default</string>
     <string name="settings_appearance_theme_light">Light theme</string>
     <string name="settings_appearance_theme_dark">Dark theme</string>
@@ -675,13 +675,13 @@ ACTION_VIEW
     <string name="assets_manager_rename">Rename</string>
 
     <!--  about the team screen  -->
-    <string name="about_title">About Sketchware Pro</string>
+    <string name="about_title">About AndroidX</string>
     <string name="about_team_title">The team</string>
     <string name="about_changelog_title">Changelog</string>
     <string name="about_beta_changes_title">Beta Changes</string>
     <string name="about_loading_title">Getting data…</string>
     <string name="about_loading_subtitle">Don\'t worry, it won\'t take more than a second.</string>
-    <string name="about_joindiscord">Join our Discord server</string>
+    <string name="about_open_github">Open on GitHub</string>
 
     <!--  links  -->
     <string name="github_api_error_message">Something went wrong. Please wait and try again.</string>
@@ -794,7 +794,7 @@ ACTION_VIEW
     <string name="pref_show_all_variable_blocks">Show all variable blocks</string>
     <string name="pref_every_single_available_block_will">Every single available block will be shown. Will slow down opening palettes!</string>
     <string name="pref_show_all_blocks_of_palettes">Show all blocks of palettes</string>
-    <string name="pref_the_default_directory_is_internal">The default directory is /Internal storage/.sketchware/backups/.</string>
+    <string name="pref_the_default_directory_is_internal">The default directory is /Internal storage/.androidx/backups/.</string>
     <string name="pref_automatically_installs_project_apks">Automatically installs project APKs after building using root access.</string>
     <string name="pref_install_projects_with_root_access">Install projects with root access</string>
     <string name="pref_opens_projects_automatically_after">Opens projects automatically after auto-installation using root.</string>
@@ -805,7 +805,7 @@ ACTION_VIEW
     <string name="pref_enable_block_text_input_highlightin">Enable block text input highlighting</string>
     <string name="pref_default_is_quot_projectname_v">Default is &amp;quot;$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)&amp;quot;</string>
     <string name="pref_backup_filename_format">Backup filename format</string>
-    <string name="pref_show_floating_build_progress_when">Show floating build progress when Sketchware Pro is paused. Requires overlay permission.</string>
+    <string name="pref_show_floating_build_progress_when">Show floating build progress when AndroidX is paused. Requires overlay permission.</string>
     <string name="pref_background_building">Background building</string>
     <string name="msg_add_to_androidmanifest">Add to AndroidManifest</string>
     <string name="msg_edit_with">Edit with...</string>
@@ -919,7 +919,7 @@ ACTION_VIEW
     <string name="msg_merge_and_skip">Merge and Skip</string>
     <string name="msg_merge_and_replace">Merge and Replace</string>
     <string name="msg_color_hex_code">Color hex code</string>
-    <string name="msg_the_generated_aab_file_must">"The generated .aab file must be signed.\nCopy your keystore to /Internal storage/sketchware/keystore/release_key.jks and enter the alias' password."</string>
+    <string name="msg_the_generated_aab_file_must">"The generated .aab file must be signed.\nCopy your keystore to /Internal storage/androidx/keystore/release_key.jks and enter the alias' password."</string>
     <string name="common_word_understood">"Understood"</string>
     <string name="title_finished_exporting_aab">"Finished exporting AAB"</string>
     <string name="msg_click_on_confirm_to_delete">"Click on Confirm to delete the selected Event."</string>

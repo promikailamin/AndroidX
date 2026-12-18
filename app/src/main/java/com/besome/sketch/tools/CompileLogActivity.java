@@ -22,9 +22,9 @@ import mod.hey.studios.util.CompileLogHelper;
 import mod.hey.studios.util.Helper;
 import mod.jbk.diagnostic.CompileErrorSaver;
 import mod.jbk.util.AddMarginOnApplyWindowInsetsListener;
-import pro.sketchware.databinding.CompileLogBinding;
-import pro.sketchware.utility.SketchwareUtil;
-import pro.sketchware.R;
+import pro.androidx.databinding.CompileLogBinding;
+import pro.androidx.utility.AndroidXUtil;
+import pro.androidx.R;
 
 public class CompileLogActivity extends BaseAppCompatActivity {
 
@@ -69,9 +69,9 @@ public class CompileLogActivity extends BaseAppCompatActivity {
             binding.clearButton.setOnClickListener(v -> {
                 if (compileErrorSaver.logFileExists()) {
                     compileErrorSaver.deleteSavedLogs();
-                    SketchwareUtil.toast(Helper.getResString(R.string.compile_log_compile_logs_cleared));
+                    AndroidXUtil.toast(Helper.getResString(R.string.compile_log_compile_logs_cleared));
                 } else {
-                    SketchwareUtil.toast(Helper.getResString(R.string.compile_log_no_compile_logs_found));
+                    AndroidXUtil.toast(Helper.getResString(R.string.compile_log_no_compile_logs_found));
                 }
 
                 setErrorText();

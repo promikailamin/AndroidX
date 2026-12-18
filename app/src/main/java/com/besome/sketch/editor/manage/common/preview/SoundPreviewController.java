@@ -23,8 +23,8 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import a.a.a.UiUtils;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageSoundPreviewBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageSoundPreviewBinding;
 
 /**
  * Reusable controller that manages audio playback, SeekBar synchronization,

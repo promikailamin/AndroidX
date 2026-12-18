@@ -15,10 +15,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import a.a.a.Kw;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PropertyInputItemBinding;
-import pro.sketchware.databinding.PropertyPopupInputIndentBinding;
-import pro.sketchware.lib.validator.MinMaxInputValidator;
+import pro.androidx.R;
+import pro.androidx.databinding.PropertyInputItemBinding;
+import pro.androidx.databinding.PropertyPopupInputIndentBinding;
+import pro.androidx.lib.validator.MinMaxInputValidator;
 
 @SuppressLint("ViewConstructor")
 public class PropertyIndentItem extends RelativeLayout implements View.OnClickListener {

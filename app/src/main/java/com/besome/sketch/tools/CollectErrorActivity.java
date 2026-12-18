@@ -23,8 +23,8 @@ import java.io.File;
 import java.util.Locale;
 
 import a.a.a.DeviceUtils;
-import pro.sketchware.R;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.utility.AndroidXUtil;
 import mod.hey.studios.util.Helper;
 
 public class CollectErrorActivity extends BaseAppCompatActivity {
@@ -69,7 +69,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
                 config.setLocale(Locale.ROOT);
                 Context rootContext = createConfigurationContext(config);
 
-                String deviceInfo = "Sketchware Pro " + info.versionName + " (" + info.versionCode + ")\n"
+                String deviceInfo = "AndroidX " + info.versionName + " (" + info.versionCode + ")\n"
                         + "base.apk size: " + Formatter.formatFileSize(rootContext, fileSizeInBytes) + " (" + fileSizeInBytes + " B)\n"
                         + "Locale: " + DeviceUtils.g(getApplicationContext()) + "\n"
                         + "SDK version: " + Build.VERSION.SDK_INT + "\n"
@@ -80,7 +80,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
                 ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                 ClipData clip = ClipData.newPlainText("error", deviceInfo + "\n\n```\n" + error + "\n```");
                 clipboard.setPrimaryClip(clip);
-                runOnUiThread(() -> SketchwareUtil.toast(Helper.getResString(R.string.collect_error_copied), Toast.LENGTH_LONG));
+                runOnUiThread(() -> AndroidXUtil.toast(Helper.getResString(R.string.collect_error_copied), Toast.LENGTH_LONG));
             });
         }
     }

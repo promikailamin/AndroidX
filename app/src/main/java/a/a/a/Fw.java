@@ -24,8 +24,8 @@ import com.besome.sketch.editor.manage.view.PresetSettingActivity;
 
 import java.util.ArrayList;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageViewListItemBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageViewListItemBinding;
 
 public class Fw extends qA {
 

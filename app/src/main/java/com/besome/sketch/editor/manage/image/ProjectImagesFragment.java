@@ -58,12 +58,12 @@ import a.a.a.oB;
 import a.a.a.qA;
 import a.a.a.bB;
 
-import pro.sketchware.R;
-import pro.sketchware.activities.importicon.ImportIconActivity;
-import pro.sketchware.databinding.FrManageImageListBinding;
-import pro.sketchware.databinding.ManageImageListItemBinding;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.SvgUtils;
+import pro.androidx.R;
+import pro.androidx.activities.importicon.ImportIconActivity;
+import pro.androidx.databinding.FrManageImageListBinding;
+import pro.androidx.databinding.ManageImageListItemBinding;
+import pro.androidx.utility.FilePathUtil;
+import pro.androidx.utility.SvgUtils;
 
 public class ProjectImagesFragment extends qA {
 

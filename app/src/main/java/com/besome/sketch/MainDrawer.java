@@ -25,13 +25,13 @@ import a.a.a.UiUtils;
 import dev.chrisbanes.insetter.Insetter;
 import dev.chrisbanes.insetter.Side;
 import mod.hilal.saif.activities.tools.AppSettings;
-import pro.sketchware.R;
-import pro.sketchware.activities.about.AboutActivity;
-import pro.sketchware.activities.main.activities.MainActivity;
-import pro.sketchware.utility.UI;
+import pro.androidx.R;
+import pro.androidx.activities.about.AboutActivity;
+import pro.androidx.activities.main.activities.MainActivity;
+import pro.androidx.utility.UI;
 
 public class MainDrawer extends NavigationView {
-    private static final int DEF_STYLE_RES = R.style.Widget_SketchwarePro_NavigationView_Main;
+    private static final int DEF_STYLE_RES = R.style.Widget_AndroidX_NavigationView_Main;
 
     public MainDrawer(@NonNull Context context) {
         this(context, null);
@@ -69,11 +69,7 @@ public class MainDrawer extends NavigationView {
     private void initializeSocialLinks(@IdRes int id) {
         if (!UiUtils.a()) {
             @StringRes int url = -1;
-            if (id == R.id.social_discord) {
-                url = R.string.link_discord_invite;
-            } else if (id == R.id.social_telegram) {
-                url = R.string.link_telegram_invite;
-            } else if (id == R.id.social_github) {
+            if (id == R.id.social_github) {
                 url = R.string.link_github_url;
             } else if (id == R.id.app_sw_assist) {
                 url = R.string.link_sw_assist;

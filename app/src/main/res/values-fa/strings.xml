@@ -21,7 +21,7 @@
     <string name="common_message_name_unavailable">این نام در دسترس نیست</string>
     <string name="common_message_permission_denied">مجوز رد شد</string>
     <string name="common_message_permission_need_load_project">برای ذخیره و بارگذاری پروژه‌ها به مجوز فضای ذخیره‌سازی نیاز داریم</string>
-    <string name="common_message_permission_storage">برای دسترسی به عکس‌ها، رسانه و فایل‌ها، لطفاً در مرحله بعد به اسکچور مجوز دهید</string>
+    <string name="common_message_permission_storage">برای دسترسی به عکس‌ها، رسانه و فایل‌ها، لطفاً در مرحله بعد به AndroidX مجوز دهید</string>
     <string name="common_message_permission_storage1">"مجوز رد شد.
 لطفاً روی تنظیمات کلیک کنید تا مجوز فضای ذخیره‌سازی را فعال کنید. بدون این مجوز برخی ویژگی‌ها ممکن است به درستی کار نکنند"</string>
     <string name="common_message_permission_title_storage">مجوز مورد نیاز</string>
@@ -497,7 +497,7 @@ ACTION_CALL، ACTION_DIAL
  tel:number (tel:12345678)
 
 ACTION_VIEW
- نوع url (http://sketchware.io)"</string>
+ نوع url (https://github.com/promikailamin/AndroidX)"</string>
     <string name="property_description_edittext_ime_options">"وقتی single_line برابر 'false' و input_type برابر 'text' باشد کار نمی‌کند"</string>
     <string name="property_divider_height">ارتفاع جداکننده</string>
     <string name="property_first_day_of_week">اولین روز هفته</string>
@@ -559,7 +559,7 @@ ACTION_VIEW
     <string name="title_compatible_chrome_browser">مرورگر کروم مورد نیاز</string>
     <string name="title_discord_community">دیسکورد</string>
     <string name="title_telegram_community">تلگرام</string>
-    <string name="title_sketchware">اسکچور پرو</string>
+    <string name="title_androidx">AndroidX</string>
     <string name="view_panel_title_layouts">طرح ها</string>
     <string name="view_panel_title_widgets">ویجت‌ها</string>
     <string name="view_widget_favorites_delete_message">آیا مطمئن هستید که می‌خواهید ویجت ذخیره‌شده خود را از مجموعه من حذف کنید؟ این عمل قابل بازگشت نیست.</string>
@@ -614,7 +614,7 @@ ACTION_VIEW
     <string name="code_shrinker_full_mode_def">استفاده از کتابخانه‌های محلی خاص در فرآیند کوچک‌سازی.</string>
     <string name="code_shrinking_full_mode_count">حالت کامل (%1$d انتخاب‌شده)</string>
     <string name="code_shrinking_full_mode_none">حالت کامل (هیچ‌کدام انتخاب نشده)</string>
-    <string name="code_shrinking_full_mode_note">توجه: این کار فایل‌های DEX کتابخانه‌های انتخاب‌شده را نادیده می‌گیرد و اسکچور را مجبور به کامپایل آن‌ها به dex می‌کند که ساخت را به طور قابل توجهی کندتر می‌کند.</string>
+    <string name="code_shrinking_full_mode_note">توجه: این کار فایل‌های DEX کتابخانه‌های انتخاب‌شده را نادیده می‌گیرد و AndroidX را مجبور به کامپایل آن‌ها به dex می‌کند که ساخت را به طور قابل توجهی کندتر می‌کند.</string>
     <string name="code_shrinking_full_mode_empty">ابتدا یک کتابخانه محلی اضافه کنید تا از حالت کامل استفاده کنید.</string>
     <string name="code_shrinking_full_mode_select_all">انتخاب همه</string>
     <string name="code_shrinking_full_mode_clear">پاک کردن</string>
@@ -643,7 +643,7 @@ ACTION_VIEW
     <string name="code_shrinking_enable_stringfog">StringFog</string>
     <string name="code_shrinking_stringfog_hint">ثابت‌های رشته‌ای را در زمان کامپایل رمزگذاری می‌کند. با هر حالت محافظت کار می‌کند.</string>
     <string name="code_shrinking_debug">حالت دیباگ</string>
-    <string name="code_shrinking_debug_hint">لاگ‌های موتور، تعداد workerها و تلمتری thread/heap را در /Internal storage/.sketchware/debug.txt می‌نویسد.</string>
+    <string name="code_shrinking_debug_hint">لاگ‌های موتور، تعداد workerها و تلمتری thread/heap را در /Internal storage/.androidx/debug.txt می‌نویسد.</string>
     <string name="code_shrinking_debug_note">توجه: لاگ‌گیری دقیق می‌تواند ساخت را در دستگاه‌هایی با I/O ذخیره‌سازی کند، کند کند.</string>
     <string name="shrinker_skipped_r8">R8 رد شد: در این دستگاه ناموفق بود. لاگ در %1$s ذخیره شد</string>
     <string name="shrinker_skipped_proguard">پروگارد رد شد: در این دستگاه ناموفق بود. لاگ در %1$s ذخیره شد</string>
@@ -655,8 +655,8 @@ ACTION_VIEW
     <string name="local_library_manager_skip_downloading_dependencies">رد کردن دانلود وابستگی‌های فرعی</string>
     <string name="signatures_title">امضاها</string>
     <string name="settings_appearance">ظاهر</string>
-    <string name="settings_appearance_description">تغییر ظاهر اسکچور</string>
-    <string name="settings_appearance_theme">تم اسکچور</string>
+    <string name="settings_appearance_description">تغییر ظاهر AndroidX</string>
+    <string name="settings_appearance_theme">تم AndroidX</string>
     <string name="settings_appearance_theme_system">پیش‌فرض سیستم</string>
     <string name="settings_appearance_theme_light">تم روشن</string>
     <string name="settings_appearance_theme_dark">تم تاریک</string>
@@ -676,13 +676,13 @@ ACTION_VIEW
     <string name="assets_manager_rename">تغییر نام</string>
 
     <!--  about the team screen  -->
-    <string name="about_title">درباره اسکچور پرو</string>
+    <string name="about_title">درباره AndroidX</string>
     <string name="about_team_title">تیم</string>
     <string name="about_changelog_title">تغییرات</string>
     <string name="about_beta_changes_title">تغییرات بتا</string>
     <string name="about_loading_title">در حال دریافت داده…</string>
     <string name="about_loading_subtitle">نگران نباشید، بیش از یک ثانیه طول نمی‌کشد.</string>
-    <string name="about_joindiscord">به سرور دیسکورد ما بپیوندید</string>
+    <string name="about_open_github">باز کردن در GitHub</string>
 
     <!--  links  -->
     <string name="github_api_error_message">مشکلی پیش آمد. لطفاً صبر کنید و دوباره تلاش کنید.</string>
@@ -795,7 +795,7 @@ ACTION_VIEW
     <string name="pref_show_all_variable_blocks">نمایش همه بلوک‌های متغیر</string>
     <string name="pref_every_single_available_block_will">هر بلوک موجود نمایش داده می‌شود. باز کردن پالت‌ها را کند می‌کند!</string>
     <string name="pref_show_all_blocks_of_palettes">نمایش همه بلوک‌های پالت‌ها</string>
-    <string name="pref_the_default_directory_is_internal">دایرکتوری پیش‌فرض /Internal storage/.sketchware/backups/ است.</string>
+    <string name="pref_the_default_directory_is_internal">دایرکتوری پیش‌فرض /Internal storage/.androidx/backups/ است.</string>
     <string name="pref_automatically_installs_project_apks">به صورت خودکار APKهای پروژه را پس از ساخت با دسترسی روت نصب می‌کند.</string>
     <string name="pref_install_projects_with_root_access">نصب پروژه‌ها با دسترسی روت</string>
     <string name="pref_opens_projects_automatically_after">پروژه‌ها را به صورت خودکار پس از نصب خودکار با روت باز می‌کند.</string>
@@ -806,7 +806,7 @@ ACTION_VIEW
     <string name="pref_enable_block_text_input_highlightin">فعال‌سازی هایلایت ورودی متن بلوک</string>
     <string name="pref_default_is_quot_projectname_v">پیش‌فرض «$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)» است</string>
     <string name="pref_backup_filename_format">فرمت نام فایل پشتیبان</string>
-    <string name="pref_show_floating_build_progress_when">نمایش پیشرفت ساخت شناور هنگامی که اسکچور پرو متوقف است. نیاز به مجوز پوشش دارد.</string>
+    <string name="pref_show_floating_build_progress_when">نمایش پیشرفت ساخت شناور هنگامی که AndroidX متوقف است. نیاز به مجوز پوشش دارد.</string>
     <string name="pref_background_building">ساخت در پس‌زمینه</string>
     <string name="msg_add_to_androidmanifest">افزودن به AndroidManifest</string>
     <string name="msg_edit_with">ویرایش با...</string>
@@ -920,7 +920,7 @@ ACTION_VIEW
     <string name="msg_merge_and_skip">ادغام و رد کردن</string>
     <string name="msg_merge_and_replace">ادغام و جایگزینی</string>
     <string name="msg_color_hex_code">کد رنگ هگزادسیمال</string>
-    <string name="msg_the_generated_aab_file_must">"فایل .aab تولیدشده باید امضا شود.\nکلید ذخیره‌سازی خود را در /Internal storage/sketchware/keystore/release_key.jks کپی کنید و رمز عبور alias را وارد کنید."</string>
+    <string name="msg_the_generated_aab_file_must">"فایل .aab تولیدشده باید امضا شود.\nکلید ذخیره‌سازی خود را در /Internal storage/androidx/keystore/release_key.jks کپی کنید و رمز عبور alias را وارد کنید."</string>
     <string name="common_word_understood">"متوجه شدم"</string>
     <string name="title_finished_exporting_aab">"صدور AAB کامل شد"</string>
     <string name="msg_click_on_confirm_to_delete">"روی تأیید کلیک کنید تا رویداد انتخاب‌شده حذف شود."</string>

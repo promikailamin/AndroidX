@@ -22,9 +22,9 @@ import a.a.a.bB;
 import a.a.a.gB;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLibraryAdmobSetUnitBinding;
-import pro.sketchware.databinding.PropertyPopupSelectorSingleBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageLibraryAdmobSetUnitBinding;
+import pro.androidx.databinding.PropertyPopupSelectorSingleBinding;
 
 public class AssignAdUnitStepView extends LinearLayout implements Uu, OnClickListener {
     public ManageLibraryAdmobSetUnitBinding binding;

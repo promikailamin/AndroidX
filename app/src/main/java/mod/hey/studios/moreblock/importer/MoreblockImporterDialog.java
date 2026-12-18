@@ -18,10 +18,10 @@ import java.util.ArrayList;
 
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.BlockUtil;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageCollectionPopupImportMoreBlockListItemBinding;
-import pro.sketchware.databinding.SearchWithRecyclerViewBinding;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageCollectionPopupImportMoreBlockListItemBinding;
+import pro.androidx.databinding.SearchWithRecyclerViewBinding;
+import pro.androidx.utility.AndroidXUtil;
 
 public class MoreblockImporterDialog extends MaterialAlertDialogBuilder {
 
@@ -62,7 +62,7 @@ public class MoreblockImporterDialog extends MaterialAlertDialogBuilder {
             MoreBlockCollectionBean selectedBean = adapter.getSelectedItem();
 
             if (selectedBean == null) {
-                SketchwareUtil.toastError(Helper.getResString(R.string.moreblock_importer_select_more_block));
+                AndroidXUtil.toastError(Helper.getResString(R.string.moreblock_importer_select_more_block));
             } else {
                 callback.onSelected(selectedBean);
                 v.dismiss();

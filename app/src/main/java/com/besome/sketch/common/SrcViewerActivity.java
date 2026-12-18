@@ -26,9 +26,9 @@ import a.a.a.jC;
 import a.a.a.yq;
 import a.a.a.yq.ExportType;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.SrcViewerBinding;
-import pro.sketchware.utility.EditorUtils;
+import pro.androidx.R;
+import pro.androidx.databinding.SrcViewerBinding;
+import pro.androidx.utility.EditorUtils;
 
 public class SrcViewerActivity extends BaseAppCompatActivity {
 

@@ -19,10 +19,10 @@ import mod.agus.jcoderz.editor.manage.block.palette.PaletteSelector;
 import mod.hey.studios.editor.manage.block.ExtraBlockInfo;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.LogUtil;
-import pro.sketchware.R;
-import pro.sketchware.SketchApplication;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.AndroidXApplication;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 /**
  * An optimized Custom Blocks loader.
@@ -56,7 +56,7 @@ public class BlockLoader {
 
     public static ExtraBlockInfo getBlockFromProject(String sc_id, String block_name) {
         File customBlocksConfig = new File(Environment.getExternalStorageDirectory(),
-                ".sketchware/data/" + sc_id + "/custom_blocks");
+                ".androidx/data/" + sc_id + "/custom_blocks");
         if (customBlocksConfig.exists()) {
             try {
                 ArrayList<ExtraBlockInfo> extraBlocks = new Gson().fromJson(
@@ -71,7 +71,7 @@ public class BlockLoader {
                 }
 
             } catch (Exception e) {
-                SketchwareUtil.toastError(Helper.getResString(R.string.block_loader_failed_to_get_custom_blocks, sc_id, e.getMessage()));
+                AndroidXUtil.toastError(Helper.getResString(R.string.block_loader_failed_to_get_custom_blocks, sc_id, e.getMessage()));
             }
         }
 
@@ -97,7 +97,7 @@ public class BlockLoader {
 
         ArrayList<HashMap<String, Object>> arrList = ExtraBlockFile.getExtraBlockData();
 
-        Context context = new ContextThemeWrapper(SketchApplication.getContext(), R.style.Theme_SketchwarePro);
+        Context context = new ContextThemeWrapper(AndroidXApplication.getContext(), R.style.Theme_AndroidX);
         int primaryColor = 0;
         try {
             primaryColor = MaterialColors.getColor(context, R.attr.colorPrimary, MaterialColors.class.getCanonicalName());
@@ -119,7 +119,7 @@ public class BlockLoader {
                 info.setName((String) name);
             } else {
                 info.setName("");
-                SketchwareUtil.toastError(Helper.getResString(R.string.block_loader_invalid_custom_block_name, i + 1));
+                AndroidXUtil.toastError(Helper.getResString(R.string.block_loader_invalid_custom_block_name, i + 1));
                 continue;
             }
 
@@ -156,7 +156,7 @@ public class BlockLoader {
                         int harmonizedColor = primaryColor != 0 ? MaterialColors.harmonize(parsedColor, primaryColor) : parsedColor;
                         info.setColor(harmonizedColor);
                     } catch (IllegalArgumentException e) {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.block_loader_invalid_custom_block_color, i + 1));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.block_loader_invalid_custom_block_color, i + 1));
                         continue;
                     }
                 }
@@ -173,15 +173,15 @@ public class BlockLoader {
                                 try {
                                     info.setPaletteColor(paletteColor);
                                 } catch (IllegalArgumentException e) {
-                                    SketchwareUtil.toastError(Helper.getResString(R.string.block_loader_invalid_custom_block_palette_color, mapPaletteNumber));
+                                    AndroidXUtil.toastError(Helper.getResString(R.string.block_loader_invalid_custom_block_palette_color, mapPaletteNumber));
                                 }
                             }
                         } catch (NumberFormatException e) {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.block_loader_invalid_custom_block_palette_number, i + 1));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.block_loader_invalid_custom_block_palette_number, i + 1));
                             continue;
                         }
                     } else {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.block_loader_invalid_custom_block_palette_type, i + 1));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.block_loader_invalid_custom_block_palette_type, i + 1));
                         continue;
                     }
                 }

@@ -38,15 +38,15 @@ import dev.pranav.filepicker.FilePickerDialogFragment;
 import dev.pranav.filepicker.FilePickerOptions;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.DialogCreateNewFileLayoutBinding;
-import pro.sketchware.databinding.DialogInputLayoutBinding;
-import pro.sketchware.databinding.ManageFileBinding;
-import pro.sketchware.databinding.ManageJavaItemHsBinding;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.FileResConfig;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.DialogCreateNewFileLayoutBinding;
+import pro.androidx.databinding.DialogInputLayoutBinding;
+import pro.androidx.databinding.ManageFileBinding;
+import pro.androidx.databinding.ManageJavaItemHsBinding;
+import pro.androidx.utility.FilePathUtil;
+import pro.androidx.utility.FileResConfig;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class ManageJavaActivity extends BaseAppCompatActivity {
 
@@ -199,7 +199,7 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
             positiveButton.setOnClickListener(view -> {
                 String name = Helper.getText(inputText);
                 if (name.isEmpty()) {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.manage_java_invalid_file_name));
+                    AndroidXUtil.toastError(Helper.getResString(R.string.manage_java_invalid_file_name));
                     return;
                 }
 
@@ -226,12 +226,12 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
                     extension = "";
                     newFileContent = "";
                 } else {
-                    SketchwareUtil.toast(Helper.getResString(R.string.manage_assets_select_file_type));
+                    AndroidXUtil.toast(Helper.getResString(R.string.manage_assets_select_file_type));
                     return;
                 }
                 String targetPath = new File(current_path, name + extension).getAbsolutePath();
                 if (FileUtil.isExistFile(targetPath)) {
-                    SketchwareUtil.toastError(Helper.getResString(isFolder ? R.string.manage_java_folder_already_exists : R.string.manage_java_file_already_exists));
+                    AndroidXUtil.toastError(Helper.getResString(isFolder ? R.string.manage_java_folder_already_exists : R.string.manage_java_file_already_exists));
                     return;
                 }
 
@@ -243,10 +243,10 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
 
                 if (FileUtil.isExistFile(targetPath)) {
                     refresh();
-                    SketchwareUtil.toast(Helper.getResString(isFolder ? R.string.manage_java_folder_created_successfully : R.string.manage_assets_file_created_successfully));
+                    AndroidXUtil.toast(Helper.getResString(isFolder ? R.string.manage_java_folder_created_successfully : R.string.manage_assets_file_created_successfully));
                     dialog.dismiss();
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(isFolder ? R.string.manage_java_failed_to_create_folder : R.string.manage_java_failed_to_create_file));
+                    AndroidXUtil.toastError(Helper.getResString(isFolder ? R.string.manage_java_failed_to_create_folder : R.string.manage_java_failed_to_create_file));
                 }
             });
 
@@ -306,7 +306,7 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
                     if (frc.getJavaManifestList().contains(filesAdapter.getFullName(position))) {
                         frc.getJavaManifestList().remove(filesAdapter.getFullName(position));
                         FileUtil.writeFile(fpu.getManifestJava(sc_id), new Gson().toJson(frc.listJavaManifest));
-                        SketchwareUtil.toast(Helper.getResString(R.string.manage_java_note_removed_activity_from_manifest));
+                        AndroidXUtil.toast(Helper.getResString(R.string.manage_java_note_removed_activity_from_manifest));
                     }
 
                     if (renameOccurrencesCheckBox.isChecked()) {
@@ -317,7 +317,7 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
 
                 FileUtil.renameFile(filesAdapter.getItem(position), new File(current_path, Helper.getText(inputText)).getAbsolutePath());
                 refresh();
-                SketchwareUtil.toast(Helper.getResString(R.string.common_word_renamed_successfully));
+                AndroidXUtil.toast(Helper.getResString(R.string.common_word_renamed_successfully));
             }
             dialogInterface.dismiss();
         }).create();
@@ -348,7 +348,7 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
 
             FileUtil.deleteFile(filesAdapter.getItem(position));
             refresh();
-            SketchwareUtil.toast(Helper.getResString(R.string.common_word_deleted_successfully));
+            AndroidXUtil.toast(Helper.getResString(R.string.common_word_deleted_successfully));
         }).setNegativeButton(R.string.common_word_cancel, null).create().show();
     }
 
@@ -517,27 +517,27 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
                     case 1 -> {
                         frc.getJavaManifestList().add(getFullName(position));
                         FileUtil.writeFile(fpu.getManifestJava(sc_id), new Gson().toJson(frc.listJavaManifest));
-                        SketchwareUtil.toast(Helper.getResString(R.string.manage_java_added_as_activity_to_manifest, getFileNameWoExt(position)));
+                        AndroidXUtil.toast(Helper.getResString(R.string.manage_java_added_as_activity_to_manifest, getFileNameWoExt(position)));
                     }
                     case 0 -> {
                         if (frc.getJavaManifestList().remove(getFullName(position))) {
                             FileUtil.writeFile(fpu.getManifestJava(sc_id), new Gson().toJson(frc.listJavaManifest));
-                            SketchwareUtil.toast(Helper.getResString(R.string.manage_java_removed_activity_from_manifest, getFileNameWoExt(position)));
+                            AndroidXUtil.toast(Helper.getResString(R.string.manage_java_removed_activity_from_manifest, getFileNameWoExt(position)));
                         } else {
-                            SketchwareUtil.toast(Helper.getResString(R.string.manage_java_activity_not_in_manifest));
+                            AndroidXUtil.toast(Helper.getResString(R.string.manage_java_activity_not_in_manifest));
                         }
                     }
                     case 3 -> {
                         frc.getServiceManifestList().add(getFullName(position));
                         FileUtil.writeFile(fpu.getManifestService(sc_id), new Gson().toJson(frc.listServiceManifest));
-                        SketchwareUtil.toast(Helper.getResString(R.string.manage_java_added_as_service_to_manifest, getFileNameWoExt(position)));
+                        AndroidXUtil.toast(Helper.getResString(R.string.manage_java_added_as_service_to_manifest, getFileNameWoExt(position)));
                     }
                     case 2 -> {
                         if (frc.getServiceManifestList().remove(getFullName(position))) {
                             FileUtil.writeFile(fpu.getManifestService(sc_id), new Gson().toJson(frc.listServiceManifest));
-                            SketchwareUtil.toast(Helper.getResString(R.string.manage_java_removed_service_from_manifest, getFileNameWoExt(position)));
+                            AndroidXUtil.toast(Helper.getResString(R.string.manage_java_removed_service_from_manifest, getFileNameWoExt(position)));
                         } else {
-                            SketchwareUtil.toast(Helper.getResString(R.string.manage_java_service_not_in_manifest));
+                            AndroidXUtil.toast(Helper.getResString(R.string.manage_java_service_not_in_manifest));
                         }
                     }
                     case 4 -> goEditFile(position);

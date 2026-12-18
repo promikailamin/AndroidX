@@ -12,10 +12,10 @@ import java.util.HashMap;
 
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.LogUtil;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
-import pro.sketchware.R;
+import pro.androidx.utility.FilePathUtil;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
+import pro.androidx.R;
 
 public class ManageLocalLibrary {
 
@@ -50,7 +50,7 @@ public class ManageLocalLibrary {
                 // fall-through to shared error handler
             }
 
-            SketchwareUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_config));
+            AndroidXUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_config));
         }
         list = new ArrayList<>();
     }
@@ -67,7 +67,7 @@ public class ManageLocalLibrary {
                 if (assetsPath instanceof String) {
                     assets.add((String) assetsPath);
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_assets_path, i), Toast.LENGTH_LONG);
+                    AndroidXUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_assets_path, i), Toast.LENGTH_LONG);
                 }
             }
         }
@@ -85,7 +85,7 @@ public class ManageLocalLibrary {
             if (dexPath instanceof String) {
                 dexes.add((String) dexPath);
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_dex_path, i), Toast.LENGTH_LONG);
+                AndroidXUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_dex_path, i), Toast.LENGTH_LONG);
             }
         }
 
@@ -122,7 +122,7 @@ public class ManageLocalLibrary {
         for (String packageName : getPackageNames()) {
             if (!packageName.isEmpty()) {
                 File projectGenFolder = new File(Environment.getExternalStorageDirectory(),
-                        ".sketchware/mysc/".concat(projectId).concat("/gen"));
+                        ".androidx/mysc/".concat(projectId).concat("/gen"));
                 String rJavaPath = packageName.replace(".", File.separator)
                         .concat(File.separator).concat("R.java");
                 genPaths.add(new File(projectGenFolder, rJavaPath).getAbsolutePath());
@@ -154,7 +154,7 @@ public class ManageLocalLibrary {
             if (jarPath instanceof String) {
                 jars.add(new File((String) jarPath));
             } else {
-                SketchwareUtil.toastError("Invalid JAR path of enabled Local library #" + i + "->" + localLibrary.get("name"), Toast.LENGTH_LONG);
+                AndroidXUtil.toastError("Invalid JAR path of enabled Local library #" + i + "->" + localLibrary.get("name"), Toast.LENGTH_LONG);
             }
         }
 
@@ -172,7 +172,7 @@ public class ManageLocalLibrary {
                 classpath.append(":");
                 classpath.append((String) jarPath);
             } else {
-                SketchwareUtil.toastError("Invalid JAR path of enabled Local library #" + i + "->" + localLibrary.get("name"), Toast.LENGTH_LONG);
+                AndroidXUtil.toastError("Invalid JAR path of enabled Local library #" + i + "->" + localLibrary.get("name"), Toast.LENGTH_LONG);
             }
         }
 
@@ -204,7 +204,7 @@ public class ManageLocalLibrary {
                 if (packageName instanceof String) {
                     packageNames.add((String) packageName);
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_package_name, i), Toast.LENGTH_LONG);
+                    AndroidXUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_package_name, i), Toast.LENGTH_LONG);
                 }
             }
         }
@@ -236,7 +236,7 @@ public class ManageLocalLibrary {
                 if (proguardRulesPath instanceof String) {
                     proguardRules.add((String) proguardRulesPath);
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_proguard_path, i), Toast.LENGTH_LONG);
+                    AndroidXUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_proguard_path, i), Toast.LENGTH_LONG);
                 }
             }
         }
@@ -255,7 +255,7 @@ public class ManageLocalLibrary {
                 if (resPath instanceof String) {
                     localLibraryRes.add((String) resPath);
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_res_path, i), Toast.LENGTH_LONG);
+                    AndroidXUtil.toastError(Helper.getResString(R.string.manage_local_library_invalid_local_lib_res_path, i), Toast.LENGTH_LONG);
                 }
             }
         }

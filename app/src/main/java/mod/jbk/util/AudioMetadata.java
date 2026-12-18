@@ -10,8 +10,8 @@ import com.bumptech.glide.Glide;
 import java.io.IOException;
 import java.nio.file.Path;
 
-import pro.sketchware.R;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.utility.AndroidXUtil;
 import mod.hey.studios.util.Helper;
 
 public class AudioMetadata {
@@ -42,7 +42,7 @@ public class AudioMetadata {
             try {
                 mediaMetadataRetriever.release();
             } catch (IOException e) {
-                SketchwareUtil.toastError(Helper.getResString(R.string.audio_metadata_failed_to_release_file, audio, e));
+                AndroidXUtil.toastError(Helper.getResString(R.string.audio_metadata_failed_to_release_file, audio, e));
             }
         }
     }

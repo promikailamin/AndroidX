@@ -12,5 +12,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Sketchware Pro"
+rootProject.name = "AndroidX"
 include(":app")

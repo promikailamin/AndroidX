@@ -122,24 +122,24 @@ import mod.jbk.editor.manage.MoreblockImporter;
 import mod.jbk.util.BlockUtil;
 import mod.jbk.util.LogUtil;
 import mod.pranav.viewbinding.ViewBindingBuilder;
-import pro.sketchware.R;
-import pro.sketchware.activities.editor.view.CodeViewerActivity;
-import pro.sketchware.activities.resourceseditor.ResourcesEditorActivity;
-import pro.sketchware.databinding.ImagePickerItemBinding;
-import pro.sketchware.databinding.LogicEditorBinding;
-import pro.sketchware.databinding.LogicPopupAddListBinding;
-import pro.sketchware.databinding.LogicPopupAddVariableBinding;
-import pro.sketchware.databinding.PaletteBlockBinding;
-import pro.sketchware.databinding.PropertyPopupInputIntentDataBinding;
-import pro.sketchware.databinding.PropertyPopupInputTextBinding;
-import pro.sketchware.databinding.PropertyPopupSaveToFavoriteBinding;
-import pro.sketchware.databinding.PropertyPopupSelectorColorBinding;
-import pro.sketchware.databinding.PropertyPopupSelectorSingleBinding;
-import pro.sketchware.databinding.SearchWithRecyclerViewBinding;
-import pro.sketchware.lib.base.BaseTextWatcher;
-import pro.sketchware.menu.ExtraMenuBean;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.SvgUtils;
+import pro.androidx.R;
+import pro.androidx.activities.editor.view.CodeViewerActivity;
+import pro.androidx.activities.resourceseditor.ResourcesEditorActivity;
+import pro.androidx.databinding.ImagePickerItemBinding;
+import pro.androidx.databinding.LogicEditorBinding;
+import pro.androidx.databinding.LogicPopupAddListBinding;
+import pro.androidx.databinding.LogicPopupAddVariableBinding;
+import pro.androidx.databinding.PaletteBlockBinding;
+import pro.androidx.databinding.PropertyPopupInputIntentDataBinding;
+import pro.androidx.databinding.PropertyPopupInputTextBinding;
+import pro.androidx.databinding.PropertyPopupSaveToFavoriteBinding;
+import pro.androidx.databinding.PropertyPopupSelectorColorBinding;
+import pro.androidx.databinding.PropertyPopupSelectorSingleBinding;
+import pro.androidx.databinding.SearchWithRecyclerViewBinding;
+import pro.androidx.lib.base.BaseTextWatcher;
+import pro.androidx.menu.ExtraMenuBean;
+import pro.androidx.utility.FilePathUtil;
+import pro.androidx.utility.SvgUtils;
 
 @SuppressLint({"ClickableViewAccessibility", "RtlHardcoded", "SetTextI18n", "DefaultLocale"})
 public class LogicEditorActivity extends BaseAppCompatActivity implements View.OnClickListener, Vs, View.OnTouchListener, MoreblockImporterDialog.CallBack {
@@ -1068,7 +1068,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                                         case "resource_bg":
                                         case "resource":
                                             for (String str : jC.d(scId).m()) {
-                                                // Like this in vanilla Sketchware. Don't ask me why.
+                                                // Like this in vanilla AndroidX. Don't ask me why.
                                                 //noinspection StatementWithEmptyBody
                                                 if (parameter.equals(str)) {
                                                 }
@@ -1077,7 +1077,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
                                         case "activity":
                                             for (String str : jC.b(scId).d()) {
-                                                // Like this in vanilla Sketchware. Don't ask me why.
+                                                // Like this in vanilla AndroidX. Don't ask me why.
                                                 //noinspection StatementWithEmptyBody
                                                 if (parameter.equals(str.substring(str.indexOf(".java")))) {
                                                 }
@@ -1086,7 +1086,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
                                         case "sound":
                                             for (String str : jC.d(scId).p()) {
-                                                // Like this in vanilla Sketchware. Don't ask me why.
+                                                // Like this in vanilla AndroidX. Don't ask me why.
                                                 //noinspection StatementWithEmptyBody
                                                 if (parameter.equals(str)) {
                                                 }

@@ -37,15 +37,15 @@ import dev.pranav.filepicker.FilePickerDialogFragment;
 import dev.pranav.filepicker.FilePickerOptions;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.AddMarginOnApplyWindowInsetsListener;
-import pro.sketchware.R;
-import pro.sketchware.databinding.DialogCreateNewFileLayoutBinding;
-import pro.sketchware.databinding.DialogInputLayoutBinding;
-import pro.sketchware.databinding.ManageFileBinding;
-import pro.sketchware.databinding.ManageJavaItemHsBinding;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.FileResConfig;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.DialogCreateNewFileLayoutBinding;
+import pro.androidx.databinding.DialogInputLayoutBinding;
+import pro.androidx.databinding.ManageFileBinding;
+import pro.androidx.databinding.ManageJavaItemHsBinding;
+import pro.androidx.utility.FilePathUtil;
+import pro.androidx.utility.FileResConfig;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class ManageNativelibsActivity extends BaseAppCompatActivity implements View.OnClickListener {
     private FilePickerDialogFragment filePicker;
@@ -215,7 +215,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
 
                 FileUtil.makeDir(path);
                 handleAdapter(nativeLibrariesPath);
-                SketchwareUtil.toast(Helper.getResString(R.string.manage_nativelibs_created_folder_successfully));
+                AndroidXUtil.toast(Helper.getResString(R.string.manage_nativelibs_created_folder_successfully));
 
                 dialog.dismiss();
             });
@@ -245,7 +245,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                         try {
                             FileUtil.copyDirectory(file, new File(nativeLibrariesPath + File.separator + Uri.fromFile(file).getLastPathSegment()));
                         } catch (IOException e) {
-                            runOnUiThread(() -> SketchwareUtil.toastError(Helper.getResString(R.string.manage_nativelibs_import_library_failed, e.getMessage())));
+                            runOnUiThread(() -> AndroidXUtil.toastError(Helper.getResString(R.string.manage_nativelibs_import_library_failed, e.getMessage())));
                         }
                     }
                     runOnUiThread(() -> {
@@ -272,14 +272,14 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                     String newName = Helper.getText(inputText);
                     if (!newName.isEmpty()) {
                         if (FileUtil.renameFile(path, path.substring(0, path.lastIndexOf(File.separator)) + File.separator + newName)) {
-                            SketchwareUtil.toast(Helper.getResString(R.string.common_word_renamed_successfully));
+                            AndroidXUtil.toast(Helper.getResString(R.string.common_word_renamed_successfully));
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.manage_nativelibs_renaming_failed));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.manage_nativelibs_renaming_failed));
                         }
                         handleAdapter(nativeLibrariesPath);
                         handleFab();
                     } else {
-                        SketchwareUtil.toast(Helper.getResString(R.string.common_word_nothing_changed));
+                        AndroidXUtil.toast(Helper.getResString(R.string.common_word_nothing_changed));
                     }
                     dialogInterface.dismiss();
                 })
@@ -382,7 +382,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                     if (!isFinishing() && !isDestroyed()) {
                         handleAdapter(nativeLibrariesPath);
                         if (showDeletedToast) {
-                            SketchwareUtil.toast(Helper.getResString(R.string.str_deleted));
+                            AndroidXUtil.toast(Helper.getResString(R.string.str_deleted));
                         }
                     }
                 });

@@ -13,14 +13,14 @@ import a.a.a.oq;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.LogUtil;
 import mod.jbk.util.OldResourceIdMapper;
-import pro.sketchware.R;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class EventsHandler {
 
-    public static final String CUSTOM_EVENTS_FILE_PATH = FileUtil.getExternalStorageDir() + "/.sketchware/data/system/events.json";
-    public static final String CUSTOM_LISTENERE_FILE_PATH = FileUtil.getExternalStorageDir() + "/.sketchware/data/system/listeners.json";
+    public static final String CUSTOM_EVENTS_FILE_PATH = FileUtil.getExternalStorageDir() + "/.androidx/data/system/events.json";
+    public static final String CUSTOM_LISTENERE_FILE_PATH = FileUtil.getExternalStorageDir() + "/.androidx/data/system/listeners.json";
     private static ArrayList<HashMap<String, Object>> cachedCustomEvents = readCustomEvents();
     private static ArrayList<HashMap<String, Object>> cachedCustomListeners = readCustomListeners();
 
@@ -35,7 +35,7 @@ public class EventsHandler {
      *
      * @return Array of Activity Events.
      * @apiNote Custom Activity Events can be added by writing to the file
-     * /Internal storage/.sketchware/data/system/events.json and specifying an empty string for "var"
+     * /Internal storage/.androidx/data/system/events.json and specifying an empty string for "var"
      */
     public static String[] getActivityEvents() {
         ArrayList<String> array = new ArrayList<>();
@@ -70,14 +70,14 @@ public class EventsHandler {
                         if (name instanceof String) {
                             array.add((String) name);
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
                         }
                     }
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "var", i + 1));
+                    AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "var", i + 1));
                 }
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
+                AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
             }
         }
 
@@ -114,14 +114,14 @@ public class EventsHandler {
                         if (name instanceof String) {
                             list.add((String) name);
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
                         }
                     }
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "var", i + 1));
+                    AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "var", i + 1));
                 }
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
+                AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
             }
         }
     }
@@ -155,14 +155,14 @@ public class EventsHandler {
                                 list.add((String) listener);
                             }
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "listener", i + 1));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "listener", i + 1));
                         }
                     }
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "var", i + 1));
+                    AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "var", i + 1));
                 }
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
+                AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
             }
         }
     }
@@ -201,14 +201,14 @@ public class EventsHandler {
                                 if (eventName instanceof String) {
                                     list.add((String) eventName);
                                 } else {
-                                    SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
+                                    AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
                                 }
                             }
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "listener", i + 1));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "listener", i + 1));
                         }
                     } else {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
                     }
                 }
                 break;
@@ -240,18 +240,18 @@ public class EventsHandler {
                                     try {
                                         yield OldResourceIdMapper.getDrawableFromOldResourceId(Integer.parseInt((String) icon));
                                     } catch (NumberFormatException e) {
-                                        SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "icon", i + 1));
+                                        AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "icon", i + 1));
                                         yield R.drawable.android_icon;
                                     }
                                 } else {
-                                    SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "icon", i + 1));
+                                    AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "icon", i + 1));
                                 }
                             }
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
                         }
                     } else {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
                     }
                 }
 
@@ -289,14 +289,14 @@ public class EventsHandler {
                                 if (description instanceof String) {
                                     yield (String) description;
                                 } else {
-                                    SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "description", i + 1));
+                                    AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "description", i + 1));
                                 }
                             }
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
                         }
                     } else {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
                     }
                 }
 
@@ -367,14 +367,14 @@ public class EventsHandler {
                                             .replace("$NAME", targetId.toUpperCase(Locale.ROOT));
                                     yield formattedCode.replace("%s", param != null ? param : "null");
                                 } else {
-                                    SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "code", i + 1));
+                                    AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "code", i + 1));
                                 }
                             }
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
                         }
                     } else {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
                     }
                 }
 
@@ -403,14 +403,14 @@ public class EventsHandler {
                                 if (parameters instanceof String) {
                                     yield (String) parameters;
                                 } else {
-                                    SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "parameters", i + 1));
+                                    AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "parameters", i + 1));
                                 }
                             }
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
                         }
                     } else {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
                     }
                 }
 
@@ -445,14 +445,14 @@ public class EventsHandler {
                                 if (headerSpec instanceof String) {
                                     yield ((String) headerSpec).replace("###", name);
                                 } else {
-                                    SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "header spec", i + 1));
+                                    AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "header spec", i + 1));
                                 }
                             }
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
+                            AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
                         }
                     } else {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_null_at_position, i));
                     }
                 }
 
@@ -492,11 +492,11 @@ public class EventsHandler {
                                         .replace("$NAME", var.toUpperCase(Locale.ROOT));
                                 yield formattedCode.replace("%s", param != null ? param : "null");
                             } else {
-                                SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "code", i + 1));
+                                AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "code", i + 1));
                             }
                         }
                     } else {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
                     }
                 }
 
@@ -527,11 +527,11 @@ public class EventsHandler {
                             list.addAll(new ArrayList<>(Arrays.asList(((String) imports).split("\n"))));
                         }
                     } else {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "import", i + 1));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "import", i + 1));
                     }
                 }
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
+                AndroidXUtil.toastError(Helper.getResString(R.string.events_manager_custom_event_invalid_field, "name", i + 1));
             }
         }
     }

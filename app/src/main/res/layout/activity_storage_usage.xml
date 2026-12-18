@@ -67,7 +67,7 @@
                                     android:minWidth="3dp" />
 
                                 <View
-                                    android:id="@+id/progress_sketchware"
+                                    android:id="@+id/progress_androidx"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1"
@@ -129,12 +129,12 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="@string/storage_sketchware_used"
+                                android:text="@string/storage_androidx_used"
                                 android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
                             <TextView
-                                android:id="@+id/sketchware_size"
+                                android:id="@+id/androidx_size"
                                 android:text="@string/storage_calculating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -178,7 +178,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="19dp"
-                android:text="@string/storage_sketchware_used"
+                android:text="@string/storage_androidx_used"
                 android:textAppearance="?attr/textAppearanceTitleSmall"
                 android:textColor="?attr/colorPrimary" />
 
@@ -212,7 +212,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="@string/storage_sketchware_folder"
+                                android:text="@string/storage_androidx_folder"
                                 android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                             <TextView

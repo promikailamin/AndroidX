@@ -61,17 +61,17 @@ import a.a.a.UiUtils;
 import a.a.a.uq;
 import a.a.a.MapUtils;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.activities.resourceseditor.components.utils.StringsEditorManager;
-import pro.sketchware.databinding.PropertyInputItemBinding;
-import pro.sketchware.databinding.PropertyPopupHybridBinding;
-import pro.sketchware.databinding.PropertyPopupInputTextBinding;
-import pro.sketchware.databinding.PropertyPopupParentAttrBinding;
-import pro.sketchware.databinding.StyleEditorAddAttrBinding;
-import pro.sketchware.lib.base.BaseTextWatcher;
-import pro.sketchware.lib.highlighter.SyntaxScheme;
-import pro.sketchware.lib.validator.PropertyNameValidator;
-import pro.sketchware.utility.FileUtil;
+import pro.androidx.R;
+import pro.androidx.activities.resourceseditor.components.utils.StringsEditorManager;
+import pro.androidx.databinding.PropertyInputItemBinding;
+import pro.androidx.databinding.PropertyPopupHybridBinding;
+import pro.androidx.databinding.PropertyPopupInputTextBinding;
+import pro.androidx.databinding.PropertyPopupParentAttrBinding;
+import pro.androidx.databinding.StyleEditorAddAttrBinding;
+import pro.androidx.lib.base.BaseTextWatcher;
+import pro.androidx.lib.highlighter.SyntaxScheme;
+import pro.androidx.lib.validator.PropertyNameValidator;
+import pro.androidx.utility.FileUtil;
 
 @SuppressLint("ViewConstructor")
 public class PropertyInputItem extends RelativeLayout implements View.OnClickListener {
@@ -610,7 +610,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
     private void loadStringsListMap() {
         stringsListMap.clear();
-        String filePath = FileUtil.getExternalStorageDir().concat("/.sketchware/data/").concat(sc_id.concat("/files/resource/values/strings.xml"));
+        String filePath = FileUtil.getExternalStorageDir().concat("/.androidx/data/").concat(sc_id.concat("/files/resource/values/strings.xml"));
         StringsEditorManager stringsEditorManager = new StringsEditorManager();
         stringsEditorManager.convertXmlStringsToListMap(FileUtil.readFileIfExist(filePath), stringsListMap);
 

@@ -15,9 +15,9 @@ import java.io.File;
 import java.util.Locale;
 
 import a.a.a.iB;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageImagePreviewBinding;
-import pro.sketchware.utility.SvgUtils;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageImagePreviewBinding;
+import pro.androidx.utility.SvgUtils;
 
 /**
  * Reusable controller for displaying image previews, handling Exif orientation,

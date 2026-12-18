@@ -10,7 +10,7 @@ import androidx.core.view.WindowCompat;
 
 import com.airbnb.lottie.LottieAnimationView;
 
-import pro.sketchware.R;
+import pro.androidx.R;
 
 public class LoadingDialog extends Dialog {
 
@@ -19,7 +19,7 @@ public class LoadingDialog extends Dialog {
     public LoadingDialog(Context context) {
         super(context, R.style.progress);
         setContentView(R.layout.progress);
-        animationView = findViewById(R.id.anim_sketchware);
+        animationView = findViewById(R.id.anim_androidx);
         TextView tvProgress = findViewById(R.id.tv_progress);
         tvProgress.setText(context.getString(R.string.common_message_loading));
         super.setCancelable(false);

@@ -33,10 +33,10 @@ import java.util.regex.Pattern;
 import a.a.a.bB;
 import a.a.a.UiUtils;
 import a.a.a.uq;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageCollectionImportBinding;
-import pro.sketchware.databinding.ManageImportListItemBinding;
-import pro.sketchware.utility.SvgUtils;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageCollectionImportBinding;
+import pro.androidx.databinding.ManageImportListItemBinding;
+import pro.androidx.utility.SvgUtils;
 
 /**
  * Unified activity for importing resources (images, sounds, fonts) from the user's collection.

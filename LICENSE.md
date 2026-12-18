@@ -1,9 +1,9 @@
 # License
 
-It's a complicated situation as mod. Basically, try not to use parts of Sketchware Pro's code in other serious projects which
-aren't for personal use only, as the code might and probably is an infringement of Sketchware's copyright.
+Copyright (c) 2026 MIKAILAMIN (https://github.com/promikailamin)
 
-Sketchware Pro is **not** open-source by official definition, but rather source-available - you can view it, and maybe even
-make/submit changes to it, but you don't own the code. Neither do we, in my opinion.
+AndroidX is owned, developed, and maintained by MIKAILAMIN (GitHub: `promikailamin`).
+All rights reserved.
 
-Still, feel free to fork this and improve it for personal purposes or just making Sketchware Pro better in general.
+Third-party open-source components included in this project remain under their
+respective licenses, as listed in `app/src/main/assets/oss.txt`.

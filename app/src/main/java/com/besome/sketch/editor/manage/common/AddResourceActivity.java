@@ -52,12 +52,12 @@ import a.a.a.wq;
 import a.a.a.yy;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.LogUtil;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageResourceAddBinding;
-import pro.sketchware.lib.validator.FontNameValidator;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageResourceAddBinding;
+import pro.androidx.lib.validator.FontNameValidator;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.FilePathUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 /**
  * Unified dialog activity for adding or editing a project resource (Image, Sound, or Font).
@@ -817,19 +817,19 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         final int currentGeneration = ++fontPickGeneration;
         validFontPicked = false;
         String filenameExtension = FileUtil.getFileExtension(
-                SketchwareUtil.getSafDocumentDisplayName(intentData).orElse(".ttf"));
-        SketchwareUtil.copySafDocumentToTempFile(intentData, this, filenameExtension, tempFontFile -> {
+                AndroidXUtil.getSafDocumentDisplayName(intentData).orElse(".ttf"));
+        AndroidXUtil.copySafDocumentToTempFile(intentData, this, filenameExtension, tempFontFile -> {
             if (currentGeneration != fontPickGeneration) {
                 return;
             }
             fontUri = Uri.fromFile(tempFontFile);
             if (!fontPreviewController.loadFont(tempFontFile, false)) {
                 validFontPicked = false;
-                SketchwareUtil.toastError("Warning: Font doesn't seem to be valid");
+                AndroidXUtil.toastError("Warning: Font doesn't seem to be valid");
                 return;
             }
             validFontPicked = true;
-            String extractedFontName = SketchwareUtil.getSafDocumentDisplayName(intentData)
+            String extractedFontName = AndroidXUtil.getSafDocumentDisplayName(intentData)
                     .orElse("invalid.ttf")
                     .toLowerCase(Locale.ROOT);
             int dotIndex = extractedFontName.lastIndexOf(".");
@@ -845,7 +845,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
             }
             validFontPicked = false;
             fontPreviewController.hidePreview();
-            SketchwareUtil.toast("Couldn't read picked font: " + e.getMessage());
+            AndroidXUtil.toast("Couldn't read picked font: " + e.getMessage());
             LogUtil.e("AddResourceActivity", "Failed to read picked font", e);
         }));
     }
@@ -927,7 +927,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         String soundName = Helper.getText(binding.edInput);
         String ext = FileUtil.getFileExtension(getFilenameOfPickedFile(soundUri));
 
-        SketchwareUtil.copySafDocumentToTempFile(soundUri, this, ext, tempFile -> {
+        AndroidXUtil.copySafDocumentToTempFile(soundUri, this, ext, tempFile -> {
             String soundFilePath = tempFile.getAbsolutePath();
             ProjectResourceBean resourceBean = new ProjectResourceBean(
                     ProjectResourceBean.PROJECT_RES_TYPE_FILE, soundName, soundFilePath);
@@ -954,7 +954,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
             }
             finish();
         }, e -> {
-            SketchwareUtil.toastError("Error while loading sound: " + e.getMessage());
+            AndroidXUtil.toastError("Error while loading sound: " + e.getMessage());
             LogUtil.e("AddResourceActivity", "Failed to load sound", e);
         });
     }
@@ -1125,13 +1125,13 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
     }
 
     private String getFilenameOfPickedFile(Uri input) {
-        Optional<String> displayName = SketchwareUtil.getSafDocumentDisplayName(input);
+        Optional<String> displayName = AndroidXUtil.getSafDocumentDisplayName(input);
         if (!displayName.isPresent()) return "Unknown filename";
         String name = displayName.get();
         if (name.contains(".")) {
             return name;
         }
-        Optional<String> mimeType = SketchwareUtil.doSingleStringContentQuery(input, MediaStore.MediaColumns.MIME_TYPE);
+        Optional<String> mimeType = AndroidXUtil.doSingleStringContentQuery(input, MediaStore.MediaColumns.MIME_TYPE);
         String ext = mimeType.map(s -> s.split("/")[1]).orElse("");
         return name + "." + ext;
     }

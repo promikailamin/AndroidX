@@ -67,7 +67,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
-import pro.sketchware.utility.AnalyticsHelper;
+import pro.androidx.utility.AnalyticsHelper;
 import com.topjohnwu.superuser.Shell;
 
 import java.io.File;
@@ -105,7 +105,7 @@ import mod.hey.studios.activity.managers.assets.ManageAssetsActivity;
 import mod.hey.studios.activity.managers.java.ManageJavaActivity;
 import mod.hey.studios.compiler.kotlin.KotlinCompilerBridge;
 import mod.hey.studios.project.custom_blocks.CustomBlocksDialog;
-import pro.sketchware.activities.settings.CodeShrinkingActivity;
+import pro.androidx.activities.settings.CodeShrinkingActivity;
 import mod.hey.studios.project.proguard.ProguardHandler;
 import mod.hey.studios.project.stringfog.StringfogHandler;
 import mod.hey.studios.util.Helper;
@@ -118,23 +118,23 @@ import mod.jbk.diagnostic.CompileErrorSaver;
 import mod.jbk.diagnostic.MissingFileException;
 import mod.jbk.util.LogUtil;
 import mod.khaled.logcat.LogReaderActivity;
-import pro.sketchware.R;
-import pro.sketchware.activities.debug.RemoteDebugActivity;
-import pro.sketchware.core.debug.RemoteDebugManager;
-import pro.sketchware.core.debug.RemoteDebugSettings;
-import pro.sketchware.core.debug.RemoteDeviceTarget;
-import pro.sketchware.activities.appcompat.ManageAppCompatActivity;
-import pro.sketchware.activities.editor.command.ManageXMLCommandActivity;
-import pro.sketchware.activities.editor.view.CodeViewerActivity;
-import pro.sketchware.activities.editor.view.ViewCodeEditorActivity;
-import pro.sketchware.activities.resourceseditor.ResourcesEditorActivity;
-import pro.sketchware.databinding.DesignBinding;
-import pro.sketchware.databinding.FileSelectorPopupSelectJavaBinding;
-import pro.sketchware.dialogs.BuildSettingsBottomSheet;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
-import pro.sketchware.utility.ThemeUtils;
-import pro.sketchware.utility.apk.ApkSignatures;
+import pro.androidx.R;
+import pro.androidx.activities.debug.RemoteDebugActivity;
+import pro.androidx.core.debug.RemoteDebugManager;
+import pro.androidx.core.debug.RemoteDebugSettings;
+import pro.androidx.core.debug.RemoteDeviceTarget;
+import pro.androidx.activities.appcompat.ManageAppCompatActivity;
+import pro.androidx.activities.editor.command.ManageXMLCommandActivity;
+import pro.androidx.activities.editor.view.CodeViewerActivity;
+import pro.androidx.activities.editor.view.ViewCodeEditorActivity;
+import pro.androidx.activities.resourceseditor.ResourcesEditorActivity;
+import pro.androidx.databinding.DesignBinding;
+import pro.androidx.databinding.FileSelectorPopupSelectJavaBinding;
+import pro.androidx.dialogs.BuildSettingsBottomSheet;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
+import pro.androidx.utility.ThemeUtils;
+import pro.androidx.utility.apk.ApkSignatures;
 
 public class DesignActivity extends BaseAppCompatActivity implements View.OnClickListener {
     public static String sc_id;
@@ -222,12 +222,12 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     };
 
     /**
-     * Saves the app's version information to the currently opened Sketchware project file.
+     * Saves the app's version information to the currently opened AndroidX project file.
      */
     private void saveVersionCodeInformationToProject() {
         HashMap<String, Object> projectMetadata = lC.b(sc_id);
         if (projectMetadata != null) {
-            projectMetadata.put("sketchware_ver", DeviceUtils.d(getApplicationContext()));
+            projectMetadata.put("androidx_ver", DeviceUtils.d(getApplicationContext()));
             lC.b(sc_id, projectMetadata);
         }
     }
@@ -371,7 +371,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             try {
                 installBuiltApk(settings.getTarget());
             } catch (IllegalArgumentException missingDevice) {
-                SketchwareUtil.toast(getString(R.string.remote_debug_configure));
+                AndroidXUtil.toast(getString(R.string.remote_debug_configure));
                 toRemoteDebug();
             }
         } else installBuiltApk(null);
@@ -380,7 +380,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     private void installBuiltApk(RemoteDeviceTarget runTarget) {
         if (runTarget != null) {
             if (!RemoteDebugManager.get(this).deploy(runTarget, new File(q.finalToInstallApkPath), q.packageName)) {
-                SketchwareUtil.toast(getString(R.string.remote_debug_busy));
+                AndroidXUtil.toast(getString(R.string.remote_debug_busy));
             }
             toRemoteDebug();
             return;
@@ -397,29 +397,29 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
                     Shell.cmd("cat " + apkUri + " | pm install -S " + length).to(stdout, stderr).submit(result -> {
                         if (result.isSuccess()) {
-                            SketchwareUtil.toast(Helper.getResString(R.string.design_package_installed));
+                            AndroidXUtil.toast(Helper.getResString(R.string.design_package_installed));
                             if (ConfigActivity.isSettingEnabled(ConfigActivity.SETTING_ROOT_AUTO_OPEN_AFTER_INSTALLING)) {
                                 Intent launcher = getPackageManager().getLaunchIntentForPackage(q.packageName);
                                 if (launcher != null) {
                                     startActivity(launcher);
                                 } else {
-                                    SketchwareUtil.toastError(Helper.getResString(R.string.design_couldnt_launch_project));
+                                    AndroidXUtil.toastError(Helper.getResString(R.string.design_couldnt_launch_project));
                                 }
                             }
                         } else {
                             String sharedErrorMessage = "Failed to install package, result code: " + result.getCode() + ". ";
                             String toastMessage = Helper.getResString(R.string.design_install_failed_result_code, result.getCode());
                             if (new ProguardHandler(sc_id).isDebugModeEnabled()) {
-                                String debugLogsHint = "Logs: /Internal storage/.sketchware/debug.txt";
+                                String debugLogsHint = "Logs: /Internal storage/.androidx/debug.txt";
                                 sharedErrorMessage += debugLogsHint;
                                 toastMessage += " " + debugLogsHint;
                             }
-                            SketchwareUtil.toastError(toastMessage, Toast.LENGTH_LONG);
+                            AndroidXUtil.toastError(toastMessage, Toast.LENGTH_LONG);
                             LogUtil.e("DesignActivity", sharedErrorMessage + "stdout: " + stdout + ", stderr: " + stderr);
                         }
                     });
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.design_no_root_access));
+                    AndroidXUtil.toastError(Helper.getResString(R.string.design_no_root_access));
                     requestPackageInstallerInstall();
                 }
             });
@@ -442,7 +442,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     if (launchIntent != null) {
                         startActivity(launchIntent);
                     } else {
-                        SketchwareUtil.toast(Helper.getResString(R.string.design_app_not_installed_or_no_launcher));
+                        AndroidXUtil.toast(Helper.getResString(R.string.design_app_not_installed_or_no_launcher));
                     }
                 })
                 .show();
@@ -531,13 +531,13 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             RemoteDebugSettings settings = new RemoteDebugSettings(this);
             if (settings.isRemote(sc_id)) {
                 if (RemoteDebugManager.get(this).isBusy()) {
-                    SketchwareUtil.toast(getString(R.string.remote_debug_busy));
+                    AndroidXUtil.toast(getString(R.string.remote_debug_busy));
                     return;
                 }
                 try {
                     runTarget = settings.getTarget();
                 } catch (IllegalArgumentException missingDevice) {
-                    SketchwareUtil.toast(getString(R.string.remote_debug_configure));
+                    AndroidXUtil.toast(getString(R.string.remote_debug_configure));
                     toRemoteDebug();
                     return;
                 }
@@ -565,7 +565,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             new Thread(() -> {
                 FileUtil.deleteFile(q.projectMyscPath);
                 updateBottomMenu();
-                runOnUiThread(() -> SketchwareUtil.toast(Helper.getResString(R.string.design_done_cleaning_temp_files)));
+                runOnUiThread(() -> AndroidXUtil.toast(Helper.getResString(R.string.design_done_cleaning_temp_files)));
             }).start();
             return true;
         });
@@ -580,7 +580,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         bottomMenu.add(Menu.NONE, 4, Menu.NONE, R.string.design_install_last_built_apk).setVisible(false).setOnMenuItemClickListener(item -> {
             if (FileUtil.isExistFile(q.finalToInstallApkPath)) {
                 installBuiltApk();
-            } else SketchwareUtil.toast(Helper.getResString(R.string.design_apk_doesnt_exist));
+            } else AndroidXUtil.toast(Helper.getResString(R.string.design_apk_doesnt_exist));
             return true;
         });
         bottomMenu.add(Menu.NONE, 6, Menu.NONE, R.string.design_show_apk_signatures).setVisible(false).setOnMenuItemClickListener(item -> {
@@ -931,7 +931,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 if (isFinishing()) return;
                 h();
                 if (code.isEmpty()) {
-                    SketchwareUtil.toast(Helper.getResString(R.string.design_failed_to_generate_source));
+                    AndroidXUtil.toast(Helper.getResString(R.string.design_failed_to_generate_source));
                     return;
                 }
                 var scheme = filename.endsWith(".xml") ? CodeViewerActivity.SCHEME_XML : CodeViewerActivity.SCHEME_JAVA;
@@ -1350,7 +1350,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                         dialog.setNeutralButton(R.string.common_word_create, (v, which) -> {
                             v.dismiss();
                             if (!e.getMissingFile().mkdirs()) {
-                                SketchwareUtil.toastError(Helper.getResString(R.string.design_failed_to_create_directories));
+                                AndroidXUtil.toastError(Helper.getResString(R.string.design_failed_to_create_directories));
                             }
                         });
                     } else {

@@ -33,8 +33,8 @@ import java.util.regex.Matcher;
 import a.a.a.Lx;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.utility.AndroidXUtil;
 
 /**
  * A lightweight Code Editor with syntax highlighting, auto indentation, word wrap and lines.
@@ -207,7 +207,7 @@ public class CodeEditorLayout extends LinearLayout implements TextWatcher {
                     try {
                         prettifiedString = Lx.j(Lx.j(prettifiedString, false), false);
                     } catch (Exception e) {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.code_editor_layout_error_incorrectly_nested_parentheses));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.code_editor_layout_error_incorrectly_nested_parentheses));
                         break;
                     }
 

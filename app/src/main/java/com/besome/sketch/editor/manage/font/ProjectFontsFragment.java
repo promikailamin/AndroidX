@@ -31,12 +31,12 @@ import a.a.a.oB;
 import a.a.a.qA;
 
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrManageFontListBinding;
-import pro.sketchware.databinding.ManageFontBinding;
-import pro.sketchware.databinding.ManageFontListItemBinding;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.FrManageFontListBinding;
+import pro.androidx.databinding.ManageFontBinding;
+import pro.androidx.databinding.ManageFontListItemBinding;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class ProjectFontsFragment extends qA {
 
@@ -62,7 +62,7 @@ public class ProjectFontsFragment extends qA {
                         if (getActivity() instanceof ManageFontActivity) {
                             ((ManageFontActivity) getActivity()).collectionFontsFragment.loadProjectResources();
                         }
-                        SketchwareUtil.toast(Helper.getResString(R.string.design_manager_message_add_complete));
+                        AndroidXUtil.toast(Helper.getResString(R.string.design_manager_message_add_complete));
                     }
                 }
             });
@@ -109,9 +109,9 @@ public class ProjectFontsFragment extends qA {
             String unavailableMessage = Helper.getResString(R.string.common_message_name_unavailable);
             String unavailableList = String.join(", ", unavailableResourceNames);
             String message = unavailableMessage + "\n[" + unavailableList + "]";
-            SketchwareUtil.toast(message);
+            AndroidXUtil.toast(message);
         } else {
-            SketchwareUtil.toast(Helper.getResString(R.string.design_manager_message_import_complete));
+            AndroidXUtil.toast(Helper.getResString(R.string.design_manager_message_import_complete));
             projectResourceBeans.addAll(newResourceBeans);
             adapter.notifyDataSetChanged();
         }
@@ -263,7 +263,7 @@ public class ProjectFontsFragment extends qA {
 
                 setSelectingMode(false);
                 toggleEmptyStateVisibility();
-                SketchwareUtil.toast(Helper.getResString(R.string.common_message_complete_delete));
+                AndroidXUtil.toast(Helper.getResString(R.string.common_message_complete_delete));
                 ((ManageFontActivity) requireActivity()).changeFabState(true);
             }
         });

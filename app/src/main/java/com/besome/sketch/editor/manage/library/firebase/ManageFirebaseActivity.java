@@ -35,10 +35,10 @@ import dev.pranav.filepicker.FilePickerCallback;
 import dev.pranav.filepicker.FilePickerDialogFragment;
 import dev.pranav.filepicker.FilePickerOptions;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLibraryManageFirebaseBinding;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageLibraryManageFirebaseBinding;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class ManageFirebaseActivity extends BaseAppCompatActivity implements View.OnClickListener {
     public ManageLibraryManageFirebaseBinding binding;
@@ -88,7 +88,7 @@ public class ManageFirebaseActivity extends BaseAppCompatActivity implements Vie
             s.a("P1I15", true);
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            intent.setData(Uri.parse("https://sketchware-pro.vercel.app/docs/components/Firebase/connect-to-firebase"));
+            intent.setData(Uri.parse("https://github.com/promikailamin/AndroidX/docs/components/Firebase/connect-to-firebase"));
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
             intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
@@ -148,7 +148,7 @@ public class ManageFirebaseActivity extends BaseAppCompatActivity implements Vie
                     firebaseLibraryBean.useYn = "Y";
                 }
             } else {
-                SketchwareUtil.toast(Helper.getResString(R.string.firebase_configure_firebase_first), Toast.LENGTH_LONG);
+                AndroidXUtil.toast(Helper.getResString(R.string.firebase_configure_firebase_first), Toast.LENGTH_LONG);
             }
         }
     }
@@ -346,7 +346,7 @@ public class ManageFirebaseActivity extends BaseAppCompatActivity implements Vie
 
         }
 
-        if (hasNullConfig) SketchwareUtil.toastError(notFoundLog.toString());
+        if (hasNullConfig) AndroidXUtil.toastError(notFoundLog.toString());
         configure();
     }
 

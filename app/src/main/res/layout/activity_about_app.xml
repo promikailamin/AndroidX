@@ -51,15 +51,15 @@
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/discordButton"
+        android:id="@+id/githubButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center|bottom"
         android:layout_margin="16dp"
-        android:text="@string/about_joindiscord"
+        android:text="@string/about_open_github"
         android:textColor="#FFF"
-        app:backgroundTint="#5865F2"
-        app:icon="@drawable/ic_discord"
+        app:backgroundTint="#24292F"
+        app:icon="@drawable/ic_github"
         app:iconTint="#FFF" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

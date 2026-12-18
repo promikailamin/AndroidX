@@ -16,10 +16,10 @@ import a.a.a.ProjectBuilder;
 import mod.hey.studios.util.Helper;
 import mod.jbk.build.BuildProgressReceiver;
 import mod.jbk.util.LogUtil;
-import pro.sketchware.R;
-import pro.sketchware.SketchApplication;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.AndroidXApplication;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class ProguardHandler {
     public static String ANDROID_PROGUARD_RULES_PATH = createAndroidRules();
@@ -40,8 +40,8 @@ public class ProguardHandler {
     public ProguardHandler(String sc_id) {
         scId = sc_id;
         defaultProguardRulesPath = createDefaultRules(sc_id);
-        config_path = FileUtil.getExternalStorageDir() + "/.sketchware/data/" + sc_id + "/proguard";
-        fm_config_path = FileUtil.getExternalStorageDir() + "/.sketchware/data/" + sc_id + "/proguard_fm";
+        config_path = FileUtil.getExternalStorageDir() + "/.androidx/data/" + sc_id + "/proguard";
+        fm_config_path = FileUtil.getExternalStorageDir() + "/.androidx/data/" + sc_id + "/proguard_fm";
 
         if (!FileUtil.isExistFile(config_path)) {
             FileUtil.writeFile(config_path, getDefaultConfig());
@@ -51,7 +51,7 @@ public class ProguardHandler {
     }
 
     private static String createAndroidRules() {
-        String rulePath = FileUtil.getExternalStorageDir() + "/.sketchware/libs/android-proguard-rules.pro";
+        String rulePath = FileUtil.getExternalStorageDir() + "/.androidx/libs/android-proguard-rules.pro";
 
         if (!FileUtil.isExistFile(rulePath)) {
             FileUtil.writeFile(rulePath, """
@@ -124,7 +124,7 @@ public class ProguardHandler {
     }
 
     private static String createDefaultRules(String sc_id) {
-        String path = FileUtil.getExternalStorageDir() + "/.sketchware/data/" + sc_id + "/proguard-rules.pro";
+        String path = FileUtil.getExternalStorageDir() + "/.androidx/data/" + sc_id + "/proguard-rules.pro";
 
         if (!FileUtil.isExistFile(path)) {
             FileUtil.writeFile(path, """
@@ -434,7 +434,7 @@ public class ProguardHandler {
                 + " (shrink=" + isShrinkEnabled() + ", obfuscate=" + isObfuscateEnabled()
                 + ", optimize=" + isOptimizeEnabled() + ", threads=" + getR8Threads() + ")");
         builder.logShrinkerTelemetry("shrinker_start");
-        SketchApplication.setRunningShrinker(engine);
+        AndroidXApplication.setRunningShrinker(engine);
         try {
             if (r8) {
                 progressReceiver.onProgress("Running R8 on classes...", 15);
@@ -459,11 +459,11 @@ public class ProguardHandler {
             System.gc();
             String path = logFailure(engine, t);
             progressReceiver.onProgress(engine + " skipped, dexing with D8...", 17);
-            SketchwareUtil.toast(SketchApplication.getContext().getString(
+            AndroidXUtil.toast(AndroidXApplication.getContext().getString(
                     r8 ? R.string.shrinker_skipped_r8 : R.string.shrinker_skipped_proguard, path),
                     Toast.LENGTH_LONG);
         } finally {
-            SketchApplication.setRunningShrinker(null);
+            AndroidXApplication.setRunningShrinker(null);
         }
     }
 
@@ -476,7 +476,7 @@ public class ProguardHandler {
     }
 
     private String logFailure(String engine, Throwable t) {
-        String path = FileUtil.getExternalStorageDir() + "/.sketchware/data/" + scId + "/shrinker_error.log";
+        String path = FileUtil.getExternalStorageDir() + "/.androidx/data/" + scId + "/shrinker_error.log";
         try {
             String detail;
             try {
@@ -486,7 +486,7 @@ public class ProguardHandler {
             }
             FileUtil.writeFile(path, engine + " failed on this device\n" + detail);
         } catch (Throwable ignored) {
-            path = FileUtil.getExternalStorageDir() + "/.sketchware/debug.txt";
+            path = FileUtil.getExternalStorageDir() + "/.androidx/debug.txt";
         }
         return path;
     }

@@ -35,10 +35,10 @@ import a.a.a.MapUtils;
 import mod.hey.studios.project.ProjectSettingsDialog;
 import mod.hey.studios.project.backup.BackupRestoreManager;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.activities.main.fragments.projects.ProjectsFragment;
-import pro.sketchware.databinding.BottomSheetProjectOptionsBinding;
-import pro.sketchware.databinding.MyprojectsItemBinding;
+import pro.androidx.R;
+import pro.androidx.activities.main.fragments.projects.ProjectsFragment;
+import pro.androidx.databinding.BottomSheetProjectOptionsBinding;
+import pro.androidx.databinding.MyprojectsItemBinding;
 
 public class ProjectsAdapter extends ListAdapter<HashMap<String, Object>, ProjectsAdapter.ProjectViewHolder> {
     private static final Object REFRESH_ITEMS = new Object();
@@ -145,8 +145,8 @@ public class ProjectsAdapter extends ListAdapter<HashMap<String, Object>, Projec
             lC.b(scId, projectMap);
         }
 
-        if (MapUtils.b(projectMap, "sketchware_ver") <= 0) {
-            projectMap.put("sketchware_ver", 61);
+        if (MapUtils.b(projectMap, "androidx_ver") <= 0) {
+            projectMap.put("androidx_ver", 61);
             lC.b(scId, projectMap);
         }
 

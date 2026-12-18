@@ -1,7 +1,7 @@
 package dev.aldi.sayuti.block;
 
-import static pro.sketchware.utility.ThemeUtils.getColor;
-import static pro.sketchware.utility.ThemeUtils.isDarkThemeEnabled;
+import static pro.androidx.utility.ThemeUtils.getColor;
+import static pro.androidx.utility.ThemeUtils.isDarkThemeEnabled;
 
 import android.util.Pair;
 
@@ -27,14 +27,14 @@ import mod.hey.studios.moreblock.ReturnMoreblockManager;
 import mod.hilal.saif.activities.tools.ConfigActivity;
 import mod.hilal.saif.blocks.BlocksHandler;
 import mod.pranav.viewbinding.ViewBindingBuilder;
-import pro.sketchware.R;
-import pro.sketchware.activities.resourceseditor.components.utils.StringsEditorManager;
-import pro.sketchware.blocks.ExtraBlocks;
-import pro.sketchware.control.logic.LogicClickListener;
-import pro.sketchware.utility.CustomVariableUtil;
-import pro.sketchware.utility.FileResConfig;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.activities.resourceseditor.components.utils.StringsEditorManager;
+import pro.androidx.blocks.ExtraBlocks;
+import pro.androidx.control.logic.LogicClickListener;
+import pro.androidx.utility.CustomVariableUtil;
+import pro.androidx.utility.FileResConfig;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 import mod.hey.studios.util.Helper;
 
 public class ExtraPaletteBlock {
@@ -197,7 +197,7 @@ public class ExtraPaletteBlock {
             if (split.length > 1) {
                 logicEditor.a(split[1], "v", split[0], "getVar").setTag(customVariables.get(i));
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.palette_invalid_custom_variable_data, i + 1, customVariables.get(i)));
+                AndroidXUtil.toastError(Helper.getResString(R.string.palette_invalid_custom_variable_data, i + 1, customVariables.get(i)));
             }
         }
 
@@ -410,7 +410,7 @@ public class ExtraPaletteBlock {
 
         switch (paletteId) {
             case -1:
-                String filePath = FileUtil.getExternalStorageDir().concat("/.sketchware/data/").concat(sc_id.concat("/files/resource/values/strings.xml"));
+                String filePath = FileUtil.getExternalStorageDir().concat("/.androidx/data/").concat(sc_id.concat("/files/resource/values/strings.xml"));
                 ArrayList<HashMap<String, Object>> StringsListMap = new ArrayList<>();
                 StringsEditorManager stringsEditorManager = new StringsEditorManager();
                 stringsEditorManager.convertXmlStringsToListMap(FileUtil.readFileIfExist(filePath), StringsListMap);
@@ -1229,7 +1229,7 @@ public class ExtraPaletteBlock {
                                     if (spec instanceof String specString) {
                                         logicEditor.a(specString, getTitleBgColor());
                                     } else {
-                                        SketchwareUtil.toastError(Helper.getResString(R.string.palette_custom_block_invalid_spec, paletteBlocks));
+                                        AndroidXUtil.toastError(Helper.getResString(R.string.palette_custom_block_invalid_spec, paletteBlocks));
                                     }
                                 } else {
                                     Object name = map.get("name");
@@ -1243,15 +1243,15 @@ public class ExtraPaletteBlock {
                                             logicEditor.a("", typeString, "", nameString);
                                         }
                                     } else {
-                                        SketchwareUtil.toastError(Helper.getResString(R.string.palette_custom_block_invalid_name, paletteBlocks));
+                                        AndroidXUtil.toastError(Helper.getResString(R.string.palette_custom_block_invalid_name, paletteBlocks));
                                     }
                                 }
                             } else {
-                                SketchwareUtil.toastError(Helper.getResString(R.string.palette_custom_block_invalid_type, paletteBlocks));
+                                AndroidXUtil.toastError(Helper.getResString(R.string.palette_custom_block_invalid_type, paletteBlocks));
                             }
                         }
                     } else {
-                        SketchwareUtil.toastError(Helper.getResString(R.string.palette_custom_block_invalid_palette, paletteBlocks));
+                        AndroidXUtil.toastError(Helper.getResString(R.string.palette_custom_block_invalid_palette, paletteBlocks));
                     }
                 }
                 break;

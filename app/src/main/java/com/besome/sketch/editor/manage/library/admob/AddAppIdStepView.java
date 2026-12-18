@@ -15,9 +15,9 @@ import a.a.a.Uu;
 import a.a.a.bB;
 import a.a.a.gB;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLibraryAdmobAppIdBinding;
-import pro.sketchware.databinding.ManageLibrarySettingAdmobAppIdAddBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageLibraryAdmobAppIdBinding;
+import pro.androidx.databinding.ManageLibrarySettingAdmobAppIdAddBinding;
 
 public class AddAppIdStepView extends LinearLayout implements Uu, View.OnClickListener {
     private ManageLibraryAdmobAppIdBinding binding;

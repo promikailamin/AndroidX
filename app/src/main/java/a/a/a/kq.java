@@ -5,13 +5,13 @@ import static com.google.android.material.color.MaterialColors.harmonizeWithPrim
 import android.content.Context;
 import android.view.ContextThemeWrapper;
 
-import pro.sketchware.R;
-import pro.sketchware.SketchApplication;
-import pro.sketchware.menu.DefaultExtraMenuBean;
+import pro.androidx.R;
+import pro.androidx.AndroidXApplication;
+import pro.androidx.menu.DefaultExtraMenuBean;
 
 public class kq {
     public static int a(String opcode, String blockType) {
-        Context context = new ContextThemeWrapper(SketchApplication.getContext(), R.style.Theme_SketchwarePro);
+        Context context = new ContextThemeWrapper(AndroidXApplication.getContext(), R.style.Theme_AndroidX);
         return a(context, opcode, blockType);
     }
 

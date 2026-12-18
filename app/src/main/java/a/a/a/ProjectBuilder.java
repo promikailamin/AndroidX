@@ -81,17 +81,17 @@ import mod.jbk.util.TestkeySignBridge;
 import mod.pranav.build.JarBuilder;
 import mod.pranav.build.R8Compiler;
 import mod.pranav.viewbinding.ViewBindingBuilder;
-import pro.sketchware.SketchApplication;
-import pro.sketchware.util.library.BuiltInLibraryManager;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
-import pro.sketchware.utility.StringFogRuntime;
+import pro.androidx.AndroidXApplication;
+import pro.androidx.util.library.BuiltInLibraryManager;
+import pro.androidx.utility.FilePathUtil;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
+import pro.androidx.utility.StringFogRuntime;
 import proguard.Configuration;
 import proguard.ConfigurationParser;
 import proguard.ParseException;
 import proguard.ProGuard;
-import pro.sketchware.R;
+import pro.androidx.R;
 import mod.hey.studios.util.Helper;
 
 public class ProjectBuilder {
@@ -138,7 +138,7 @@ public class ProjectBuilder {
         try {
             PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
 
-            LogUtil.d(TAG, "Running Sketchware Pro " + info.versionName + " (" + info.versionCode + ")");
+            LogUtil.d(TAG, "Running AndroidX " + info.versionName + " (" + info.versionCode + ")");
 
             ApplicationInfo applicationInfo = context.getPackageManager().getApplicationInfo(context.getPackageName(), 0);
 
@@ -179,7 +179,7 @@ public class ProjectBuilder {
         long length;
         File compareToFile = new File(targetFile);
         oB fileUtil = new oB();
-        long lengthOfFileInAssets = fileUtil.a(SketchApplication.getContext(), fileInAssets);
+        long lengthOfFileInAssets = fileUtil.a(AndroidXApplication.getContext(), fileInAssets);
         if (compareToFile.exists()) {
             length = compareToFile.length();
         } else {
@@ -192,7 +192,7 @@ public class ProjectBuilder {
         /* Delete the file */
         fileUtil.a(compareToFile);
         /* Copy the file from assets to local storage */
-        fileUtil.a(SketchApplication.getContext(), fileInAssets, targetFile);
+        fileUtil.a(AndroidXApplication.getContext(), fileInAssets, targetFile);
         return true;
     }
 
@@ -276,7 +276,7 @@ public class ProjectBuilder {
         StringBuilder classpath = new StringBuilder();
 
         /*
-         * Add yq#u (.sketchware/mysc/xxx/bin/classes) if it exists
+         * Add yq#u (.androidx/mysc/xxx/bin/classes) if it exists
          * since there might be compiled Kotlin files for ecj to use classpath as.
          */
         KotlinCompilerBridge.maybeAddKotlinFilesToClasspath(classpath, yq);
@@ -319,7 +319,7 @@ public class ProjectBuilder {
         }
 
         /* Add JARs from project's classpath */
-        String path = FileUtil.getExternalStorageDir() + "/.sketchware/data/" + yq.sc_id + "/files/classpath/";
+        String path = FileUtil.getExternalStorageDir() + "/.androidx/data/" + yq.sc_id + "/files/classpath/";
         ArrayList<String> jars = FileUtil.listFiles(path, "jar");
         classpath.append(":").append(TextUtils.join(":", jars));
 
@@ -689,10 +689,10 @@ public class ProjectBuilder {
                         }
                     }
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.build_invalid_local_lib_dex_file_path, i1), Toast.LENGTH_LONG);
+                    AndroidXUtil.toastError(Helper.getResString(R.string.build_invalid_local_lib_dex_file_path, i1), Toast.LENGTH_LONG);
                 }
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.build_invalid_local_lib_name, i1), Toast.LENGTH_LONG);
+                AndroidXUtil.toastError(Helper.getResString(R.string.build_invalid_local_lib_name, i1), Toast.LENGTH_LONG);
             }
         }
 
@@ -930,7 +930,7 @@ public class ProjectBuilder {
     private void appendFullModeKeepRules(StringBuilder rules) {
         LinkedHashSet<String> excludedPackages = new LinkedHashSet<>();
         LinkedHashSet<String> excludedNames = new LinkedHashSet<>();
-        String configPath = FileUtil.getExternalStorageDir() + "/.sketchware/data/"
+        String configPath = FileUtil.getExternalStorageDir() + "/.androidx/data/"
                 + yq.sc_id + "/excluded_library";
         if (FileUtil.isExistFile(configPath)) {
             try {
@@ -1040,7 +1040,7 @@ public class ProjectBuilder {
 
     private String writeInjectedRules() throws IOException {
         StringBuilder rules = new StringBuilder();
-        rules.append("# Added automatically by Sketchware Pro on every build\n");
+        rules.append("# Added automatically by AndroidX on every build\n");
         rules.append("-keepattributes Signature,InnerClasses,EnclosingMethod,Exceptions,*Annotation*\n");
         rules.append("-keepattributes SourceFile,LineNumberTable\n");
         rules.append("-renamesourcefileattribute SourceFile\n");
@@ -1082,7 +1082,7 @@ public class ProjectBuilder {
         appendServiceKeepRules(rules);
         appendFullModeKeepRules(rules);
 
-        File rulesFile = new File(yq.binDirectoryPath, "sketchware_extra_rules.pro");
+        File rulesFile = new File(yq.binDirectoryPath, "androidx_extra_rules.pro");
         Files.writeString(rulesFile.toPath(), rules.toString());
         return rulesFile.getAbsolutePath();
     }

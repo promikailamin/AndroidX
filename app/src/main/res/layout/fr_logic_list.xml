@@ -37,7 +37,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/search_container"
-                style="@style/Widget.SketchwarePro.TextInputLayout"
+                style="@style/Widget.AndroidX.TextInputLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"

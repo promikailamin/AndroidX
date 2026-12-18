@@ -28,10 +28,10 @@ import a.a.a.qA;
 import a.a.a.wq;
 
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrManageFontListBinding;
-import pro.sketchware.databinding.ManageFontBinding;
-import pro.sketchware.databinding.ManageFontListItemBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.FrManageFontListBinding;
+import pro.androidx.databinding.ManageFontBinding;
+import pro.androidx.databinding.ManageFontListItemBinding;
 
 public class CollectionFontsFragment extends qA {
 

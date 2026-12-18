@@ -19,9 +19,9 @@ import mod.jbk.build.BuildProgressReceiver;
 import mod.jbk.build.BuiltInLibraries;
 import mod.jbk.diagnostic.MissingFileException;
 import mod.jbk.util.LogUtil;
-import pro.sketchware.SketchApplication;
-import pro.sketchware.utility.BinaryExecutor;
-import pro.sketchware.utility.FileUtil;
+import pro.androidx.AndroidXApplication;
+import pro.androidx.utility.BinaryExecutor;
+import pro.androidx.utility.FileUtil;
 
 /**
  * A class responsible for compiling a Project's resources.
@@ -108,7 +108,7 @@ public class ResourceCompiler {
             this.buildHelper = buildHelper;
             this.aapt2 = aapt2;
             this.buildAppBundle = buildAppBundle;
-            compiledBuiltInLibraryResourcesDirectory = new File(SketchApplication.getContext().getCacheDir(), "compiledLibs");
+            compiledBuiltInLibraryResourcesDirectory = new File(AndroidXApplication.getContext().getCacheDir(), "compiledLibs");
         }
 
         @Override
@@ -367,7 +367,7 @@ public class ResourceCompiler {
         private boolean isBuiltInLibraryRecompilingNeeded(File cachedCompiledResources) {
             if (cachedCompiledResources.exists()) {
                 try {
-                    Context context = SketchApplication.getContext();
+                    Context context = AndroidXApplication.getContext();
                     return context.getPackageManager().getPackageInfo(context.getPackageName(), 0)
                             .lastUpdateTime > cachedCompiledResources.lastModified();
                 } catch (PackageManager.NameNotFoundException e) {

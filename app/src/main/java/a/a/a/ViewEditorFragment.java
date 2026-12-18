@@ -31,9 +31,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.utility.SketchwareUtil;
-import pro.sketchware.widgets.WidgetsCreatorManager;
+import pro.androidx.R;
+import pro.androidx.utility.AndroidXUtil;
+import pro.androidx.widgets.WidgetsCreatorManager;
 
 public class ViewEditorFragment extends qA {
 
@@ -98,7 +98,7 @@ public class ViewEditorFragment extends qA {
             if (requireActivity() instanceof DesignActivity designActivity) {
                 designActivity.hideViewPropertyView();
             }
-            SketchwareUtil.toast(Helper.getResString(R.string.common_word_deleted));
+            AndroidXUtil.toast(Helper.getResString(R.string.common_word_deleted));
         });
         viewProperty.setOnPropertyMoved((viewBean, up) -> {
             ArrayList<ViewBean> allViews = jC.a(sc_id).d(projectFileBean.getXmlName());

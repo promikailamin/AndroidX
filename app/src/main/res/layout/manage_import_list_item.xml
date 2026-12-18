@@ -34,5 +34,5 @@
         android:gravity="center"
         android:textColor="?colorOnSurface"
         android:textSize="10sp"
-        tools:text="sketchware_pro" />
+        tools:text="androidx_pro" />
 </LinearLayout>

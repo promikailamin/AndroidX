@@ -42,13 +42,13 @@ import mod.alucard.tn.apksigner.ApkSigner;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
 import mod.khaled.logcat.LogReaderActivity;
-import pro.sketchware.R;
-import pro.sketchware.activities.editor.component.ManageCustomComponentActivity;
-import pro.sketchware.activities.settings.SettingsActivity;
-import pro.sketchware.databinding.ActivityAppSettingsBinding;
-import pro.sketchware.databinding.DialogSelectApkToSignBinding;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.activities.editor.component.ManageCustomComponentActivity;
+import pro.androidx.activities.settings.SettingsActivity;
+import pro.androidx.databinding.ActivityAppSettingsBinding;
+import pro.androidx.databinding.DialogSelectApkToSignBinding;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 public class AppSettings extends BaseAppCompatActivity {
     @Override
@@ -225,14 +225,14 @@ public class AppSettings extends BaseAppCompatActivity {
 
         apkPathDialog.setPositiveButton(R.string.common_word_continue, (v, which) -> {
             if (!isAPKSelected[0]) {
-                SketchwareUtil.toast(getString(R.string.app_settings_select_apk_to_sign), Toast.LENGTH_SHORT);
+                AndroidXUtil.toast(getString(R.string.app_settings_select_apk_to_sign), Toast.LENGTH_SHORT);
                 shakeView(binding.selectFile);
                 return;
             }
             String input_apk_path = Helper.getText(apk_path_txt);
             String output_apk_file_name = Uri.fromFile(new File(input_apk_path)).getLastPathSegment();
             String output_apk_path = new File(Environment.getExternalStorageDirectory(),
-                    "sketchware/signed_apk/" + output_apk_file_name).getAbsolutePath();
+                    "androidx/signed_apk/" + output_apk_file_name).getAbsolutePath();
 
             if (new File(output_apk_path).exists()) {
                 MaterialAlertDialogBuilder confirmOverwrite = new MaterialAlertDialogBuilder(this);
@@ -295,7 +295,7 @@ public class AppSettings extends BaseAppCompatActivity {
                 runOnUiThread(() -> {
                     if (ApkSigner.LogCallback.errorCount.get() == 0) {
                         building_dialog.dismiss();
-                        SketchwareUtil.toast(getString(R.string.app_settings_signed_apk_saved_to,
+                        AndroidXUtil.toast(getString(R.string.app_settings_signed_apk_saved_to,
                                         Uri.fromFile(new File(outputApkPath)).getLastPathSegment()),
                                 Toast.LENGTH_LONG);
                     } else {

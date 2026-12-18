@@ -39,10 +39,10 @@ import dev.aldi.sayuti.editor.manage.ManageLocalLibraryActivity;
 import mod.hey.studios.activity.managers.nativelib.ManageNativelibsActivity;
 import mod.jbk.editor.manage.library.ExcludeBuiltInLibrariesActivity;
 import mod.jbk.editor.manage.library.ExcludeBuiltInLibrariesLibraryItemView;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLibraryBinding;
-import pro.sketchware.utility.AnalyticsHelper;
-import pro.sketchware.utility.UI;
+import pro.androidx.R;
+import pro.androidx.databinding.ManageLibraryBinding;
+import pro.androidx.utility.AnalyticsHelper;
+import pro.androidx.utility.UI;
 
 public class ManageLibraryActivity extends BaseAppCompatActivity implements View.OnClickListener {
 

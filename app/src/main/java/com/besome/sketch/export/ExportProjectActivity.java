@@ -52,12 +52,12 @@ import mod.jbk.build.BuiltInLibraries;
 import mod.jbk.build.compiler.bundle.AppBundleCompiler;
 import mod.jbk.export.GetKeyStoreCredentialsDialog;
 import mod.jbk.util.TestkeySignBridge;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ExportProjectBinding;
-import pro.sketchware.utility.AnalyticsHelper;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.androidx.R;
+import pro.androidx.databinding.ExportProjectBinding;
+import pro.androidx.utility.AnalyticsHelper;
+import pro.androidx.utility.FilePathUtil;
+import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.AndroidXUtil;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -83,15 +83,15 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
     private final oB file_utility = new oB();
     /**
-     * /sketchware/signed_apk
+     * /androidx/signed_apk
      */
     private String signed_apk_postfix;
     /**
-     * /sketchware/export_src
+     * /androidx/export_src
      */
     private String export_src_postfix;
     /**
-     * /sdcard/sketchware/export_src
+     * /sdcard/androidx/export_src
      */
     private String export_src_full_path;
     private String export_src_filename;
@@ -181,7 +181,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         }
         sign_apk_loading_anim.setVisibility(View.GONE);
         sign_apk_output_path.setText(signed_apk_postfix + File.separator + filePath);
-        SketchwareUtil.toast(Helper.getResString(R.string.sign_apk_title_export_apk_file));
+        AndroidXUtil.toast(Helper.getResString(R.string.sign_apk_title_export_apk_file));
     }
 
     /**
@@ -391,7 +391,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
                 if (isFinishing() || isDestroyed()) return;
                 Log.e("ProjectExporter", "While trying to export project's sources: "
                         + e.getMessage(), e);
-                SketchwareUtil.showAnErrorOccurredDialog(this, Log.getStackTraceString(e));
+                AndroidXUtil.showAnErrorOccurredDialog(this, Log.getStackTraceString(e));
                 export_source_output_stage.setVisibility(View.GONE);
                 export_source_loading_anim.setVisibility(View.GONE);
                 export_source_button.setVisibility(View.VISIBLE);
@@ -472,7 +472,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
             confirmationDialog.setTitle(R.string.common_word_important_note);
             confirmationDialog.setMessage("""
                     To sign an APK, you need a keystore. Use your already created one, and copy it to \
-                    /Internal storage/sketchware/keystore/release_key.jks and enter the alias's password.
+                    /Internal storage/androidx/keystore/release_key.jks and enter the alias's password.
                     
                     Note that this only signs your APK using signing scheme V1, to target Android 11+ for example, \
                     use a 3rd-party tool (for now).""");
@@ -519,9 +519,9 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
     }
 
     private void initializeOutputDirectories() {
-        signed_apk_postfix = File.separator + "sketchware" + File.separator + "signed_apk";
-        export_src_postfix = File.separator + "sketchware" + File.separator + "export_src";
-        /* /sdcard/sketchware/signed_apk */
+        signed_apk_postfix = File.separator + "androidx" + File.separator + "signed_apk";
+        export_src_postfix = File.separator + "androidx" + File.separator + "export_src";
+        /* /sdcard/androidx/signed_apk */
         String signed_apk_full_path = wq.s() + File.separator + "signed_apk";
         export_src_full_path = wq.s() + File.separator + "export_src";
 
@@ -606,7 +606,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
                 publishProgress(Helper.getResString(R.string.design_run_title_ready_to_build));
                 oB oBVar = new oB();
-                /* Check if /Internal storage/sketchware/signed_apk/ exists */
+                /* Check if /Internal storage/androidx/signed_apk/ exists */
                 if (!oBVar.e(wq.o())) {
                     /* Doesn't exist yet, let's create it */
                     oBVar.f(wq.o());
@@ -752,7 +752,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
                     String createdBundlePath = AppBundleCompiler.getDefaultAppBundleOutputFile(project_metadata).getAbsolutePath();
                     String signedAppBundleDirectoryPath = FileUtil.getExternalStorageDir()
-                            + File.separator + "sketchware"
+                            + File.separator + "androidx"
                             + File.separator + "signed_aab";
                     FileUtil.makeDir(signedAppBundleDirectoryPath);
                     String outputPath = signedAppBundleDirectoryPath + File.separator +
@@ -815,11 +815,11 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
             } catch (Throwable throwable) {
                 if (throwable instanceof LoadKeystoreException &&
                         "Incorrect password, or integrity check failed.".equals(throwable.getMessage())) {
-                    activity.get().runOnUiThread(() -> SketchwareUtil.showAnErrorOccurredDialog(activity.get(),
+                    activity.get().runOnUiThread(() -> AndroidXUtil.showAnErrorOccurredDialog(activity.get(),
                             Helper.getResString(R.string.export_project_keystore_wrong_password_or_corrupt)));
                 } else {
                     Log.e("AppExporter", throwable.getMessage(), throwable);
-                    activity.get().runOnUiThread(() -> SketchwareUtil.showAnErrorOccurredDialog(activity.get(),
+                    activity.get().runOnUiThread(() -> AndroidXUtil.showAnErrorOccurredDialog(activity.get(),
                             Log.getStackTraceString(throwable)));
                 }
 
@@ -884,7 +884,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
             }
 
             String aabFilename = getCorrectResultFilename(project_metadata.projectName + ".aab");
-            if (buildingAppBundle && new File(Environment.getExternalStorageDirectory(), "sketchware" + File.separator + "signed_aab" + File.separator + aabFilename).exists()) {
+            if (buildingAppBundle && new File(Environment.getExternalStorageDirectory(), "androidx" + File.separator + "signed_aab" + File.separator + aabFilename).exists()) {
                 MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity.get());
                 dialog.setIcon(R.drawable.open_box_48);
                 dialog.setTitle(R.string.title_finished_exporting_aab);
@@ -907,7 +907,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
             activity.get().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             // Dismiss the ProgressDialog
             activity.get().i();
-            SketchwareUtil.showAnErrorOccurredDialog(activity.get(), str);
+            AndroidXUtil.showAnErrorOccurredDialog(activity.get(), str);
             activity.get().sign_apk_output_stage.setVisibility(View.GONE);
             LottieAnimationView loading_sign_apk = this.loading_sign_apk.get();
             if (loading_sign_apk.isAnimating()) {

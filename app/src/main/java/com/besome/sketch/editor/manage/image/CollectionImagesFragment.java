@@ -34,10 +34,10 @@ import a.a.a.Op;
 import a.a.a.qA;
 import a.a.a.wq;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrManageImageListBinding;
-import pro.sketchware.databinding.ManageImageListItemBinding;
-import pro.sketchware.utility.SvgUtils;
+import pro.androidx.R;
+import pro.androidx.databinding.FrManageImageListBinding;
+import pro.androidx.databinding.ManageImageListItemBinding;
+import pro.androidx.utility.SvgUtils;
 
 public class CollectionImagesFragment extends qA implements View.OnClickListener {
 

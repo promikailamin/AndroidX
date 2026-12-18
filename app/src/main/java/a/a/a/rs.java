@@ -44,9 +44,9 @@ import mod.hey.studios.moreblock.ReturnMoreblockManager;
 import mod.hey.studios.moreblock.importer.MoreblockImporterDialog;
 import mod.hey.studios.util.Helper;
 import mod.jbk.editor.manage.MoreblockImporter;
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrLogicListBinding;
-import pro.sketchware.databinding.FrLogicListItemBinding;
+import pro.androidx.R;
+import pro.androidx.databinding.FrLogicListBinding;
+import pro.androidx.databinding.FrLogicListItemBinding;
 
 public class rs extends qA implements View.OnClickListener, MoreblockImporterDialog.CallBack {
 
