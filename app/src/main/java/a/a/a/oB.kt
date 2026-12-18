@@ -17,6 +17,10 @@ import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 class oB @JvmOverloads constructor(@JvmField var a: Boolean = false) {
+    private companion object {
+        private val CURRENT_KEY = "androidx_secure!".toByteArray(Charsets.UTF_8)
+        private val LEGACY_KEY = "sketchwaresecure".toByteArray(Charsets.UTF_8)
+    }
     fun a(context: Context, str: String): Long {
         var inputStream: InputStream? = null
         return try {
@@ -239,8 +243,16 @@ class oB @JvmOverloads constructor(@JvmField var a: Boolean = false) {
 
     @Throws(Exception::class)
     fun b(bArr: ByteArray): ByteArray {
+        return try {
+            decrypt(bArr, CURRENT_KEY)
+        } catch (_: Exception) {
+            decrypt(bArr, LEGACY_KEY)
+        }
+    }
+
+    @Throws(Exception::class)
+    private fun decrypt(bArr: ByteArray, keyBytes: ByteArray): ByteArray {
         val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
-        val keyBytes = "androidxsecure".toByteArray()
         cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(keyBytes, "AES"), IvParameterSpec(keyBytes))
         return cipher.doFinal(bArr)
     }
@@ -275,8 +287,7 @@ class oB @JvmOverloads constructor(@JvmField var a: Boolean = false) {
     @Throws(Exception::class)
     fun c(bArr: ByteArray): ByteArray {
         val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
-        val keyBytes = "androidxsecure".toByteArray()
-        cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(keyBytes, "AES"), IvParameterSpec(keyBytes))
+        cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(CURRENT_KEY, "AES"), IvParameterSpec(CURRENT_KEY))
         return cipher.doFinal(bArr)
     }
 

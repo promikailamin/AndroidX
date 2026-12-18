@@ -12,6 +12,7 @@ public class lC {
     public static DB a;
 
     public static ArrayList<HashMap<String, Object>> a() {
+        wq.migrateLegacyStorage();
         String str = "project";
         ArrayList<HashMap<String, Object>> arrayList = new ArrayList<>();
         oB oBVar = new oB();
@@ -98,6 +99,7 @@ public class lC {
     }
 
     public static void a(String str, HashMap<String, Object> hashMap) {
+        wq.migrateLegacyStorage();
         File file = new File(wq.n());
         if (!file.exists()) {
             file.mkdirs();
@@ -122,6 +124,7 @@ public class lC {
     }
 
     public static HashMap<String, Object> b(String str) {
+        wq.migrateLegacyStorage();
         Throwable e;
         oB oBVar = new oB();
         HashMap<String, Object> hashMap = null;
@@ -148,6 +151,7 @@ public class lC {
     }
 
     public static void b(String str, HashMap<String, Object> hashMap) {
+        wq.migrateLegacyStorage();
         File file = new File(wq.c(str));
         if (file.exists()) {
             String path = file + File.separator + "project";
@@ -166,7 +170,11 @@ public class lC {
                     a.put("my_app_name", hashMap.get("my_app_name"));
                     a.put("sc_ver_code", hashMap.get("sc_ver_code"));
                     a.put("sc_ver_name", hashMap.get("sc_ver_name"));
-                    a.put("androidx_ver", hashMap.get("androidx_ver"));
+                    Object version = hashMap.get("androidx_ver");
+                    if (version == null) {
+                        version = hashMap.get("sketchware_ver");
+                    }
+                    a.put("androidx_ver", version);
                     a.put("color_accent", hashMap.get("color_accent"));
                     a.put("color_primary", hashMap.get("color_primary"));
                     a.put("color_primary_dark", hashMap.get("color_primary_dark"));

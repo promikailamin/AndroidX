@@ -146,7 +146,8 @@ public class ProjectsAdapter extends ListAdapter<HashMap<String, Object>, Projec
         }
 
         if (MapUtils.b(projectMap, "androidx_ver") <= 0) {
-            projectMap.put("androidx_ver", 61);
+            int legacyVersion = MapUtils.b(projectMap, "sketchware_ver");
+            projectMap.put("androidx_ver", legacyVersion > 0 ? legacyVersion : 61);
             lC.b(scId, projectMap);
         }
 

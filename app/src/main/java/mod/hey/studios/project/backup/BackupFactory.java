@@ -36,12 +36,9 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
-import javax.crypto.Cipher;
-import javax.crypto.spec.IvParameterSpec;
-import javax.crypto.spec.SecretKeySpec;
-
 import a.a.a.lC;
 import a.a.a.MapUtils;
+import a.a.a.oB;
 import mod.hey.studios.editor.manage.block.ExtraBlockInfo;
 import mod.hey.studios.editor.manage.block.v2.BlockLoader;
 import mod.hey.studios.project.custom_blocks.CustomBlocksManager;
@@ -86,16 +83,12 @@ public class BackupFactory {
 
     private static HashMap<String, Object> getProject(File file) {
         try {
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
-            byte[] key = "androidxsecure".getBytes();
-            cipher.init(2, new SecretKeySpec(key, "AES"), new IvParameterSpec(key));
             byte[] encrypted;
             try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
                 encrypted = new byte[(int) raf.length()];
                 raf.readFully(encrypted);
             }
-            byte[] decrypted = cipher.doFinal(encrypted);
-            String decryptedString = new String(decrypted);
+            String decryptedString = new oB().a(encrypted);
 
             return new Gson().fromJson(decryptedString.trim(), Helper.TYPE_MAP);
         } catch (Exception e) {
@@ -107,10 +100,7 @@ public class BackupFactory {
         String path = file.getAbsolutePath();
 
         try {
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
-            byte[] key = "androidxsecure".getBytes();
-            cipher.init(1, new SecretKeySpec(key, "AES"), new IvParameterSpec(key));
-            byte[] encrypted = cipher.doFinal((string.trim()).getBytes());
+            byte[] encrypted = new oB().c((string.trim()).getBytes());
             try (RandomAccessFile raf = new RandomAccessFile(path, "rw")) {
                 raf.setLength(0);
                 raf.write(encrypted);

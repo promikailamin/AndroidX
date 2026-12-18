@@ -2,12 +2,18 @@ package a.a.a;
 
 import android.content.Context;
 import android.os.Environment;
+import android.util.Log;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 import pro.androidx.AndroidXApplication;
 
 public class wq {
+    private static final Object LEGACY_MIGRATION_LOCK = new Object();
 
     public static final String A = "androidx" + File.separator + "localization" + File.separator + "strings_provided.xml";
     public static final String B = "androidx" + File.separator + "signed_apk";
@@ -39,6 +45,166 @@ public class wq {
 
     public static String getAbsolutePathOf(String path) {
         return new File(Environment.getExternalStorageDirectory(), path).getAbsolutePath();
+    }
+
+    /**
+     * Moves data from the previous storage directory names to the AndroidX directories.
+     * Existing files take precedence over pre-fix AndroidX leftovers so old projects are not lost.
+     */
+    public static void migrateLegacyStorage() {
+        synchronized (LEGACY_MIGRATION_LOCK) {
+            try {
+                File root = Environment.getExternalStorageDirectory();
+                if (root == null) {
+                    return;
+                }
+                File legacyHidden = new File(root, ".sketchware");
+                File targetHidden = new File(root, ".androidx");
+                File legacyPublic = new File(root, "sketchware");
+                File targetPublic = new File(root, "androidx");
+
+                boolean migratedHidden = migrateDirectory(legacyHidden, targetHidden);
+                migrateDirectory(legacyPublic, targetPublic);
+                if (migratedHidden) {
+                    rewriteLegacySettings(targetHidden);
+                }
+            } catch (Throwable throwable) {
+                Log.w("StorageMigration", "Could not migrate legacy storage", throwable);
+            }
+        }
+    }
+
+    private static boolean migrateDirectory(File source, File destination) {
+        if (!source.exists()) {
+            return false;
+        }
+        boolean success = mergeInto(source, destination);
+        if (success) {
+            removeEmptyDirectories(source);
+        }
+        return success;
+    }
+
+    private static boolean mergeInto(File source, File destination) {
+        if (!source.exists()) {
+            return true;
+        }
+        if (!destination.exists()) {
+            if (source.renameTo(destination)) {
+                return true;
+            }
+            if (!copyRecursively(source, destination)) {
+                return false;
+            }
+            deleteRecursively(source);
+            return true;
+        }
+        if (source.isDirectory() && destination.isDirectory()) {
+            File[] children = source.listFiles();
+            if (children == null) {
+                return false;
+            }
+            boolean success = true;
+            for (File child : children) {
+                if (!mergeInto(child, new File(destination, child.getName()))) {
+                    success = false;
+                }
+            }
+            return success;
+        }
+        deleteRecursively(destination);
+        if (source.renameTo(destination)) {
+            return true;
+        }
+        if (!copyRecursively(source, destination)) {
+            return false;
+        }
+        deleteRecursively(source);
+        return true;
+    }
+
+    private static boolean copyRecursively(File source, File destination) {
+        if (source.isDirectory()) {
+            if (!destination.exists() && !destination.mkdirs()) {
+                return false;
+            }
+            File[] children = source.listFiles();
+            if (children == null) {
+                return false;
+            }
+            for (File child : children) {
+                if (!copyRecursively(child, new File(destination, child.getName()))) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        File parent = destination.getParentFile();
+        if (parent != null && !parent.exists() && !parent.mkdirs()) {
+            return false;
+        }
+        try (FileInputStream input = new FileInputStream(source);
+             FileOutputStream output = new FileOutputStream(destination)) {
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                output.write(buffer, 0, read);
+            }
+        } catch (IOException exception) {
+            return false;
+        }
+        destination.setLastModified(source.lastModified());
+        return true;
+    }
+
+    private static void deleteRecursively(File file) {
+        if (file == null || !file.exists()) {
+            return;
+        }
+        if (file.isDirectory()) {
+            File[] children = file.listFiles();
+            if (children != null) {
+                for (File child : children) {
+                    deleteRecursively(child);
+                }
+            }
+        }
+        file.delete();
+    }
+
+    private static void removeEmptyDirectories(File directory) {
+        if (directory == null || !directory.isDirectory()) {
+            return;
+        }
+        File[] children = directory.listFiles();
+        if (children == null) {
+            return;
+        }
+        for (File child : children) {
+            if (child.isDirectory()) {
+                removeEmptyDirectories(child);
+            }
+        }
+        File[] remaining = directory.listFiles();
+        if (remaining != null && remaining.length == 0) {
+            directory.delete();
+        }
+    }
+
+    private static void rewriteLegacySettings(File targetRoot) {
+        File settingsFile = new File(targetRoot, "data" + File.separator + "settings.json");
+        if (!settingsFile.isFile()) {
+            return;
+        }
+        try {
+            oB fileUtil = new oB();
+            String content = fileUtil.g(settingsFile.getAbsolutePath());
+            String updated = content.replace(".sketchware", ".androidx").replace("/sketchware", "/androidx");
+            if (!updated.equals(content)) {
+                fileUtil.b(settingsFile.getAbsolutePath(), updated);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     public static String a() {
