@@ -54,7 +54,7 @@ import pro.androidx.utility.AndroidXUtil;
 
 public class WidgetsCreatorManager {
 
-    private final String widgetResourcesDirectoryPath = "/storage/emulated/0/.androidx/resources/widgets/";
+    private final String widgetResourcesDirectoryPath = "/storage/emulated/0/.projects/resources/widgets/";
     private final String widgetsJsonFilePath = widgetResourcesDirectoryPath + "widgets.json";
     private final String widgetExportDirectoryPath = widgetResourcesDirectoryPath + "export/";
     private final ExecutorService writeExecutor = Executors.newSingleThreadExecutor();

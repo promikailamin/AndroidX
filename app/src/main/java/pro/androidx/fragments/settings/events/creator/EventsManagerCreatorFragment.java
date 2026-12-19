@@ -171,7 +171,7 @@ public class EventsManagerCreatorFragment extends qA {
             return;
         }
         ArrayList<HashMap<String, Object>> arrayList = null;
-        String concat = FileUtil.getExternalStorageDir().concat("/.androidx/data/system/events.json");
+        String concat = FileUtil.getExternalStorageDir().concat("/.projects/data/system/events.json");
         if (FileUtil.isExistFile(concat)) {
             arrayList = getGson().fromJson(FileUtil.readFile(concat), Helper.TYPE_MAP_LIST);
         }

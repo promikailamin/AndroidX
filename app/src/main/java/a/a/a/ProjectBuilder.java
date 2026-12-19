@@ -276,7 +276,7 @@ public class ProjectBuilder {
         StringBuilder classpath = new StringBuilder();
 
         /*
-         * Add yq#u (.androidx/mysc/xxx/bin/classes) if it exists
+         * Add yq#u (.projects/mysc/xxx/bin/classes) if it exists
          * since there might be compiled Kotlin files for ecj to use classpath as.
          */
         KotlinCompilerBridge.maybeAddKotlinFilesToClasspath(classpath, yq);
@@ -319,7 +319,7 @@ public class ProjectBuilder {
         }
 
         /* Add JARs from project's classpath */
-        String path = FileUtil.getExternalStorageDir() + "/.androidx/data/" + yq.sc_id + "/files/classpath/";
+        String path = FileUtil.getExternalStorageDir() + "/.projects/data/" + yq.sc_id + "/files/classpath/";
         ArrayList<String> jars = FileUtil.listFiles(path, "jar");
         classpath.append(":").append(TextUtils.join(":", jars));
 
@@ -930,7 +930,7 @@ public class ProjectBuilder {
     private void appendFullModeKeepRules(StringBuilder rules) {
         LinkedHashSet<String> excludedPackages = new LinkedHashSet<>();
         LinkedHashSet<String> excludedNames = new LinkedHashSet<>();
-        String configPath = FileUtil.getExternalStorageDir() + "/.androidx/data/"
+        String configPath = FileUtil.getExternalStorageDir() + "/.projects/data/"
                 + yq.sc_id + "/excluded_library";
         if (FileUtil.isExistFile(configPath)) {
             try {

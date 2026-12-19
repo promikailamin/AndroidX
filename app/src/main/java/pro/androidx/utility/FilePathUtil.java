@@ -6,8 +6,8 @@ import java.io.File;
 
 public class FilePathUtil {
 
-    private static final File ANDROIDX_DATA = new File(Environment.getExternalStorageDirectory(), ".androidx/data/");
-    private static final File ANDROIDX_LOCAL_LIBS = new File(Environment.getExternalStorageDirectory(), ".androidx/libs/local_libs");
+    private static final File ANDROIDX_DATA = new File(Environment.getExternalStorageDirectory(), ".projects/data/");
+    private static final File ANDROIDX_LOCAL_LIBS = new File(Environment.getExternalStorageDirectory(), ".projects/libs/local_libs");
 
     public static String getLastCompileLogPath(String sc_id) {
         return new File(ANDROIDX_DATA, sc_id + "/compile_log").getAbsolutePath();

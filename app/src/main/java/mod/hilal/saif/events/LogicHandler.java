@@ -99,7 +99,7 @@ public class LogicHandler {
                     newStr = newStr.concat("\n").concat(arr2.get(i));
                 }
             }
-            FileUtil.writeFile(FileUtil.getExternalStorageDir().concat("/.androidx/data/system/temp/").concat(javaName), newStr);
+            FileUtil.writeFile(FileUtil.getExternalStorageDir().concat("/.projects/data/system/temp/").concat(javaName), newStr);
         } catch (Exception ignored) {
         }
     }

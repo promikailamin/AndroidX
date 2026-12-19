@@ -82,7 +82,7 @@ public class ManageAppCompatActivity extends BaseAppCompatActivity {
 
         path =
                 FileUtil.getExternalStorageDir()
-                        + "/.androidx/data/"
+                        + "/.projects/data/"
                         + sc_id
                         + "/injection/appcompat/"
                         + filename.replaceAll(".xml", "");

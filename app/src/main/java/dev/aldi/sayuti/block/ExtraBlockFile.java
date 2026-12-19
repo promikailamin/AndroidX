@@ -15,9 +15,9 @@ import pro.androidx.utility.FileUtil;
 public class ExtraBlockFile {
 
     public static final File EXTRA_BLOCKS_DATA_FILE = new File(Environment.getExternalStorageDirectory(),
-            ".androidx/resources/block/My Block/block.json");
+            ".projects/resources/block/My Block/block.json");
     public static final File EXTRA_BLOCKS_PALETTE_FILE = new File(Environment.getExternalStorageDirectory(),
-            ".androidx/resources/block/My Block/palette.json");
+            ".projects/resources/block/My Block/palette.json");
 
     public static ArrayList<HashMap<String, Object>> buildInBlocks = new ArrayList<>();
 

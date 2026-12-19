@@ -23,7 +23,7 @@ import pro.androidx.utility.GsonUtils;
  *
  * Why: older versions stored these in SharedPreferences, which get wiped
  * when the app is uninstalled. The new storage lives in
- * .androidx/data/system/ and survives uninstall.
+ * .projects/data/system/ and survives uninstall.
  *
  * HOW TO REMOVE LATER
  * -------------------

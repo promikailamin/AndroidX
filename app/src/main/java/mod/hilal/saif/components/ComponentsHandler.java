@@ -603,7 +603,7 @@ public class ComponentsHandler {
     }
 
     public static String getPath() {
-        return FileUtil.getExternalStorageDir().concat("/.androidx/data/system/component.json");
+        return FileUtil.getExternalStorageDir().concat("/.projects/data/system/component.json");
     }
 
     /**

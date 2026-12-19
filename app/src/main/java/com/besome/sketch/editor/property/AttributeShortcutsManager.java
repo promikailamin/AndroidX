@@ -15,7 +15,7 @@ public class AttributeShortcutsManager {
     private List<ShortcutItem> shortcuts;
 
     public AttributeShortcutsManager() {
-        filePath = FileUtil.getExternalStorageDir() + "/.androidx/resources/" + FILE_NAME;
+        filePath = FileUtil.getExternalStorageDir() + "/.projects/resources/" + FILE_NAME;
         gson = new Gson();
         load();
     }

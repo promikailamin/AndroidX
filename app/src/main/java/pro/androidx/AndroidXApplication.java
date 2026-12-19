@@ -64,7 +64,7 @@ public class AndroidXApplication extends Application {
                      * working. Save a small log and defer the toast to the next launch
                      * instead of showing the full crash dialog. */
                     try {
-                        String path = FileUtil.getExternalStorageDir() + "/.androidx/shrinker_crash.log";
+                        String path = FileUtil.getExternalStorageDir() + "/.projects/shrinker_crash.log";
                         FileUtil.writeFile(path, activeShrinker
                                 + " failed on this device (OutOfMemoryError)\n" + throwable.getMessage());
                         deferred = getSharedPreferences(SHRINKER_PREFS, MODE_PRIVATE).edit()

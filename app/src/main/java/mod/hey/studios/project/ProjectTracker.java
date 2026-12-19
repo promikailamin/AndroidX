@@ -16,7 +16,7 @@ public class ProjectTracker {
         /*FileUtil.writeFile(
             new File(
                 Environment.getExternalStorageDirectory(),
-                ".androidx/debug.txt"
+                ".projects/debug.txt"
             ).getAbsolutePath(),
             SC_ID
         );*/

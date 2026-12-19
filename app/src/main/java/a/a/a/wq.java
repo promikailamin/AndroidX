@@ -19,26 +19,26 @@ public class wq {
     public static final String B = "androidx" + File.separator + "signed_apk";
     public static final String C = "androidx" + File.separator + "keystore";
     public static final String D = "androidx" + File.separator + "keystore" + File.separator + "release_key.jks";
-    public static final String a = ".androidx" + File.separator + "libs";
-    public static final String b = ".androidx" + File.separator + "mysc";
-    public static final String c = ".androidx" + File.separator + "mysc" + File.separator + "list";
-    public static final String d = ".androidx" + File.separator + "data";
-    public static final String e = ".androidx" + File.separator + "bak";
-    public static final String f = ".androidx" + File.separator + "temp" + File.separator + "images";
-    public static final String g = ".androidx" + File.separator + "temp" + File.separator + "sounds";
-    public static final String h = ".androidx" + File.separator + "temp" + File.separator + "fonts";
-    public static final String i = ".androidx" + File.separator + "temp" + File.separator + "proj";
-    public static final String j = ".androidx" + File.separator + "temp" + File.separator + "data";
-    public static final String l = ".androidx" + File.separator + "resources";
-    public static final String m = ".androidx" + File.separator + "resources" + File.separator + "icons";
-    public static final String n = ".androidx" + File.separator + "resources" + File.separator + "images";
-    public static final String o = ".androidx" + File.separator + "resources" + File.separator + "sounds";
-    public static final String p = ".androidx" + File.separator + "resources" + File.separator + "fonts";
-    public static final String x = ".androidx" + File.separator + "collection";
+    public static final String a = ".projects" + File.separator + "libs";
+    public static final String b = ".projects" + File.separator + "mysc";
+    public static final String c = ".projects" + File.separator + "mysc" + File.separator + "list";
+    public static final String d = ".projects" + File.separator + "data";
+    public static final String e = ".projects" + File.separator + "bak";
+    public static final String f = ".projects" + File.separator + "temp" + File.separator + "images";
+    public static final String g = ".projects" + File.separator + "temp" + File.separator + "sounds";
+    public static final String h = ".projects" + File.separator + "temp" + File.separator + "fonts";
+    public static final String i = ".projects" + File.separator + "temp" + File.separator + "proj";
+    public static final String j = ".projects" + File.separator + "temp" + File.separator + "data";
+    public static final String l = ".projects" + File.separator + "resources";
+    public static final String m = ".projects" + File.separator + "resources" + File.separator + "icons";
+    public static final String n = ".projects" + File.separator + "resources" + File.separator + "images";
+    public static final String o = ".projects" + File.separator + "resources" + File.separator + "sounds";
+    public static final String p = ".projects" + File.separator + "resources" + File.separator + "fonts";
+    public static final String x = ".projects" + File.separator + "collection";
     public static final String y = "androidx" + File.separator + "localization";
     public static final String z = "androidx" + File.separator + "localization" + File.separator + "strings.xml";
 
-    public static final String EXTRA_SYSTEM_DATA = ".androidx" + File.separator + "data" + File.separator + "system";
+    public static final String EXTRA_SYSTEM_DATA = ".projects" + File.separator + "data" + File.separator + "system";
     public static final String CUSTOM_COMPONENT_FILE = EXTRA_SYSTEM_DATA + File.separator + "component.json";
     public static final String CUSTOM_COLORS_FILE = EXTRA_SYSTEM_DATA + File.separator + "custom_colors.json";
     public static final String EXTRA_DATA_EXPORT = EXTRA_SYSTEM_DATA + File.separator + "export";
@@ -48,8 +48,8 @@ public class wq {
     }
 
     /**
-     * Moves data from the previous storage directory names to the AndroidX directories.
-     * Existing files take precedence over pre-fix AndroidX leftovers so old projects are not lost.
+     * Moves data from the previous storage directory names to the .projects directory.
+     * Existing files take precedence over legacy copies so current projects are not overwritten.
      */
     public static void migrateLegacyStorage() {
         synchronized (LEGACY_MIGRATION_LOCK) {
@@ -58,15 +58,19 @@ public class wq {
                 if (root == null) {
                     return;
                 }
-                File legacyHidden = new File(root, ".sketchware");
-                File targetHidden = new File(root, ".androidx");
+                File currentHidden = new File(root, ".projects");
+                File androidXHidden = new File(root, ".androidx");
+                File sketchwareHidden = new File(root, ".sketchware");
                 File legacyPublic = new File(root, "sketchware");
                 File targetPublic = new File(root, "androidx");
 
-                boolean migratedHidden = migrateDirectory(legacyHidden, targetHidden);
+                // Migrate the newer .androidx directory first, then fill in anything
+                // still missing from the original .sketchware directory.
+                boolean migratedHidden = migrateDirectory(androidXHidden, currentHidden);
+                migratedHidden |= migrateDirectory(sketchwareHidden, currentHidden);
                 migrateDirectory(legacyPublic, targetPublic);
                 if (migratedHidden) {
-                    rewriteLegacySettings(targetHidden);
+                    rewriteLegacySettings(currentHidden);
                 }
             } catch (Throwable throwable) {
                 Log.w("StorageMigration", "Could not migrate legacy storage", throwable);
@@ -112,13 +116,8 @@ public class wq {
             }
             return success;
         }
-        deleteRecursively(destination);
-        if (source.renameTo(destination)) {
-            return true;
-        }
-        if (!copyRecursively(source, destination)) {
-            return false;
-        }
+        // The destination already contains current data (or a conflicting entry).
+        // Keep it and drop the legacy copy so future starts do not retry forever.
         deleteRecursively(source);
         return true;
     }
@@ -199,7 +198,12 @@ public class wq {
         try {
             oB fileUtil = new oB();
             String content = fileUtil.g(settingsFile.getAbsolutePath());
-            String updated = content.replace(".sketchware", ".androidx").replace("/sketchware", "/androidx");
+            String updated = content
+                    .replace(".sketchware/", ".projects/")
+                    .replace("/.sketchware", "/.projects")
+                    .replace(".androidx/", ".projects/")
+                    .replace("/.androidx", "/.projects")
+                    .replace("/sketchware", "/androidx");
             if (!updated.equals(content)) {
                 fileUtil.b(settingsFile.getAbsolutePath(), updated);
             }
@@ -294,7 +298,7 @@ public class wq {
     }
 
     public static String c() {
-        return getAbsolutePathOf(".androidx" + File.separator + "download");
+        return getAbsolutePathOf(".projects" + File.separator + "download");
     }
 
     public static String c(String sc_id) {
@@ -355,7 +359,7 @@ public class wq {
     }
 
     public static String q() {
-        return getAbsolutePathOf(".androidx" + File.separator);
+        return getAbsolutePathOf(".projects" + File.separator);
     }
 
     public static String r() {

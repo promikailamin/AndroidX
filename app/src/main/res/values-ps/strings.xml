@@ -757,7 +757,7 @@ ACTION_VIEW
     <string name="pref_show_all_variable_blocks">ټول متغیر بلاکونه وښودل شي</string>
     <string name="pref_every_single_available_block_will">هر یو موجود بلاک به وښودل شي. د پېلټونو پرانیستل به ورو کړي!</string>
     <string name="pref_show_all_blocks_of_palettes">د پېلټونو ټول بلاکونه وښودل شي</string>
-    <string name="pref_the_default_directory_is_internal">اصلي پوښۍ /Internal storage/.androidx/backups/ ده.</string>
+    <string name="pref_the_default_directory_is_internal">اصلي پوښۍ /Internal storage/.projects/backups/ ده.</string>
     <string name="pref_automatically_installs_project_apks">د روټ لاسرسي په کارولو سره د جوړولو وروسته په اتوماتيک ډول د پروژې APK ګانې نصبوي.</string>
     <string name="pref_install_projects_with_root_access">د روټ لاسرسي سره پروژې نصب کړئ</string>
     <string name="pref_opens_projects_automatically_after">د روټ په کارولو سره د اتوماتیک نصبولو وروسته په اتوماتيک ډول پروژې پرانیزي.</string>

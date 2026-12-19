@@ -53,11 +53,11 @@ class DependencyResolver(
     }
 
     private val downloadPath: String =
-        FileUtil.getExternalStorageDir() + "/.androidx/libs/local_libs"
+        FileUtil.getExternalStorageDir() + "/.projects/libs/local_libs"
 
     private val repositoriesJson = Paths.get(
         Environment.getExternalStorageDirectory().absolutePath,
-        ".androidx",
+        ".projects",
         "libs",
         "repositories.json"
     )

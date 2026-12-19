@@ -640,7 +640,7 @@ ACTION_VIEW
     <string name="code_shrinking_enable_stringfog">StringFog</string>
     <string name="code_shrinking_stringfog_hint">Encrypts string constants at compile time. Works with any protection mode.</string>
     <string name="code_shrinking_debug">Debug mode</string>
-    <string name="code_shrinking_debug_hint">Writes engine logs, worker counts and thread/heap telemetry to /Internal storage/.androidx/debug.txt.</string>
+    <string name="code_shrinking_debug_hint">Writes engine logs, worker counts and thread/heap telemetry to /Internal storage/.projects/debug.txt.</string>
     <string name="code_shrinking_debug_note">Note: detailed logging can slow builds on devices with slow storage I/O.</string>
     <string name="shrinker_skipped_r8">R8 skipped: failed on this device. Log saved to %1$s</string>
     <string name="shrinker_skipped_proguard">ProGuard skipped: failed on this device. Log saved to %1$s</string>
@@ -792,7 +792,7 @@ ACTION_VIEW
     <string name="pref_show_all_variable_blocks">Show all variable blocks</string>
     <string name="pref_every_single_available_block_will">Every single available block will be shown. Will slow down opening palettes!</string>
     <string name="pref_show_all_blocks_of_palettes">Show all blocks of palettes</string>
-    <string name="pref_the_default_directory_is_internal">The default directory is /Internal storage/.androidx/backups/.</string>
+    <string name="pref_the_default_directory_is_internal">The default directory is /Internal storage/.projects/backups/.</string>
     <string name="pref_automatically_installs_project_apks">Automatically installs project APKs after building using root access.</string>
     <string name="pref_install_projects_with_root_access">Install projects with root access</string>
     <string name="pref_opens_projects_automatically_after">Opens projects automatically after auto-installation using root.</string>

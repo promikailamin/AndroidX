@@ -205,7 +205,7 @@
     <string name="components_manager_invalid_type_name_entry_in_custom_component">Invalid type name entry in Custom Component #%1$d</string>
     <string name="components_manager_invalid_url_entry_for_custom_component">Invalid URL entry for Custom Component #%1$d</string>
     <string name="components_manager_invalid_variable_name_entry_in_custom_component">Invalid variable name entry in Custom Component #%1$d</string>
-    <string name="config_backup_directory_message">Directory inside /Internal storage/, e.g. .androidx/backups</string>
+    <string name="config_backup_directory_message">Directory inside /Internal storage/, e.g. .projects/backups</string>
     <string name="config_backup_filename_format_message">This defines how SWB backup files get named.\nAvailable variables:\n - $projectName - Project name\n - $versionCode - App version code\n - $versionName - App version name\n - $pkgName - App package name\n - $timeInMs - Time during backup in milliseconds\n\nAdditionally, you can format your own time like this using Java\'s date formatter syntax:\n$time(yyyy-MM-dd\'T\'HHmmss)\n</string>
     <string name="config_couldnt_acquire_root">Couldn\'t acquire root access</string>
     <string name="config_couldnt_parse_app_settings">Couldn\'t parse App Settings! Restoring defaults.</string>
@@ -237,7 +237,7 @@
     <string name="design_done_cleaning_temp_files">Done cleaning temporary files!</string>
     <string name="design_failed_to_create_directories">Failed to create directory / directories!</string>
     <string name="design_failed_to_generate_source">Failed to generate source.</string>
-    <string name="design_install_failed_result_code">Failed to install package, result code: %1$d. Logs are available in /Internal storage/.androidx/debug.txt</string>
+    <string name="design_install_failed_result_code">Failed to install package, result code: %1$d. Logs are available in /Internal storage/.projects/debug.txt</string>
     <string name="design_install_last_built_apk">Install last built APK</string>
     <string name="design_install_prompt_launched">App install prompt launched</string>
     <string name="design_missing_directory_message">A directory important for building is missing. AndroidX can try creating %1$s if you\'d like to.</string>
@@ -273,9 +273,9 @@
     <string name="events_manager_event_desc_progress_update">This method receives progress updates from doInBackground method.</string>
     <string name="events_manager_event_desc_swipe_refresh">On SwipeRefreshLayout swipe</string>
     <string name="events_manager_event_desc_tab_title">return the name of current tab</string>
-    <string name="events_manager_event_exported_to">Successfully exported event to:\n/Internal storage/.androidx/data/system/export/events</string>
+    <string name="events_manager_event_exported_to">Successfully exported event to:\n/Internal storage/.projects/data/system/export/events</string>
     <string name="events_manager_events_count">Events: %1$d</string>
-    <string name="events_manager_events_exported_to">Successfully exported events to:\n/Internal storage/.androidx/data/system/export/events</string>
+    <string name="events_manager_events_exported_to">Successfully exported events to:\n/Internal storage/.projects/data/system/export/events</string>
     <string name="events_manager_events_imported">Successfully imported events</string>
     <string name="events_manager_invalid_file">Invalid file</string>
     <string name="events_manager_invalid_name_excl">Invalid name!</string>
@@ -544,7 +544,7 @@
     <string name="storage_section_auto_delete">Auto delete</string>
     <string name="storage_section_cache">Cache</string>
     <string name="storage_androidx_used">AndroidX used</string>
-    <string name="storage_androidx_folder">.androidx folder</string>
+    <string name="storage_androidx_folder">.projects folder</string>
     <string name="storage_app_files">App files</string>
     <string name="storage_app_databases">App databases</string>
     <string name="storage_temp_files">Temp build files</string>

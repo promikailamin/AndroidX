@@ -15,9 +15,9 @@ public class KotlinCompilerUtil {
     /**
      * Returns whether there are any .kt files in
      * <p>
-     * > .androidx/mysc/xxx/app/src/main/java,
-     * > .androidx/mysc/xxx/gen,
-     * > .androidx/data/xxx/files/java
+     * > .projects/mysc/xxx/app/src/main/java,
+     * > .projects/mysc/xxx/gen,
+     * > .projects/data/xxx/files/java
      * <p>
      * or not.
      */
@@ -41,17 +41,17 @@ public class KotlinCompilerUtil {
         String scId = workspace.sc_id;
         List<File> mFilesToCompile = new ArrayList<>();
 
-        // .androidx/mysc/xxx/app/src/main/java
+        // .projects/mysc/xxx/app/src/main/java
         mFilesToCompile.addAll(getSourceFiles(
                 new File(workspace.javaFilesPath)
         ));
 
-        // .androidx/mysc/xxx/gen
+        // .projects/mysc/xxx/gen
         mFilesToCompile.addAll(getSourceFiles(
                 new File(workspace.rJavaDirectoryPath)
         ));
 
-        // .androidx/data/xxx/files/java
+        // .projects/data/xxx/files/java
         mFilesToCompile.addAll(getSourceFiles(
                 new File(new FilePathUtil().getPathJava(scId))
         ));
@@ -61,7 +61,7 @@ public class KotlinCompilerUtil {
 
     /**
      * Returns a list of available kotlin compiler plugins (.jar)
-     * found in `/.androidx/data/xxx/files/kt_plugins` dir.
+     * found in `/.projects/data/xxx/files/kt_plugins` dir.
      */
     static List<File> getCompilerPlugins(yq workspace) {
         String scId = workspace.sc_id;

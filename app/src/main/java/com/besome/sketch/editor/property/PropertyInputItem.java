@@ -612,7 +612,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
     private void loadStringsListMap() {
         stringsListMap.clear();
-        String filePath = FileUtil.getExternalStorageDir().concat("/.androidx/data/").concat(sc_id.concat("/files/resource/values/strings.xml"));
+        String filePath = FileUtil.getExternalStorageDir().concat("/.projects/data/").concat(sc_id.concat("/files/resource/values/strings.xml"));
         StringsEditorManager stringsEditorManager = new StringsEditorManager();
         stringsEditorManager.convertXmlStringsToListMap(FileUtil.readFileIfExist(filePath), stringsListMap);
 

@@ -413,7 +413,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                             String sharedErrorMessage = "Failed to install package, result code: " + result.getCode() + ". ";
                             String toastMessage = Helper.getResString(R.string.design_install_failed_result_code, result.getCode());
                             if (new ProguardHandler(sc_id).isDebugModeEnabled()) {
-                                String debugLogsHint = "Logs: /Internal storage/.androidx/debug.txt";
+                                String debugLogsHint = "Logs: /Internal storage/.projects/debug.txt";
                                 sharedErrorMessage += debugLogsHint;
                                 toastMessage += " " + debugLogsHint;
                             }

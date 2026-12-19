@@ -11,7 +11,7 @@ import pro.androidx.utility.FileUtil;
 
 public class SystemLogPrinter {
 
-    private static final String PATH = FileUtil.getExternalStorageDir().concat("/.androidx/debug.txt");
+    private static final String PATH = FileUtil.getExternalStorageDir().concat("/.projects/debug.txt");
     private static final PrintStream ORIGINAL_OUT = System.out;
     private static final PrintStream ORIGINAL_ERR = System.err;
     private static PrintStream ps;

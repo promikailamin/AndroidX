@@ -743,7 +743,7 @@ ACTION_VIEW
     <string name="pref_show_all_variable_blocks">Tüm değişken bloklarını göster</string>
     <string name="pref_every_single_available_block_will">Mevcut tüm bloklar gösterilir. Paletlerin açılmasını yavaşlatır!</string>
     <string name="pref_show_all_blocks_of_palettes">Paletlerin tüm bloklarını göster</string>
-    <string name="pref_the_default_directory_is_internal">Varsayılan dizin /Internal storage/.androidx/backups/ şeklindedir.</string>
+    <string name="pref_the_default_directory_is_internal">Varsayılan dizin /Internal storage/.projects/backups/ şeklindedir.</string>
     <string name="pref_automatically_installs_project_apks">Derlemeden sonra proje APK\'larını root erişimiyle otomatik olarak kurar.</string>
     <string name="pref_install_projects_with_root_access">Projeleri root erişimiyle kur</string>
     <string name="pref_opens_projects_automatically_after">Root ile otomatik kurulumdan sonra projeleri otomatik olarak açar.</string>

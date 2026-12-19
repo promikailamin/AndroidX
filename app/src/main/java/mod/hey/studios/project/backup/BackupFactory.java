@@ -50,7 +50,7 @@ import pro.androidx.utility.AndroidXUtil;
 
 public class BackupFactory {
     public static final String EXTENSION = "swb";
-    public static final String DEF_PATH = ".androidx/backups/";
+    public static final String DEF_PATH = ".projects/backups/";
 
     private static final String[] resSubfolders = {
             "fonts", "icons", "images", "sounds"
@@ -78,7 +78,7 @@ public class BackupFactory {
 
     private static File getAllLocalLibsDir() {
         return new File(Environment.getExternalStorageDirectory(),
-                ".androidx/libs/local_libs");
+                ".projects/libs/local_libs");
     }
 
     private static HashMap<String, Object> getProject(File file) {
@@ -114,7 +114,7 @@ public class BackupFactory {
 
     public static String getNewScId() {
         File myscList = new File(Environment.getExternalStorageDirectory(),
-                ".androidx/mysc/list/");
+                ".projects/mysc/list/");
 
         ArrayList<String> list = new ArrayList<>();
         FileUtil.listDir(myscList.getAbsolutePath(), list);
@@ -810,21 +810,21 @@ public class BackupFactory {
 
     private File getDataDir() {
         return new File(Environment.getExternalStorageDirectory(),
-                ".androidx/data/" + sc_id);
+                ".projects/data/" + sc_id);
     }
 
     private File getResDir(String subfolder) {
         return new File(Environment.getExternalStorageDirectory(),
-                ".androidx/resources/" + subfolder + "/" + sc_id);
+                ".projects/resources/" + subfolder + "/" + sc_id);
     }
 
     private File getProjectPath() {
         return new File(Environment.getExternalStorageDirectory(),
-                ".androidx/mysc/list/" + sc_id + "/project");
+                ".projects/mysc/list/" + sc_id + "/project");
     }
 
     private File getLocalLibsPath() {
         return new File(Environment.getExternalStorageDirectory(),
-                ".androidx/data/" + sc_id + "/local_library");
+                ".projects/data/" + sc_id + "/local_library");
     }
 }

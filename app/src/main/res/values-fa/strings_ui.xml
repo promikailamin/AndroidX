@@ -205,7 +205,7 @@
     <string name="components_manager_invalid_type_name_entry_in_custom_component">ورودی نام نوع نامعتبر در کامپوننت سفارشی شماره #%1$d</string>
     <string name="components_manager_invalid_url_entry_for_custom_component">ورودی URL نامعتبر برای کامپوننت سفارشی شماره #%1$d</string>
     <string name="components_manager_invalid_variable_name_entry_in_custom_component">ورودی نام متغیر نامعتبر در کامپوننت سفارشی شماره #%1$d</string>
-    <string name="config_backup_directory_message">دایرکتوری داخل /Internal storage/، مثال: .androidx/backups</string>
+    <string name="config_backup_directory_message">دایرکتوری داخل /Internal storage/، مثال: .projects/backups</string>
     <string name="config_backup_filename_format_message">این مشخص می‌کند که فایل‌های پشتیبان SWB چگونه نام‌گذاری شوند.\nمتغیرهای موجود:\n - $projectName - نام پروژه\n - $versionCode - کد نسخه اپلیکیشن\n - $versionName - نام نسخه اپلیکیشن\n - $pkgName - نام پکیج اپلیکیشن\n - $timeInMs - زمان هنگام پشتیبان‌گیری به میلی‌ثانیه\n\nعلاوه بر این، می‌توانید زمان خود را با استفاده از سینتکس فرمت‌کننده تاریخ جاوا به این شکل قالب‌بندی کنید:\n$time(yyyy-MM-dd\'T\'HHmmss)\n</string>
     <string name="config_couldnt_acquire_root">نتوانست دسترسی root را کسب کند</string>
     <string name="config_couldnt_parse_app_settings">نتوانست تنظیمات اپلیکیشن را تجزیه کند! بازگردانی به پیش‌فرض‌ها.</string>
@@ -237,7 +237,7 @@
     <string name="design_done_cleaning_temp_files">پاک‌سازی فایل‌های موقت انجام شد!</string>
     <string name="design_failed_to_create_directories">ایجاد دایرکتوری / دایرکتوری‌ها ناموفق بود!</string>
     <string name="design_failed_to_generate_source">تولید منبع ناموفق بود.</string>
-    <string name="design_install_failed_result_code">نصب پکیج ناموفق بود، کد نتیجه: %1$d. لاگ‌ها در /Internal storage/.androidx/debug.txt موجود هستند</string>
+    <string name="design_install_failed_result_code">نصب پکیج ناموفق بود، کد نتیجه: %1$d. لاگ‌ها در /Internal storage/.projects/debug.txt موجود هستند</string>
     <string name="design_install_last_built_apk">نصب آخرین APK ساخته‌شده</string>
     <string name="design_install_prompt_launched">درخواست نصب اپلیکیشن راه‌اندازی شد</string>
     <string name="design_missing_directory_message">یک دایرکتوری مهم برای ساخت وجود ندارد. AndroidX می‌تواند %1$s را ایجاد کند اگر بخواهید.</string>
@@ -273,9 +273,9 @@
     <string name="events_manager_event_desc_progress_update">این متد به‌روزرسانی‌های پیشرفت را از متد doInBackground دریافت می‌کند.</string>
     <string name="events_manager_event_desc_swipe_refresh">هنگام کشیدن SwipeRefreshLayout</string>
     <string name="events_manager_event_desc_tab_title">بازگرداندن نام تب فعلی</string>
-    <string name="events_manager_event_exported_to">رویداد با موفقیت به مسیر زیر صادر شد:\n/Internal storage/.androidx/data/system/export/events</string>
+    <string name="events_manager_event_exported_to">رویداد با موفقیت به مسیر زیر صادر شد:\n/Internal storage/.projects/data/system/export/events</string>
     <string name="events_manager_events_count">رویدادها: %1$d</string>
-    <string name="events_manager_events_exported_to">رویدادها با موفقیت به مسیر زیر صادر شدند:\n/Internal storage/.androidx/data/system/export/events</string>
+    <string name="events_manager_events_exported_to">رویدادها با موفقیت به مسیر زیر صادر شدند:\n/Internal storage/.projects/data/system/export/events</string>
     <string name="events_manager_events_imported">رویدادها با موفقیت وارد شدند</string>
     <string name="events_manager_invalid_file">فایل نامعتبر</string>
     <string name="events_manager_invalid_name_excl">نام نامعتبر!</string>
@@ -544,7 +544,7 @@
     <string name="storage_section_auto_delete">حذف خودکار</string>
     <string name="storage_section_cache">کش</string>
     <string name="storage_androidx_used">مصرف AndroidX</string>
-    <string name="storage_androidx_folder">پوشهٔ .androidx</string>
+    <string name="storage_androidx_folder">پوشهٔ .projects</string>
     <string name="storage_app_files">فایل‌های برنامه</string>
     <string name="storage_app_databases">پایگاه‌های داده برنامه</string>
     <string name="storage_temp_files">فایل‌های موقت ساخت</string>
