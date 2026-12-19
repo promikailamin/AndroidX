@@ -12,6 +12,8 @@ import com.besome.sketch.beans.ProjectFileBean;
 import com.besome.sketch.beans.ViewBean;
 import com.besome.sketch.editor.manage.library.material3.Material3LibraryManager;
 
+import codeformatter.CodeFormatter;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -104,12 +106,12 @@ public class Jx {
 
     public String activityResult() {
         ArrayList<BlockBean> blocks = jC.a(projectDataManager.a).a(projectFileBean.getJavaName(), "onActivityResult_onActivityResult");
-        return Lx.j(new Fx(projectFileBean.getActivityName(), buildConfig, blocks, isViewBindingEnabled).a(), false);
+        return CodeFormatter.format(new Fx(projectFileBean.getActivityName(), buildConfig, blocks, isViewBindingEnabled).a());
     }
 
     public String initializeLogic() {
         ArrayList<BlockBean> blocks = jC.a(projectDataManager.a).a(projectFileBean.getJavaName(), "initializeLogic_initializeLogic");
-        return Lx.j(new Fx(projectFileBean.getActivityName(), buildConfig, blocks, isViewBindingEnabled).a(), false);
+        return CodeFormatter.format(new Fx(projectFileBean.getActivityName(), buildConfig, blocks, isViewBindingEnabled).a());
     }
 
     /**
@@ -698,7 +700,7 @@ public class Jx {
             code = code.replaceAll(projectFileBean.getActivityName() + "\\.this", "getContext()");
         }
 
-        return CommandBlock.CB(Lx.j(code, false));
+        return CommandBlock.CB(CodeFormatter.format(code));
     }
 
     private String getListDeclarationAndAddImports(int listType, String listName) {

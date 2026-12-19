@@ -12,7 +12,8 @@ import android.view.Window;
 
 import com.besome.sketch.editor.LogicEditorActivity;
 
-import a.a.a.Lx;
+import codeformatter.CodeFormatter;
+
 import a.a.a.Ss;
 import io.github.rosemoe.sora.widget.component.EditorAutoCompletion;
 import mod.hey.studios.code.SrcCodeEditor;
@@ -70,24 +71,7 @@ public class AsdDialog extends Dialog implements DialogInterface.OnDismissListen
             } else if (id == R.id.action_redo) {
                 binding.editor.redo();
             } else if (id == R.id.action_pretty_print) {
-                StringBuilder sb = new StringBuilder();
-                String[] split = binding.editor.getText().toString().split("\n");
-                for (String s : split) {
-                    String trim = (s + "X").trim();
-                    sb.append(trim.substring(0, trim.length() - 1));
-                    sb.append("\n");
-                }
-                boolean failed = false;
-                String code = sb.toString();
-                try {
-                    code = Lx.j(code, true);
-                } catch (Exception e) {
-                    failed = true;
-                    AndroidXUtil.toastError(Helper.getResString(R.string.asd_incorrectly_nested_parentheses));
-                }
-                if (!failed) {
-                    binding.editor.setText(code);
-                }
+                binding.editor.setText(CodeFormatter.format(binding.editor.getText().toString()));
             } else if (id == R.id.action_word_wrap) {
                 item.setChecked(!item.isChecked());
                 binding.editor.setWordwrap(item.isChecked());

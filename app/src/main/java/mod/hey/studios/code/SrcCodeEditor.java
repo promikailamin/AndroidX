@@ -12,7 +12,6 @@ import android.util.Pair;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -21,33 +20,15 @@ import androidx.core.graphics.ColorUtils;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import org.w3c.dom.Document;
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
-import org.xml.sax.InputSource;
+import codeformatter.CodeFormatter;
 
-import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.StringWriter;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.transform.OutputKeys;
-import javax.xml.transform.Transformer;
-import javax.xml.transform.TransformerFactory;
-import javax.xml.transform.dom.DOMSource;
-import javax.xml.transform.stream.StreamResult;
-import javax.xml.xpath.XPath;
-import javax.xml.xpath.XPathConstants;
-import javax.xml.xpath.XPathFactory;
-
-import a.a.a.Lx;
 import io.github.rosemoe.sora.langs.java.JavaLanguage;
 import io.github.rosemoe.sora.langs.textmate.TextMateColorScheme;
 import io.github.rosemoe.sora.widget.CodeEditor;
@@ -197,96 +178,6 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
                 break;
         }
 
-    }
-
-    public static String prettifyXml(String xml, int indentAmount, Intent extras) {
-        if (xml == null || xml.trim().isEmpty()) return xml;
-
-        try {
-            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-            DocumentBuilder builder = factory.newDocumentBuilder();
-            Document document = builder.parse(new InputSource(
-                    new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8))));
-            document.normalize();
-
-            XPath xPath = XPathFactory.newInstance().newXPath();
-            NodeList nodeList = (NodeList) xPath.evaluate(
-                    "//text()[normalize-space()='']", document, XPathConstants.NODESET);
-            for (int i = 0; i < nodeList.getLength(); ++i) {
-                Node node = nodeList.item(i);
-                node.getParentNode().removeChild(node);
-            }
-
-            Transformer transformer = TransformerFactory.newInstance().newTransformer();
-            transformer.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
-            transformer.setOutputProperty(OutputKeys.INDENT, "yes");
-            transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount",
-                    String.valueOf(indentAmount));
-
-            boolean omitXmlDecl = extras != null && extras.hasExtra("disableHeader");
-            if (omitXmlDecl) {
-                transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
-            }
-
-            StringWriter writer = new StringWriter();
-            transformer.transform(new DOMSource(document), new StreamResult(writer));
-            String result = writer.toString();
-
-            if (!omitXmlDecl && result.startsWith("<?xml")) {
-                int endOfDecl = result.indexOf("?>");
-                if (endOfDecl != -1 && endOfDecl + 2 < result.length()
-                        && result.charAt(endOfDecl + 2) != '\n') {
-                    result = result.substring(0, endOfDecl + 2) + "\n"
-                            + result.substring(endOfDecl + 2);
-                }
-            }
-
-            String[] lines = result.split("\n");
-            StringBuilder formatted = new StringBuilder();
-            for (String line : lines) {
-                String trimmed = line.trim();
-
-                if (trimmed.startsWith("<") && !trimmed.startsWith("<?")
-                        && !trimmed.startsWith("<!") && trimmed.contains(" ")
-                        && !trimmed.startsWith("</")) {
-
-                    int indentBase = line.indexOf('<');
-                    String baseIndent = " ".repeat(Math.max(0, indentBase));
-                    String attrIndent = baseIndent + "    "; // 4-space attribute indent
-
-                    boolean selfClosing = trimmed.endsWith("/>");
-                    int tagEnd = trimmed.indexOf(' ');
-
-                    if (tagEnd > 0) {
-                        String tagName = trimmed.substring(1, tagEnd);
-                        String attrPart = trimmed.substring(tagEnd + 1)
-                                .replaceAll("/?>$", "").trim();
-                        String[] attrs = attrPart.split("\\s+(?=[^=]+\\=)");
-
-                        formatted.append(baseIndent).append("<").append(tagName).append("\n");
-                        for (String attr : attrs) {
-                            formatted.append(attrIndent).append(attr.trim()).append("\n");
-                        }
-
-                        int lastNewline = formatted.lastIndexOf("\n");
-                        if (lastNewline != -1) {
-                            formatted.delete(lastNewline, formatted.length());
-                        }
-
-                        formatted.append(selfClosing ? " />" : ">").append("\n");
-                    } else {
-                        formatted.append(line).append("\n");
-                    }
-                } else {
-                    formatted.append(line).append("\n");
-                }
-            }
-
-            return formatted.toString().trim();
-
-        } catch (Exception e) {
-            return null;
-        }
     }
 
     /**
@@ -517,36 +408,11 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
 
                     case 7: // Pretty print
                         if (getIntent().hasExtra("java")) {
-                            StringBuilder b = new StringBuilder();
-
-                            for (String line : binding.editor.getText().toString().split("\n")) {
-                                String trims = (line + "X").trim();
-                                trims = trims.substring(0, trims.length() - 1);
-
-                                b.append(trims);
-                                b.append("\n");
-                            }
-
-                            boolean err = false;
-                            String ss = b.toString();
-
-                            try {
-                                ss = Lx.j(ss, true);
-                            } catch (Exception e) {
-                                err = true;
-                                AndroidXUtil.toastError(Helper.getResString(R.string.code_editor_incorrectly_nested_parentheses));
-                            }
-
-                            if (!err) binding.editor.setText(ss);
-
+                            binding.editor.setText(CodeFormatter.formatJava(
+                                    binding.editor.getText().toString()));
                         } else if (getIntent().hasExtra("xml")) {
-                            String format = prettifyXml(binding.editor.getText().toString(), 4, getIntent());
-
-                            if (format != null) {
-                                binding.editor.setText(format);
-                            } else {
-                                AndroidXUtil.toastError(Helper.getResString(R.string.code_editor_failed_to_format_xml), Toast.LENGTH_LONG);
-                            }
+                            binding.editor.setText(CodeFormatter.formatXml(
+                                    binding.editor.getText().toString()));
                         } else {
                             AndroidXUtil.toast(Helper.getResString(R.string.code_editor_only_java_xml_formattable));
                         }

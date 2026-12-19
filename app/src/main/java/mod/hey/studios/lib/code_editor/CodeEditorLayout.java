@@ -30,7 +30,8 @@ import android.widget.ScrollView;
 import java.util.List;
 import java.util.regex.Matcher;
 
-import a.a.a.Lx;
+import codeformatter.CodeFormatter;
+
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
 import pro.androidx.R;
@@ -192,26 +193,7 @@ public class CodeEditorLayout extends LinearLayout implements TextWatcher {
                     break;
 
                 case 5: // Pretty print
-                    StringBuilder string = new StringBuilder();
-                    String[] lines = getText().split("\n");
-
-                    for (String line : lines) {
-                        String tmp = line;
-                        tmp = (tmp + "X").trim();
-                        string.append(tmp.substring(0, tmp.length() - 1));
-                        string.append("\n");
-                    }
-
-                    String prettifiedString = string.toString();
-
-                    try {
-                        prettifiedString = Lx.j(Lx.j(prettifiedString, false), false);
-                    } catch (Exception e) {
-                        AndroidXUtil.toastError(Helper.getResString(R.string.code_editor_layout_error_incorrectly_nested_parentheses));
-                        break;
-                    }
-
-                    setText(prettifiedString);
+                    setText(CodeFormatter.format(getText().toString()));
                     break;
 
                 case 6: // Exit confirmation
