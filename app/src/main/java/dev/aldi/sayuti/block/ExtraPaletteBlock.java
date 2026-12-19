@@ -275,7 +275,7 @@ public class ExtraPaletteBlock {
                             logicEditor.a(Helper.getResString(R.string.palette_custom_views), getTitleBgColor());
                         }
 
-                        if (!customView.convert.equals("include")) {
+                        if (!customView.convert.equals("include") && customView.hasViewId()) {
                             String typeName = customView.convert.isEmpty() ? ViewBean.getViewTypeName(customView.type) : IdGenerator.getLastPath(customView.convert);
                             String resultId = isViewBindingEnabled ? "binding." + ViewBindingBuilder.generateParameterFromId(customView.id) : customView.id;
                             logicEditor.a(resultId, "v", typeName, "getVar").setTag(resultId);
@@ -300,7 +300,7 @@ public class ExtraPaletteBlock {
                     logicEditor.a(Helper.getResString(R.string.common_word_views), getTitleBgColor());
                 }
 
-                if (!view.convert.equals("include")) {
+                if (!view.convert.equals("include") && view.hasViewId()) {
                     if (!toNotAdd.contains("android:id")) {
                         String typeName = view.convert.isEmpty() ? ViewBean.getViewTypeName(view.type) : IdGenerator.getLastPath(view.convert);
                         logicEditor.a(isViewBindingEnabled ? "binding." + ViewBindingBuilder.generateParameterFromId(view.id) : view.id, "v", typeName, "getVar").setTag(isViewBindingEnabled ? "binding." + ViewBindingBuilder.generateParameterFromId(view.id) : view.id);
@@ -321,7 +321,7 @@ public class ExtraPaletteBlock {
                         logicEditor.a(Helper.getResString(R.string.palette_drawer_views), getTitleBgColor());
                     }
 
-                    if (!drawerView.convert.equals("include")) {
+                    if (!drawerView.convert.equals("include") && drawerView.hasViewId()) {
                         String id = "_drawer_" + drawerView.id;
                         String typeName = drawerView.convert.isEmpty() ? ViewBean.getViewTypeName(drawerView.type) : IdGenerator.getLastPath(drawerView.convert);
                         logicEditor.a(isViewBindingEnabled ? "binding.drawer." + ViewBindingBuilder.generateParameterFromId(drawerView.id) : id, "v", typeName, "getVar").setTag(id);

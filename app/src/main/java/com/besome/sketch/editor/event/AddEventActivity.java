@@ -138,6 +138,9 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
         ArrayList<ComponentBean> components = jC.a(sc_id).e(projectFile.getJavaName());
         if (views != null) {
             for (ViewBean view : views) {
+                if (!view.hasViewId()) {
+                    continue;
+                }
                 Set<String> toNotAdd = new Ox(new jq(), projectFile).readAttributesToReplace(view);
                 for (String viewEvent : oq.getEventsForClass(view.getClassInfo())) {
                     boolean exists;
@@ -202,6 +205,9 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
             ArrayList<ViewBean> drawerViews = jC.a(sc_id).d(projectFile.getDrawerXmlName());
             if (drawerViews != null) {
                 for (ViewBean drawerView : drawerViews) {
+                    if (!drawerView.hasViewId()) {
+                        continue;
+                    }
                     Set<String> toNotAdd = new Ox(new jq(), projectFile).readAttributesToReplace(drawerView);
                     for (String drawerViewEvent : oq.getEventsForClass(drawerView.getClassInfo())) {
                         boolean exists = false;

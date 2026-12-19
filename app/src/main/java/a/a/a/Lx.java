@@ -904,6 +904,9 @@ public class Lx {
         String initializers = "";
         StringBuilder initializersBuilder = new StringBuilder(initializers);
         for (ViewBean bean : views) {
+            if (!bean.hasViewId()) {
+                continue;
+            }
             Set<String> toNotAdd = ox.readAttributesToReplace(bean);
             if (!toNotAdd.contains("android:id")) {
                 initializersBuilder.append(getViewInitializerString(bean)).append("\r\n");
@@ -3370,6 +3373,9 @@ public class Lx {
         String viewsInitializer = "";
         StringBuilder viewInitBuilder = new StringBuilder(viewsInitializer);
         for (ViewBean bean : pagerItemViews) {
+            if (!bean.hasViewId()) {
+                continue;
+            }
             Set<String> toNotAdd = ox.readAttributesToReplace(bean);
             if (!toNotAdd.contains("android:id")) {
                 viewInitBuilder.append(getViewInitializerString(bean)).append("\r\n");
@@ -3459,6 +3465,9 @@ public class Lx {
         String viewsInitializer = "";
         StringBuilder viewInitBuilder = new StringBuilder(viewsInitializer);
         for (ViewBean bean : itemViews) {
+            if (!bean.hasViewId()) {
+                continue;
+            }
             Set<String> toNotAdd = ox.readAttributesToReplace(bean);
             if (!toNotAdd.contains("android:id")) {
                 viewInitBuilder.append(getViewInitializerString(bean)).append("\r\n");

@@ -185,12 +185,14 @@ public class ViewBeanParser {
                     var className = getNameFromTag(name);
                     int type = getViewTypeByClassName(name);
 
-                    // Get view ID, either from attributes or generate a unique ID
+                    // Get view ID, either from attributes or generate a unique ID.
+                    // A missing android:id means the view has no user-facing ID: we still
+                    // keep an internal generated id for editor bookkeeping, but mark
+                    // hasId=false so no android:id is emitted and no Java field is generated.
                     String attrId = parser.getAttributeValue(null, "android:id");
-                    String id =
-                            attrId != null && !ids.contains(parseReferName(attrId, "/"))
-                                    ? parseReferName(attrId, "/")
-                                    : generateUniqueId(ids, type, className);
+                    String parsedAttrId = attrId != null ? parseReferName(attrId, "/") : null;
+                    boolean hasExplicitId = parsedAttrId != null && !parsedAttrId.isEmpty() && !ids.contains(parsedAttrId);
+                    String id = hasExplicitId ? parsedAttrId : generateUniqueId(ids, type, className);
 
                     // Special case for 'include' tag with layout reference, treated as ID in
                     // ViewBean
@@ -202,6 +204,7 @@ public class ViewBeanParser {
                     }
 
                     ViewBean bean = new ViewBean(id, type);
+                    bean.hasId = hasExplicitId && !className.equals("include");
 
                     bean.convert = name;
 

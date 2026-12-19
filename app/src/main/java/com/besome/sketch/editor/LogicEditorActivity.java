@@ -1608,7 +1608,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         for (ViewBean viewBean : views) {
             String convert = viewBean.convert;
             String typeName = convert.isEmpty() ? ViewBean.getViewTypeName(viewBean.type) : IdGenerator.getLastPath(convert);
-            if (!convert.equals("include")) {
+            if (!convert.equals("include") && viewBean.hasViewId()) {
                 Set<String> toNotAdd = new Ox(new jq(), M).readAttributesToReplace(viewBean);
                 if (!toNotAdd.contains("android:id")) {
                     String classInfo = ss.getClassInfo().getClassName();

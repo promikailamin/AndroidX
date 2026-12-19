@@ -184,7 +184,11 @@ public class Jx {
     private String getLauncherActivity(String packageName) {
         String theImport = "";
 
-        String activityName = ProjectFileBean.getActivityName(AndroidManifestInjector.getLauncherActivity(projectDataManager.a));
+        String launcherActivity = AndroidManifestInjector.getLauncherActivity(projectDataManager.a);
+        if (launcherActivity == null || launcherActivity.isEmpty()) {
+            return theImport;
+        }
+        String activityName = AndroidManifestInjector.normalizeLauncherActivity(launcherActivity);
         if (!activityName.equals("MainActivity")) {
             theImport = "import " + packageName + "." + activityName + ";" + EOL;
         }
@@ -603,6 +607,9 @@ public class Jx {
 
         ArrayList<ViewBean> beans = projectDataManager.d(projectFileBean.getXmlName());
         for (ViewBean next : beans) {
+            if (!next.hasViewId()) {
+                continue;
+            }
             if (next.type == ViewBean.VIEW_TYPE_WIDGET_MAPVIEW) {
                 eventManager.addLifecycleEvent("onStart", "MapView", next.id);
                 eventManager.addLifecycleEvent("onResume", "MapView", next.id);
@@ -943,6 +950,9 @@ public class Jx {
 
     private void addAdapterCode() {
         for (ViewBean viewBean : projectDataManager.f(projectFileBean.getXmlName())) {
+            if (!viewBean.hasViewId()) {
+                continue;
+            }
             String xmlName = ProjectFileBean.getXmlName(viewBean.customView);
             projectFileBean.getJavaName();
             String eventName = viewBean.id + "_onBindCustomView";
@@ -1071,7 +1081,7 @@ public class Jx {
     private void addDrawerComponentInitializer() {
         ArrayList<ViewBean> viewBeans = projectDataManager.d(projectFileBean.getXmlName());
         for (ViewBean viewBean : viewBeans) {
-            if (!viewBean.convert.equals("include")) {
+            if (!viewBean.convert.equals("include") && viewBean.hasViewId()) {
                 Set<String> toNotAdd = ox.readAttributesToReplace(viewBean);
                 if (!toNotAdd.contains("android:id")) {
                     initializeMethodCode.add(getViewInitializer(viewBean));
@@ -1082,7 +1092,7 @@ public class Jx {
             if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER)) {
                 ArrayList<ViewBean> drawerBeans = projectDataManager.d(projectFileBean.getDrawerXmlName());
                 for (ViewBean viewBean : drawerBeans) {
-                    if (!viewBean.convert.equals("include")) {
+                    if (!viewBean.convert.equals("include") && viewBean.hasViewId()) {
                         Set<String> toNotAdd = ox.readAttributesToReplace(viewBean);
                         if (!toNotAdd.contains("android:id")) {
                             initializeMethodCode.add(getDrawerViewInitializer(viewBean));
@@ -1132,7 +1142,7 @@ public class Jx {
             lists.add(getListDeclarationAndAddImports(next2.first, next2.second));
         }
         for (ViewBean viewBean : projectDataManager.d(projectFileBean.getXmlName())) {
-            if (!viewBean.convert.equals("include")) {
+            if (!viewBean.convert.equals("include") && viewBean.hasViewId()) {
                 Set<String> toNotAdd = ox.readAttributesToReplace(viewBean);
                 if (!toNotAdd.contains("android:id")) {
                     String viewDeclarations = getViewDeclarationAndAddImports(viewBean);
@@ -1145,7 +1155,7 @@ public class Jx {
 
         if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER)) {
             for (ViewBean viewBean : projectDataManager.d(projectFileBean.getDrawerXmlName())) {
-                if (!viewBean.convert.equals("include")) {
+                if (!viewBean.convert.equals("include") && viewBean.hasViewId()) {
                     Set<String> toNotAdd = ox.readAttributesToReplace(viewBean);
                     if (!toNotAdd.contains("android:id")) {
                         String drawerViewDeclarations = getDrawerViewDeclarationAndAddImports(viewBean);

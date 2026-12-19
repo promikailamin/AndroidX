@@ -163,13 +163,10 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
 
         dialog.setView(view);
         dialog.setPositiveButton(R.string.common_word_save, (v, which) -> {
-            if (!Helper.getText(activity_name_input).trim().isEmpty()) {
-                AndroidManifestInjector.setLauncherActivity(sc_id, Helper.getText(activity_name_input));
-                AndroidXUtil.toast(getString(R.string.common_word_saved));
-                v.dismiss();
-            } else {
-                activity_name_input.setError(getString(R.string.manifest_injection_enter_activity_name));
-            }
+            // An empty value is valid: it disables the launcher activity entirely
+            AndroidManifestInjector.setLauncherActivity(sc_id, Helper.getText(activity_name_input).trim());
+            AndroidXUtil.toast(getString(R.string.common_word_saved));
+            v.dismiss();
         });
         dialog.setNegativeButton(R.string.common_word_cancel, null);
         dialog.show();

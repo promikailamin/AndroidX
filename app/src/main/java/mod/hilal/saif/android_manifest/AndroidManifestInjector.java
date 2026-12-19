@@ -4,6 +4,7 @@ import static pro.androidx.utility.GsonUtils.getGson;
 
 import android.os.Environment;
 
+import com.besome.sketch.beans.ProjectFileBean;
 import com.google.gson.JsonParseException;
 
 import java.io.File;
@@ -174,23 +175,113 @@ public class AndroidManifestInjector {
         return false;
     }
 
+    /**
+     * Default launcher activity class name. Projects without a saved launcher file use this
+     * instead of the legacy raw "main" file-name value.
+     */
+    public static final String DEFAULT_LAUNCHER_ACTIVITY = "MainActivity";
+
+    /**
+     * @return The stored launcher activity class name (e.g. "MainActivity"), the default
+     * "MainActivity" when no launcher file exists, or an empty string when the user explicitly
+     * saved an empty launcher activity (meaning the project has no launcher activity).
+     */
     public static String getLauncherActivity(String projectId) {
         File launcherActivityFile = getPathAndroidManifestLauncherActivity(projectId);
 
-        if (launcherActivityFile.exists()) {
-            String launcherActivity = FileUtil.readFile(launcherActivityFile.getAbsolutePath());
-
-            if (!launcherActivity.contains(" ") && !launcherActivity.contains(".")) {
-                return launcherActivity;
-            }
+        if (!launcherActivityFile.exists()) {
+            return DEFAULT_LAUNCHER_ACTIVITY;
         }
 
-        return "main";
+        String launcherActivity = FileUtil.readFile(launcherActivityFile.getAbsolutePath());
+        if (launcherActivity == null) {
+            return DEFAULT_LAUNCHER_ACTIVITY;
+        }
+        launcherActivity = launcherActivity.trim();
+        if (launcherActivity.isEmpty()) {
+            return "";
+        }
+        return normalizeLauncherActivity(launcherActivity);
+    }
+
+    /**
+     * Resolves a launcher value to the activity class name (e.g. "MainActivity").
+     * Accepts activity names, leading-dot/full class names and the legacy lower-case
+     * file-name form (e.g. "main" -> "MainActivity").
+     */
+    public static String normalizeLauncherActivity(String value) {
+        if (value == null) {
+            return "";
+        }
+        String v = value.trim();
+        if (v.isEmpty()) {
+            return "";
+        }
+        if (v.contains(" ")) {
+            // Invalid injected value, fall back to default
+            return DEFAULT_LAUNCHER_ACTIVITY;
+        }
+        if (v.startsWith(".")) {
+            v = v.substring(1);
+        }
+        if (v.contains(".")) {
+            v = v.substring(v.lastIndexOf('.') + 1);
+        }
+        if (v.isEmpty()) {
+            return DEFAULT_LAUNCHER_ACTIVITY;
+        }
+        if (!v.endsWith("Activity")) {
+            v = ProjectFileBean.getActivityName(v);
+        }
+        return v;
+    }
+
+    public static boolean hasLauncherActivity(String projectId) {
+        String launcherActivity = getLauncherActivity(projectId);
+        return launcherActivity != null && !launcherActivity.isEmpty();
+    }
+
+    /**
+     * Removes {@code <intent-filter>} blocks containing both ACTION_MAIN and CATEGORY_LAUNCHER
+     * from a raw manifest injection value.
+     */
+    public static String removeLauncherIntentFilters(String value) {
+        if (value == null || !value.contains("<intent-filter")) {
+            return value;
+        }
+        StringBuilder result = new StringBuilder();
+        int index = 0;
+        while (true) {
+            int start = value.indexOf("<intent-filter", index);
+            if (start < 0) {
+                result.append(value.substring(index));
+                break;
+            }
+            int end = value.indexOf("</intent-filter>", start);
+            if (end < 0) {
+                result.append(value.substring(index));
+                break;
+            }
+            end += "</intent-filter>".length();
+            String block = value.substring(start, end);
+            result.append(value, index, start);
+            boolean isLauncherFilter = block.contains("android.intent.action.MAIN")
+                    && block.contains("android.intent.category.LAUNCHER");
+            if (!isLauncherFilter) {
+                result.append(block);
+            }
+            index = end;
+        }
+        return result.toString();
     }
 
     public static void setLauncherActivity(String projectId, String a) {
+        String value = a == null ? "" : a.trim();
+        if (!value.isEmpty()) {
+            value = normalizeLauncherActivity(value);
+        }
         FileUtil.writeFile(getPathAndroidManifestLauncherActivity(projectId).getAbsolutePath(),
-                a);
+                value);
     }
 
     public static String mHolder(String m, String projectId) {
@@ -208,7 +299,11 @@ public class AndroidManifestInjector {
                     Object value = activityComponents.get("value");
 
                     if (value instanceof String) {
-                        if (!((String) value).trim().isEmpty()) {
+                        String componentValue = (String) value;
+                        if (!hasLauncherActivity(projectId)) {
+                            componentValue = removeLauncherIntentFilters(componentValue);
+                        }
+                        if (!componentValue.trim().isEmpty()) {
                             for (int k = 3; k < manifestLines.size(); k++) {
                                 String line = manifestLines.get(k);
                                 String _line = manifestLines.get(k - 1);
@@ -228,9 +323,9 @@ public class AndroidManifestInjector {
 
                                             if (hasShortClosing) {
                                                 manifestLines.set(q - 1, manifestLines.get(q - 1).replace(spaceBeforeClosing ? "\" />" : "\"/>", "\">"));
-                                                manifestLines.set(q - 1, manifestLines.get(q - 1) + "\r\n" + value + "\r\n" + "</activity>");
+                                                manifestLines.set(q - 1, manifestLines.get(q - 1) + "\r\n" + componentValue + "\r\n" + "</activity>");
                                             } else {
-                                                manifestLines.set(q - 2, manifestLines.get(q - 2) + "\r\n" + value);
+                                                manifestLines.set(q - 2, manifestLines.get(q - 2) + "\r\n" + componentValue);
                                             }
                                             break;
                                         }
@@ -306,7 +401,13 @@ public class AndroidManifestInjector {
                     Object value = attribute.get("value");
 
                     if (value instanceof String) {
-                        nx.addAttributeValue((String) value);
+                        String injection = (String) value;
+                        if (!hasLauncherActivity(projectId)) {
+                            injection = removeLauncherIntentFilters(injection);
+                        }
+                        if (injection != null && !injection.trim().isEmpty()) {
+                            nx.addAttributeValue(injection);
+                        }
                     } else {
                         AndroidXUtil.toastError(Helper.getResString(R.string.android_manifest_injector_manifest_injection_invalid_value, i + 1));
                     }

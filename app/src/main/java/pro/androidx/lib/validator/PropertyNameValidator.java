@@ -18,6 +18,7 @@ public class PropertyNameValidator extends MB {
     private final ArrayList<String> fileNames;
     private final String value;
     private final Pattern pattern = Pattern.compile("^[a-zA-Z][a-zA-Z0-9_]*");
+    private boolean allowEmpty = false;
 
     public PropertyNameValidator(Context context, TextInputLayout textInputLayout,
                                  String[] reservedNames, String[] reservedMethodNames,
@@ -30,13 +31,22 @@ public class PropertyNameValidator extends MB {
         this.value = value;
     }
 
+    public void setAllowEmpty(boolean allowEmpty) {
+        this.allowEmpty = allowEmpty;
+    }
+
     @Override
     public void onTextChanged(CharSequence charSequence, int start, int before, int count) {
         String trimmedLowerName = charSequence.toString().trim().toLowerCase(Locale.ROOT);
         if (trimmedLowerName.length() < 1) {
-            b.setErrorEnabled(true);
-            b.setError(a.getString(R.string.invalid_value_min_lenth, 1));
-            d = false;
+            if (allowEmpty) {
+                b.setErrorEnabled(false);
+                d = true;
+            } else {
+                b.setErrorEnabled(true);
+                b.setError(a.getString(R.string.invalid_value_min_lenth, 1));
+                d = false;
+            }
             return;
         }
         if (trimmedLowerName.length() > 100) {

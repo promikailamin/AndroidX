@@ -82,8 +82,13 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
 
         switch (property) {
             case "property_id" -> {
-                String id = isGeneratedId ? bean.id.substring(1) : bean.id;
-                setupInputProperty(property, id, isGeneratedId, null);
+                if (!bean.hasViewId()) {
+                    // No Android id yet: show empty and let the user assign one later
+                    setupInputProperty(property, "", false, null);
+                } else {
+                    String id = isGeneratedId ? bean.id.substring(1) : bean.id;
+                    setupInputProperty(property, id, isGeneratedId, null);
+                }
             }
             case "property_layout_width" -> setupMeasureProperty(property, bean.layout.width, isNotAdview);
             case "property_layout_height" -> setupMeasureProperty(property, bean.layout.height, isNotAdview);
@@ -273,7 +278,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
             setupBasicAndLayoutProperties(bean);
         } else {
             if (getOrientation() == LinearLayout.VERTICAL) {
-                setupInputProperty("property_id", bean.id);
+                setupInputProperty("property_id", bean.hasViewId() ? bean.id : "");
             }
 
             setupSpecialWidgetProperties(bean);
@@ -281,7 +286,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
             setupTextProperties(bean);
             setupVisualProperties(bean);
             if (getOrientation() == LinearLayout.HORIZONTAL) {
-                setupInputProperty("property_id", bean.id);
+                setupInputProperty("property_id", bean.hasViewId() ? bean.id : "");
             }
         }
     }
@@ -792,8 +797,13 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
                     case "property_id" -> {
                         String var5 = bean.id;
                         bean.preId = var5;
+                        String newId = inputItem.getValue();
                         if (var5.charAt(0) != '_') {
-                            bean.id = inputItem.getValue();
+                            // Empty stays as "no id"; a non-empty value assigns/replaces the id
+                            if (newId != null && !newId.isEmpty()) {
+                                bean.id = newId;
+                                bean.hasId = true;
+                            }
                         }
                     }
                     case "property_convert" -> bean.convert = inputItem.getValue();

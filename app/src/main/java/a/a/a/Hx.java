@@ -43,6 +43,9 @@ public class Hx {
             views.add(fab);
         }
         for (ViewBean view : views) {
+            if (view == null || !view.hasViewId()) {
+                continue;
+            }
             viewEvents.add(new Event(this, isViewBindingEnabled ? "binding." + ViewBindingBuilder.generateParameterFromId(view.id) : view.id, view.getClassInfo(), isViewBindingEnabled));
         }
 
@@ -59,6 +62,9 @@ public class Hx {
         if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER)) {
             ArrayList<ViewBean> drawerViews = eC.d(projectFileBean.getDrawerXmlName());
             for (ViewBean view : drawerViews) {
+                if (view == null || !view.hasViewId()) {
+                    continue;
+                }
                 drawerViewEvents.add(new Event(this, isViewBindingEnabled ? "binding.drawer." + ViewBindingBuilder.generateParameterFromId(view.id) : "_drawer_" + view.id, view.getClassInfo(), isViewBindingEnabled));
             }
         }

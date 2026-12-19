@@ -87,6 +87,14 @@ public class ViewBean extends nA implements Parcelable {
     public int firstDayOfWeek;
     @Expose
     public String id;
+    /**
+     * Whether this view actually has an Android id exposed to layout XML / generated code.
+     * Views dropped without an id (or parsed from XML without {@code android:id}) still keep
+     * an internal {@link #id} so the editor can track them, but {@code hasId} stays false.
+     * Defaults to true so existing projects (whose JSON has no such field) keep their ids.
+     */
+    @Expose
+    public boolean hasId = true;
     @Expose
     public ImageBean image;
     @Expose
@@ -168,6 +176,7 @@ public class ViewBean extends nA implements Parcelable {
 
     public ViewBean(Parcel parcel) {
         id = parcel.readString();
+        hasId = parcel.readInt() != 0;
         name = parcel.readString();
         type = parcel.readInt();
         parent = parcel.readString();
@@ -337,6 +346,7 @@ public class ViewBean extends nA implements Parcelable {
     public void copy(ViewBean other) {
         other.print();
         id = other.id;
+        hasId = other.hasId;
         name = other.name;
         type = other.type;
         parent = other.parent;
@@ -372,6 +382,15 @@ public class ViewBean extends nA implements Parcelable {
         progressStyle = other.progressStyle;
         parentAttributes = other.parentAttributes == null ? null : new HashMap<>(other.parentAttributes);
         isCustomWidget = other.isCustomWidget;
+    }
+
+    /**
+     * @return true if this view owns a real Android id that should be emitted to layout XML
+     * and exposed to generated Java (including the fixed {@code _}-prefixed ids such as
+     * {@code _fab} / {@code _drawer} which are always emitted).
+     */
+    public boolean hasViewId() {
+        return hasId && id != null && !id.isEmpty();
     }
 
     @Override
@@ -444,6 +463,7 @@ public class ViewBean extends nA implements Parcelable {
     @Override
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeString(id);
+        dest.writeInt(hasId ? 1 : 0);
         dest.writeString(name);
         dest.writeInt(type);
         dest.writeString(parent);

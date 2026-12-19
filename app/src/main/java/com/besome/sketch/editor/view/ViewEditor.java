@@ -423,6 +423,8 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                                 idMappings.put(next.id, next.id);
                             }
                             next.id = idMappings.get(next.id);
+                            // Newly dropped views start without an Android id; the user can add one later
+                            next.hasId = false;
                             if (arrayList.indexOf(next) != 0 && (str = next.parent) != null && !str.isEmpty()) {
                                 next.parent = idMappings.get(next.parent);
                             }
@@ -433,6 +435,8 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                 } else if (currentTouchedView instanceof IconBase icon) {
                     ViewBean bean = icon.getBean();
                     bean.id = generateWidgetId(bean);
+                    // Dropped widgets have no Android id until the user assigns one
+                    bean.hasId = false;
                     viewPane.updateViewBeanProperties(bean, (int) motionEvent.getRawX(), (int) motionEvent.getRawY());
                     jC.a(a).a(b, bean);
                     AnalyticsHelper.logUiComponentAdded(getContext(), icon.getWidgetName());

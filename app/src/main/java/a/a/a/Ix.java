@@ -586,7 +586,9 @@ public class Ix {
                         activityTag.addAttribute("android", "windowSoftInputMode", keyboardSetting);
                     }
                 }
-                if (projectFileBean.fileName.equals(AndroidManifestInjector.getLauncherActivity(c.sc_id))) {
+                String launcherActivity = AndroidManifestInjector.getLauncherActivity(c.sc_id);
+                if (!launcherActivity.isEmpty()
+                        && projectFileBean.getActivityName().equals(launcherActivity)) {
                     XmlBuilder intentFilterTag = new XmlBuilder("intent-filter");
                     XmlBuilder actionTag = new XmlBuilder("action");
                     actionTag.addAttribute("android", "name", Intent.ACTION_MAIN);
@@ -708,6 +710,13 @@ public class Ix {
                     String name = nameObject.toString();
                     String value = valueObject.toString();
                     if (name.equals(activityName)) {
+                        if (!AndroidManifestInjector.hasLauncherActivity(c.sc_id)) {
+                            // No launcher activity: never inject a MAIN/LAUNCHER intent-filter
+                            value = AndroidManifestInjector.removeLauncherIntentFilters(value);
+                        }
+                        if (value.trim().isEmpty()) {
+                            continue;
+                        }
                         activityTag.addAttributeValue(value);
                         if (value.contains("android:name=")) {
                             specifiedActivityName = true;

@@ -111,6 +111,7 @@ import mod.hey.studios.project.stringfog.StringfogHandler;
 import mod.hey.studios.util.Helper;
 import mod.hey.studios.util.SystemLogPrinter;
 import mod.hilal.saif.activities.android_manifest.AndroidManifestInjection;
+import mod.hilal.saif.android_manifest.AndroidManifestInjector;
 import mod.hilal.saif.activities.tools.ConfigActivity;
 import mod.jbk.build.BuildProgressReceiver;
 import mod.jbk.build.BuiltInLibraries;
@@ -398,7 +399,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     Shell.cmd("cat " + apkUri + " | pm install -S " + length).to(stdout, stderr).submit(result -> {
                         if (result.isSuccess()) {
                             AndroidXUtil.toast(Helper.getResString(R.string.design_package_installed));
-                            if (ConfigActivity.isSettingEnabled(ConfigActivity.SETTING_ROOT_AUTO_OPEN_AFTER_INSTALLING)) {
+                            // Projects without a launcher activity still install, but must not be auto-launched
+                            if (ConfigActivity.isSettingEnabled(ConfigActivity.SETTING_ROOT_AUTO_OPEN_AFTER_INSTALLING)
+                                    && hasLaunchableActivity()) {
                                 Intent launcher = getPackageManager().getLaunchIntentForPackage(q.packageName);
                                 if (launcher != null) {
                                     startActivity(launcher);
@@ -424,6 +427,29 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 }
             });
         }
+    }
+
+    /**
+     * @return true only if the project has a configured launcher activity that actually
+     * exists in the project's activity files (so it can be launched from the manifest).
+     */
+    private boolean hasLaunchableActivity() {
+        String launcher = AndroidManifestInjector.getLauncherActivity(sc_id);
+        if (launcher == null || launcher.isEmpty()) {
+            return false;
+        }
+        List<ProjectFileBean> projectFiles = jC.b(sc_id).b();
+        if (projectFiles == null) {
+            return true;
+        }
+        for (ProjectFileBean file : projectFiles) {
+            if (file.fileType == ProjectFileBean.PROJECT_FILE_TYPE_ACTIVITY
+                    && !file.fileName.contains("_fragment")
+                    && launcher.equals(file.getActivityName())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void requestPackageInstallerInstall() {

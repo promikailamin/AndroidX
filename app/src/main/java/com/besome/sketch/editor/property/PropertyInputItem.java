@@ -479,6 +479,8 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
         binding.edInput.setSingleLine();
         PropertyNameValidator validator = new PropertyNameValidator(context, binding.tiInput, uq.b, uq.a(), jC.a(sc_id).a(projectFileBean), value);
+        // Views are allowed to have no id, so an empty value is valid for them
+        validator.setAllowEmpty(bean != null && !bean.hasViewId());
         validator.a(value);
         dialog.setView(binding.getRoot());
         dialog.setPositiveButton(R.string.common_word_save, (v, which) -> {
