@@ -13,6 +13,10 @@ public class FilePathUtil {
         return new File(ANDROIDX_DATA, sc_id + "/compile_log").getAbsolutePath();
     }
 
+    public String getPathAndroidManifest(String sc_id) {
+        return new File(ANDROIDX_DATA, sc_id + "/files/AndroidManifest.xml").getAbsolutePath();
+    }
+
     public String getPathPermission(String sc_id) {
         return new File(ANDROIDX_DATA, sc_id + "/permission").getAbsolutePath();
     }

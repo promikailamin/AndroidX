@@ -685,9 +685,6 @@ ACTION_VIEW
     <!--  links  -->
     <string name="github_api_error_message">مشکلی پیش آمد. لطفاً صبر کنید و دوباره تلاش کنید.</string>
     <string name="github_api_date_unavailable">تاریخ در دسترس نیست</string>
-    <string name="change_launcher_activity_dialog_title">فعالیت لانچر</string>
-    <string name="delete_custom_activity_dialog_message">همه ویژگی‌های مربوط به %1$s حذف خواهند شد. آیا مطمئنید؟</string>
-    <string name="delete_custom_activity_dialog_title">حذف فعالیت</string>
     <string name="delete_project_dialog_title">حذف پروژه</string>
     <string name="delete_project_dialog_message">آیا مطمئن هستید که می‌خواهید این پروژه با نام %1$s را حذف کنید؟</string>
     <string name="src_code_editor_unsaved_changes_dialog_warning_message">تغییرات ذخیره‌نشده دارید. آیا مطمئن هستید که می‌خواهید خارج شوید؟</string>

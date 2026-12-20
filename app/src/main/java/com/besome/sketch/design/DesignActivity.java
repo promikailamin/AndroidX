@@ -109,8 +109,7 @@ import pro.androidx.project.proguard.ProguardHandler;
 import pro.androidx.project.stringfog.StringfogHandler;
 import pro.androidx.util.Helper;
 import pro.androidx.util.SystemLogPrinter;
-import pro.androidx.activities.android_manifest.AndroidManifestInjection;
-import pro.androidx.android_manifest.AndroidManifestInjector;
+import pro.androidx.code.SrcCodeEditor;
 import pro.androidx.activities.tools.ConfigActivity;
 import pro.androidx.build.BuildProgressReceiver;
 import pro.androidx.build.BuiltInLibraries;
@@ -133,6 +132,7 @@ import pro.androidx.databinding.FileSelectorPopupSelectJavaBinding;
 import pro.androidx.dialogs.BuildSettingsBottomSheet;
 import pro.androidx.utility.FileUtil;
 import pro.androidx.utility.ProjectLayoutSync;
+import pro.androidx.utility.ProjectManifest;
 import pro.androidx.utility.AndroidXUtil;
 import pro.androidx.utility.ThemeUtils;
 import pro.androidx.utility.apk.ApkSignatures;
@@ -495,7 +495,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
      * exists in the project's activity files (so it can be launched from the manifest).
      */
     private boolean hasLaunchableActivity() {
-        String launcher = AndroidManifestInjector.getLauncherActivity(sc_id);
+        String launcher = ProjectManifest.getLauncherActivityOrDefault(sc_id);
         if (launcher == null || launcher.isEmpty()) {
             return false;
         }
@@ -1110,11 +1110,36 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     }
 
     /**
-     * Opens {@link AndroidManifestInjection}.
+     * Opens the plain-text {@code AndroidManifest.xml} in the code editor.
      */
     void toAndroidManifestManager() {
         if (projectFile == null) return;
-        launchActivity(AndroidManifestInjection.class, null, new Pair<>("file_name", currentJavaFileName));
+        k();
+        new Thread(() -> {
+            Exception error = null;
+            try {
+                new yq(getApplicationContext(), sc_id).ensureProjectManifest();
+            } catch (Exception e) {
+                error = e;
+            }
+            Exception finalError = error;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                h();
+                if (finalError != null) {
+                    LogUtil.e("DesignActivity", "Failed to prepare AndroidManifest.xml", finalError);
+                    AndroidXUtil.toastError(Helper.getResString(R.string.design_failed_to_generate_source));
+                    return;
+                }
+                Intent intent = new Intent(getApplicationContext(), SrcCodeEditor.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                intent.putExtra("sc_id", sc_id);
+                intent.putExtra("content", ProjectManifest.getManifestFile(sc_id).getAbsolutePath());
+                intent.putExtra("title", ProjectManifest.FILE_NAME);
+                intent.putExtra("xml", "");
+                startActivity(intent);
+            });
+        }).start();
     }
 
     /**

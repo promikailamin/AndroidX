@@ -40,6 +40,7 @@ import pro.androidx.viewbinding.ViewBindingBuilder;
 import pro.androidx.AndroidXApplication;
 import pro.androidx.util.library.BuiltInLibraryManager;
 import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.ProjectManifest;
 import pro.androidx.xml.XmlBuilder;
 import pro.androidx.xml.XmlBuilderHelper;
 
@@ -940,9 +941,6 @@ public class yq {
             }
         }
 
-        Ix ix = new Ix(N, projectFileManager.b(), builtInLibraryManager);
-        ix.setYq(this);
-
         // Make generated classes viewable
         if (!javaFiles.contains(new File(javaDir + "AndroidXUtil.java"))) {
             srcCodeBeans.add(new SrcCodeBean("AndroidXUtil.java",
@@ -981,7 +979,14 @@ public class yq {
             }
         }
 
-        srcCodeBeans.add(new SrcCodeBean("AndroidManifest.xml", CommandBlock.applyCommands("AndroidManifest.xml", ix.a())));
+        String manifest = ProjectManifest.readIfExists(sc_id);
+        if (manifest == null) {
+            Ix ix = new Ix(N, projectFileManager.b(), builtInLibraryManager);
+            ix.setYq(this);
+            manifest = ix.a();
+        }
+        srcCodeBeans.add(new SrcCodeBean("AndroidManifest.xml",
+                CommandBlock.applyCommands("AndroidManifest.xml", resolveManifestPackage(manifest))));
         srcCodeBeans.add(new SrcCodeBean("styles.xml", getXMLStyle()));
         srcCodeBeans.add(new SrcCodeBean("colors.xml", getXMLColor()));
         srcCodeBeans.add(new SrcCodeBean("strings.xml", getXMLString()));
@@ -1034,11 +1039,15 @@ public class yq {
         }
 
         if (isManifestFile) {
-            ProjectBuilder builder = new ProjectBuilder(AndroidXApplication.getContext(), this);
-            builder.buildBuiltInLibraryInformation();
-            Ix ix = new Ix(N, projectFileManager.b(), builder.getBuiltInLibraryManager());
-            ix.setYq(this);
-            return CommandBlock.applyCommands("AndroidManifest.xml", ix.a());
+            String manifest = ProjectManifest.readIfExists(sc_id);
+            if (manifest == null) {
+                ProjectBuilder builder = new ProjectBuilder(AndroidXApplication.getContext(), this);
+                builder.buildBuiltInLibraryInformation();
+                Ix ix = new Ix(N, projectFileManager.b(), builder.getBuiltInLibraryManager());
+                ix.setYq(this);
+                manifest = ix.a();
+            }
+            return CommandBlock.applyCommands("AndroidManifest.xml", resolveManifestPackage(manifest));
         }
 
         for (ProjectFileBean file : files) {
@@ -1054,6 +1063,34 @@ public class yq {
         }
 
         return "";
+    }
+
+    private String resolveManifestPackage(String manifest) {
+        if (manifest == null) {
+            return "";
+        }
+        return packageName == null ? manifest : manifest.replace("${applicationId}", packageName);
+    }
+
+    /**
+     * Returns the stored plain-text {@code AndroidManifest.xml} and creates it from the
+     * project metadata when it does not exist yet. The file is written directly as normal
+     * XML under {@code files/AndroidManifest.xml}.
+     */
+    public String ensureProjectManifest() {
+        String stored = ProjectManifest.readIfExists(sc_id);
+        if (stored != null) {
+            return stored;
+        }
+        a(jC.c(sc_id), jC.b(sc_id), jC.a(sc_id));
+        CommandBlock.x();
+        ProjectBuilder builder = new ProjectBuilder(AndroidXApplication.getContext(), this);
+        builder.buildBuiltInLibraryInformation();
+        Ix ix = new Ix(N, jC.b(sc_id).b(), builder.getBuiltInLibraryManager());
+        ix.setYq(this);
+        String manifest = resolveManifestPackage(ix.a());
+        ProjectManifest.write(sc_id, manifest);
+        return manifest;
     }
 
     public String getXMLString() {

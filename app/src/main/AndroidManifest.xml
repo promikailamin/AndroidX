@@ -219,13 +219,6 @@
             android:name="pro.androidx.activities.settings.CodeShrinkingActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="pro.androidx.activities.android_manifest.AndroidManifestInjection"
-            android:configChanges="orientation|screenSize" />
-        <activity
-            android:name="pro.androidx.activities.android_manifest.AndroidManifestInjectionDetails"
-            android:configChanges="orientation|screenSize"
-            android:windowSoftInputMode="stateAlwaysHidden" />
-        <activity
             android:name="pro.androidx.activities.tools.BlocksManager"
             android:configChanges="orientation|screenSize" />
         <activity

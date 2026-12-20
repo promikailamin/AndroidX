@@ -1,7 +1,5 @@
 package pro.androidx.code;
 
-import static pro.androidx.utility.GsonUtils.getGson;
-
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -26,8 +24,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import codeformatter.CodeFormatter;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -57,7 +53,6 @@ import pro.androidx.utility.ThemeUtils;
 import pro.androidx.utility.UI;
 
 public class SrcCodeEditor extends BaseAppCompatActivity {
-    public static final String FLAG_FROM_ANDROID_MANIFEST = "from_android_manifest";
     public static final List<Pair<String, Class<? extends EditorColorScheme>>> KNOWN_COLOR_SCHEMES = List.of(
             new Pair<>("Default", EditorColorScheme.class),
             new Pair<>("Darcula", SchemeDarcula.class),
@@ -92,9 +87,6 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
     public static int languageId;
     private String beforeContent = "";
     private CodeEditorHsBinding binding;
-    private boolean fromAndroidManifest;
-    private String scId;
-    private String activityName;
     private final ActivityResultLauncher<Intent> layoutPreviewLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null && binding != null) {
@@ -262,31 +254,12 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
         binding = CodeEditorHsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        fromAndroidManifest = getIntent().getBooleanExtra(FLAG_FROM_ANDROID_MANIFEST, false);
         String title = getIntent().getStringExtra("title");
-        scId = getIntent().getStringExtra("sc_id");
-        activityName = getIntent().getStringExtra("activity_name");
 
         binding.editor.setTypefaceText(EditorUtils.getTypeface(this));
         binding.editor.setTextSize(16);
 
-        if (fromAndroidManifest) {
-            String filePath = FileUtil.getExternalStorageDir() + "/.projects/data/" + scId + "/Injection/androidmanifest/activities_components.json";
-            if (FileUtil.isExistFile(filePath)) {
-                ArrayList<HashMap<String, Object>> arrayList = getGson()
-                        .fromJson(FileUtil.readFile(filePath), Helper.TYPE_MAP_LIST);
-                if (arrayList != null) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        if (arrayList.get(i).get("name").equals(activityName)) {
-                            beforeContent = (String) arrayList.get(i).get("value");
-                        }
-                    }
-                }
-            }
-        }
-
-        if (!fromAndroidManifest)
-            beforeContent = FileUtil.readFile(getIntent().getStringExtra("content"));
+        beforeContent = FileUtil.readFile(getIntent().getStringExtra("content"));
         binding.editor.setText(beforeContent);
 
         boolean textMateLanguage = false;
@@ -374,37 +347,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
 
     public void save() {
         beforeContent = binding.editor.getText().toString();
-
-        if (fromAndroidManifest) {
-            String filePath = FileUtil.getExternalStorageDir() + "/.projects/data/" + scId + "/Injection/androidmanifest/activities_components.json";
-            if (FileUtil.isExistFile(filePath)) {
-                ArrayList<HashMap<String, Object>> activitiesComponents = getGson()
-                        .fromJson(FileUtil.readFile(filePath), Helper.TYPE_MAP_LIST);
-                if (activitiesComponents == null) {
-                    activitiesComponents = new ArrayList<>();
-                }
-                for (int i = 0; i < activitiesComponents.size(); i++) {
-                    if (activitiesComponents.get(i).get("name").equals(activityName)) {
-                        activitiesComponents.get(i).put("value", beforeContent);
-                        FileUtil.writeFile(filePath, getGson().toJson(activitiesComponents));
-                        AndroidXUtil.toast(Helper.getResString(R.string.common_word_saved));
-                        return;
-                    }
-                }
-                HashMap<String, Object> map = new HashMap<>();
-                map.put("name", activityName);
-                map.put("value", beforeContent);
-                activitiesComponents.add(map);
-                FileUtil.writeFile(filePath, getGson().toJson(activitiesComponents));
-            } else {
-                ArrayList<HashMap<String, Object>> arrayList = new ArrayList<>();
-                HashMap<String, Object> map = new HashMap<>();
-                map.put("name", activityName);
-                map.put("value", beforeContent);
-                arrayList.add(map);
-                FileUtil.writeFile(filePath, getGson().toJson(arrayList));
-            }
-        } else FileUtil.writeFile(getIntent().getStringExtra("content"), beforeContent);
+        FileUtil.writeFile(getIntent().getStringExtra("content"), beforeContent);
 
         AndroidXUtil.toast(Helper.getResString(R.string.common_word_saved));
     }

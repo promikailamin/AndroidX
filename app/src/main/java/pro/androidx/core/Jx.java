@@ -26,7 +26,6 @@ import pro.androidx.editor.manage.library.locallibrary.ManageLocalLibrary;
 import pro.androidx.handle.component.ConstVarComponent;
 import pro.androidx.build.BuildSettings;
 import pro.androidx.project.ProjectSettings;
-import pro.androidx.android_manifest.AndroidManifestInjector;
 import pro.androidx.blocks.CommandBlock;
 import pro.androidx.events.LogicHandler;
 import pro.androidx.viewbinding.ViewBindingBuilder;
@@ -262,11 +261,11 @@ public class Jx {
     private String getLauncherActivity(String packageName) {
         String theImport = "";
 
-        String launcherActivity = AndroidManifestInjector.getLauncherActivity(projectDataManager.a);
+        String launcherActivity = pro.androidx.utility.ProjectManifest.getLauncherActivityOrDefault(projectDataManager.a);
         if (launcherActivity == null || launcherActivity.isEmpty()) {
             return theImport;
         }
-        String activityName = AndroidManifestInjector.normalizeLauncherActivity(launcherActivity);
+        String activityName = pro.androidx.utility.ProjectManifest.normalizeLauncherActivity(launcherActivity);
         if (!activityName.equals("MainActivity")) {
             theImport = "import " + packageName + "." + activityName + ";" + EOL;
         }

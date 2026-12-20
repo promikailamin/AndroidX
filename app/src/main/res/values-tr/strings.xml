@@ -642,9 +642,6 @@ ACTION_VIEW
     <string name="about_open_github">GitHub\'da aç</string>
     <string name="github_api_error_message">Bir sorun oluştu. Lütfen biraz bekleyip tekrar deneyin.</string>
     <string name="github_api_date_unavailable">Tarih mevcut değil</string>
-    <string name="change_launcher_activity_dialog_title">Başlatıcı Aktivite</string>
-    <string name="delete_custom_activity_dialog_message">%1$s ile ilgili tüm özellikler kaldırılacak. Emin misiniz?</string>
-    <string name="delete_custom_activity_dialog_title">Aktiviteyi Sil</string>
     <string name="delete_project_dialog_title">Projeyi sil</string>
     <string name="delete_project_dialog_message">%1$s adlı projeyi silmek istediğinizden emin misiniz?</string>
     <string name="src_code_editor_unsaved_changes_dialog_warning_message">Kaydedilmemiş değişiklikleriniz var. Çıkmak istediğinizden emin misiniz?</string>

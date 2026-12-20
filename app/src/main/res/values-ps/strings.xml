@@ -649,9 +649,6 @@ ACTION_VIEW
     <!--  links  -->
     <string name="github_api_error_message">یوه تېروتنه رامنځته شوه. مهرباني وکړئ لږ انتظار وکړئ او بیا هڅه وکړئ.</string>
     <string name="github_api_date_unavailable">نېټه نشته</string>
-    <string name="change_launcher_activity_dialog_title">پیل کوونکی فعالیت (Launcher Activity)</string>
-    <string name="delete_custom_activity_dialog_message">له %1$s سره تړلې ټولې ځانګړتیاوې به لرې شي. آیا ډاډه یاست؟</string>
-    <string name="delete_custom_activity_dialog_title">فعالیت ړنګ کړئ</string>
     <string name="delete_project_dialog_title">پروژه ړنګه کړئ</string>
     <string name="delete_project_dialog_message">آیا ډاډه یاست چې غواړئ دا پروژه چې نوم یې %1$s دی، ړنګه کړئ؟</string>
     <string name="src_code_editor_unsaved_changes_dialog_warning_message">تاسو خوندي نشوي بدلونونه لرئ. آیا واقعاً غواړئ ووځئ؟</string>

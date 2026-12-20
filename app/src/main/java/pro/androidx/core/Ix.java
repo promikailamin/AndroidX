@@ -11,23 +11,20 @@ import android.content.Intent;
 import android.util.Pair;
 
 import com.besome.sketch.beans.ProjectFileBean;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
 import pro.androidx.editor.manifest.EditorManifest;
 import pro.androidx.build.BuildSettings;
 import pro.androidx.project.ProjectSettings;
-import pro.androidx.util.Helper;
-import pro.androidx.android_manifest.AndroidManifestInjector;
 import pro.androidx.build.BuiltInLibraries;
 import pro.androidx.util.library.BuiltInLibraryManager;
 import pro.androidx.utility.FilePathUtil;
 import pro.androidx.utility.FileResConfig;
 import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.ProjectManifest;
 import pro.androidx.xml.XmlBuilder;
 
 public class Ix {
@@ -470,7 +467,6 @@ public class Ix {
             writePermission(a, Manifest.permission.WAKE_LOCK);
             writePermission(a, "com.google.android.c2dm.permission.RECEIVE");
         }
-        AndroidManifestInjector.getP(a, c.sc_id);
 
         if (c.isAdMobEnabled || c.isTextToSpeechUsed || c.isSpeechToTextUsed) {
             XmlBuilder queries = new XmlBuilder("queries");
@@ -527,7 +523,7 @@ public class Ix {
                 .equals(BuildSettings.SETTING_GENERIC_VALUE_TRUE)) {
             applicationTag.addAttribute("android", "usesCleartextTraffic", "true");
         }
-        AndroidManifestInjector.getAppAttrs(applicationTag, c.sc_id);
+        applicationTag.addAttribute("android", "theme", "@style/AppTheme");
 
         boolean hasDebugActivity = false;
         for (ProjectFileBean projectFileBean : b) {
@@ -537,58 +533,40 @@ public class Ix {
                 String javaName = projectFileBean.getJavaName();
                 activityTag.addAttribute("android", "name", "." + javaName.substring(0, javaName.indexOf(".java")));
 
-                // Emit injected attributes (now honors the "_apply_for_all_activities"
-                // wildcard), then add defaults per-attribute - injecting just a theme must
-                // not silently delete configChanges/hardwareAccelerated/PiP.
-                AndroidManifestInjector.getActivityAttrs(activityTag, c.sc_id, projectFileBean.getJavaName());
-                if (!AndroidManifestInjector.isActivityAttributeUsed("android:configChanges", c.sc_id, projectFileBean.getJavaName())) {
-                    activityTag.addAttribute("android", "configChanges", "orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout");
+                activityTag.addAttribute("android", "configChanges", "orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout");
+                activityTag.addAttribute("android", "hardwareAccelerated", "true");
+                activityTag.addAttribute("android", "supportsPictureInPicture", "true");
+                if (c.g) {
+                    if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FULLSCREEN)) {
+                        activityTag.addAttribute("android", "theme", "@style/AppTheme.FullScreen");
+                    }
+                } else if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FULLSCREEN)) {
+                    if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR)) {
+                        activityTag.addAttribute("android", "theme", "@style/NoStatusBar");
+                    } else {
+                        activityTag.addAttribute("android", "theme", "@style/FullScreen");
+                    }
+                } else if (!projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR)) {
+                    activityTag.addAttribute("android", "theme", "@style/NoActionBar");
                 }
-                if (!AndroidManifestInjector.isActivityAttributeUsed("android:hardwareAccelerated", c.sc_id, projectFileBean.getJavaName())) {
-                    activityTag.addAttribute("android", "hardwareAccelerated", "true");
+                int orientation = projectFileBean.orientation;
+                if (orientation == ProjectFileBean.ORIENTATION_PORTRAIT) {
+                    activityTag.addAttribute("android", "screenOrientation", "portrait");
+                } else if (orientation == ProjectFileBean.ORIENTATION_LANDSCAPE) {
+                    activityTag.addAttribute("android", "screenOrientation", "landscape");
                 }
-                if (!AndroidManifestInjector.isActivityAttributeUsed("android:supportsPictureInPicture", c.sc_id, projectFileBean.getJavaName())) {
-                    activityTag.addAttribute("android", "supportsPictureInPicture", "true");
-                }
-                if (!AndroidManifestInjector.isActivityThemeUsed(activityTag, c.sc_id, projectFileBean.getJavaName())) {
-                    if (c.g) {
-                        if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FULLSCREEN)) {
-                            activityTag.addAttribute("android", "theme", "@style/AppTheme.FullScreen");
-                        }
-                    } else if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FULLSCREEN)) {
-                        if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR)) {
-                            activityTag.addAttribute("android", "theme", "@style/NoStatusBar");
-                        } else {
-                            activityTag.addAttribute("android", "theme", "@style/FullScreen");
-                        }
-                    } else if (!projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR)) {
-                        activityTag.addAttribute("android", "theme", "@style/NoActionBar");
+                String keyboardSetting = vq.a(projectFileBean.keyboardSetting);
+                if (targetSdkVersion >= 35) {
+                    if (keyboardSetting.isEmpty()) {
+                        keyboardSetting = "adjustResize";
+                    } else if (!keyboardSetting.contains("adjustResize") && !keyboardSetting.contains("adjustPan")) {
+                        keyboardSetting = keyboardSetting + "|adjustResize";
                     }
                 }
-                if (!AndroidManifestInjector.isActivityOrientationUsed(activityTag, c.sc_id, projectFileBean.getJavaName())) {
-                    int orientation = projectFileBean.orientation;
-                    if (orientation == ProjectFileBean.ORIENTATION_PORTRAIT) {
-                        activityTag.addAttribute("android", "screenOrientation", "portrait");
-                    } else if (orientation == ProjectFileBean.ORIENTATION_LANDSCAPE) {
-                        activityTag.addAttribute("android", "screenOrientation", "landscape");
-                    }
+                if (!keyboardSetting.isEmpty()) {
+                    activityTag.addAttribute("android", "windowSoftInputMode", keyboardSetting);
                 }
-                if (!AndroidManifestInjector.isActivityKeyboardUsed(activityTag, c.sc_id, projectFileBean.getJavaName())) {
-                    String keyboardSetting = vq.a(projectFileBean.keyboardSetting);
-                    if (targetSdkVersion >= 35) {
-                        if (keyboardSetting.isEmpty()) {
-                            keyboardSetting = "adjustResize";
-                        } else if (!keyboardSetting.contains("adjustResize") && !keyboardSetting.contains("adjustPan")) {
-                            keyboardSetting = keyboardSetting + "|adjustResize";
-                        }
-                    }
-                    if (!keyboardSetting.isEmpty()) {
-                        activityTag.addAttribute("android", "windowSoftInputMode", keyboardSetting);
-                    }
-                }
-                String launcherActivity = AndroidManifestInjector.getLauncherActivity(c.sc_id);
-                if (!launcherActivity.isEmpty()
-                        && projectFileBean.getActivityName().equals(launcherActivity)) {
+                if (ProjectManifest.DEFAULT_LAUNCHER_ACTIVITY.equals(projectFileBean.getActivityName())) {
                     XmlBuilder intentFilterTag = new XmlBuilder("intent-filter");
                     XmlBuilder actionTag = new XmlBuilder("action");
                     actionTag.addAttribute("android", "name", Intent.ACTION_MAIN);
@@ -596,7 +574,7 @@ public class Ix {
                     XmlBuilder categoryTag = new XmlBuilder("category");
                     categoryTag.addAttribute("android", "name", Intent.CATEGORY_LAUNCHER);
                     intentFilterTag.addChildNode(categoryTag);
-                    if (targetsSdkVersion31OrHigher && !AndroidManifestInjector.isActivityExportedUsed(c.sc_id, javaName)) {
+                    if (targetsSdkVersion31OrHigher) {
                         activityTag.addAttribute("android", "exported", "true");
                     }
                     activityTag.addChildNode(intentFilterTag);
@@ -671,9 +649,8 @@ public class Ix {
             EditorManifest.manifestFBGoogleLogin(applicationTag);
         }
         if (FileUtil.isExistFile(fpu.getManifestJava(c.sc_id))) {
-            ArrayList<HashMap<String, Object>> activityAttrs = getActivityAttrs();
             for (String activityName : frc.getJavaManifestList()) {
-                writeJava(applicationTag, activityName, activityAttrs);
+                writeJava(applicationTag, activityName);
             }
         }
         if (buildSettings.getValue(BuildSettings.SETTING_NO_HTTP_LEGACY, BuildSettings.SETTING_GENERIC_VALUE_FALSE)
@@ -692,69 +669,13 @@ public class Ix {
         }
         a.addChildNode(applicationTag);
         // Needed, as crashing on my SM-A526B with Android 12 / One UI 4.1 / firmware build A526BFXXS1CVD1 otherwise
-        //noinspection RegExpRedundantEscape
-        return AndroidManifestInjector.mHolder(a.toCode(), c.sc_id).replaceAll("\\$\\{applicationId\\}", packageName);
+        return a.toCode().replace("${applicationId}", packageName);
     }
 
-    private void writeJava(XmlBuilder applicationTag, String activityName, ArrayList<HashMap<String, Object>> activityAttrs) {
+    private void writeJava(XmlBuilder applicationTag, String activityName) {
         XmlBuilder activityTag = new XmlBuilder("activity");
-        boolean specifiedActivityName = false;
-        boolean specifiedConfigChanges = false;
-        boolean specifiedExported = false;
-        boolean hasIntentFilter = false;
-        for (HashMap<String, Object> hashMap : activityAttrs) {
-            if (hashMap.containsKey("name") && hashMap.containsKey("value")) {
-                Object nameObject = hashMap.get("name");
-                Object valueObject = hashMap.get("value");
-                if (nameObject instanceof String && valueObject instanceof String) {
-                    String name = nameObject.toString();
-                    String value = valueObject.toString();
-                    if (name.equals(activityName)) {
-                        if (!AndroidManifestInjector.hasLauncherActivity(c.sc_id)) {
-                            // No launcher activity: never inject a MAIN/LAUNCHER intent-filter
-                            value = AndroidManifestInjector.removeLauncherIntentFilters(value);
-                        }
-                        if (value.trim().isEmpty()) {
-                            continue;
-                        }
-                        activityTag.addAttributeValue(value);
-                        if (value.contains("android:name=")) {
-                            specifiedActivityName = true;
-                        } else if (value.contains("android:configChanges=")) {
-                            specifiedConfigChanges = true;
-                        }
-                        if (value.contains("android:exported=")) {
-                            specifiedExported = true;
-                        }
-                        if (value.contains("<intent-filter")) {
-                            hasIntentFilter = true;
-                        }
-                    }
-                }
-            }
-        }
-        if (!specifiedActivityName) {
-            activityTag.addAttribute("android", "name", activityName);
-        }
-        if (!specifiedConfigChanges) {
-            activityTag.addAttribute("android", "configChanges", "orientation|screenSize");
-        }
-        // Android 12+ requires android:exported on any component with an intent-filter;
-        // java-manifest activities used to be emitted without it and fail aapt2.
-        if (hasIntentFilter && !specifiedExported && targetsSdkVersion31OrHigher) {
-            activityTag.addAttribute("android", "exported", "true");
-        }
+        activityTag.addAttribute("android", "name", activityName);
+        activityTag.addAttribute("android", "configChanges", "orientation|screenSize");
         applicationTag.addChildNode(activityTag);
-    }
-
-    private ArrayList<HashMap<String, Object>> getActivityAttrs() {
-        String activityAttributesPath = FileUtil.getExternalStorageDir().concat("/.projects/data/").concat(c.sc_id).concat("/Injection/androidmanifest/attributes.json");
-        if (FileUtil.isExistFile(activityAttributesPath)) {
-            try {
-                return new Gson().fromJson(FileUtil.readFile(activityAttributesPath), Helper.TYPE_MAP_LIST);
-            } catch (Exception ignored) {
-            }
-        }
-        return new ArrayList<>();
     }
 }

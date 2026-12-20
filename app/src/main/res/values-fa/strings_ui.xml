@@ -2,9 +2,6 @@
 <resources>
     <string name="add_custom_component_select_json_file">انتخاب فایل json</string>
     <string name="add_view_edit_view_title">ویرایش %1$s</string>
-    <string name="android_manifest_injector_manifest_injection_invalid_name">نام تزریق ویژگی AndroidManifest نامعتبر در ویژگی شماره #%1$d</string>
-    <string name="android_manifest_injector_manifest_injection_invalid_value">مقدار تزریق ویژگی AndroidManifest نامعتبر در ویژگی شماره #%1$d</string>
-    <string name="android_manifest_injector_manifest_injection_parse_failed">تجزیه تزریق‌های ویژگی AndroidManifest ناموفق بود؛ دلیل: %1$s</string>
     <string name="app_settings">تنظیمات اپلیکیشن</string>
     <string name="app_settings_block_manager">مدیریت بلوک</string>
     <string name="app_settings_block_manager_desc">مدیریت بلوک‌های خود برای استفاده در ویرایشگر منطق</string>
@@ -440,26 +437,6 @@
     <string name="manage_xml_command_reference_required">مرجع الزامی است</string>
     <string name="manage_xml_command_select_an_xml">انتخاب یک XML</string>
     <string name="manage_xml_command_xml_name_required">نام XML الزامی است</string>
-    <string name="manifest_injection_action_cannot_be_undone">این عمل قابل بازگشت نیست.</string>
-    <string name="manifest_injection_activity_components_title">کامپوننت‌های %1$s</string>
-    <string name="manifest_injection_add_new_attribute">افزودن ویژگی جدید</string>
-    <string name="manifest_injection_add_new_permission">افزودن مجوز جدید</string>
-    <string name="manifest_injection_application_attributes">ویژگی‌های Application</string>
-    <string name="manifest_injection_application_permissions">مجوزهای Application</string>
-    <string name="manifest_injection_attributes_for_all_activities">ویژگی‌ها برای همه Activityها</string>
-    <string name="manifest_injection_delete_this_attribute">حذف این ویژگی؟</string>
-    <string name="manifest_injection_enter_activity_name">نام Activity را وارد کنید</string>
-    <string name="manifest_injection_failed_to_generate_source">تولید منبع ناموفق بود.</string>
-    <string name="manifest_injection_manifest_all_activities">همه Activityها</string>
-    <string name="manifest_injection_manifest_all_activities_desc">افزودن ویژگی‌ها برای همه Activityها</string>
-    <string name="manifest_injection_manifest_app_components">کامپوننت‌های اپلیکیشن</string>
-    <string name="manifest_injection_manifest_app_components_desc">افزودن کامپوننت‌های اضافی</string>
-    <string name="manifest_injection_manifest_application_desc">ویژگی‌های پیش‌فرض برای اپلیکیشن</string>
-    <string name="manifest_injection_manifest_launcher_activity_desc">تغییر Activity لانچر پیش‌فرض</string>
-    <string name="manifest_injection_manifest_permissions">مجوزها</string>
-    <string name="manifest_injection_manifest_permissions_desc">افزودن مجوزهای سفارشی به اپلیکیشن</string>
-    <string name="manifest_injection_new_activity_added">Activity جدید اضافه شد</string>
-    <string name="manifest_injection_show_manifest_source">نمایش منبع Manifest</string>
     <string name="material3_library_appcompat_disabled">AppCompat غیرفعال است!</string>
     <string name="material3_library_enable_appcompat_first">لطفاً ابتدا AppCompat را فعال کنید تا از این ویژگی استفاده کنید</string>
     <string name="material3_library_item_material3_description">طراحی Material مدرن با تم‌بندی پویا و تطبیقی</string>

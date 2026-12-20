@@ -684,9 +684,6 @@ ACTION_VIEW
     <!--  links  -->
     <string name="github_api_error_message">Something went wrong. Please wait and try again.</string>
     <string name="github_api_date_unavailable">Date unavailable</string>
-    <string name="change_launcher_activity_dialog_title">Launcher Activity</string>
-    <string name="delete_custom_activity_dialog_message">All features related to %1$s will be removed. Are you sure?</string>
-    <string name="delete_custom_activity_dialog_title">Delete Activity</string>
     <string name="delete_project_dialog_title">Delete project</string>
     <string name="delete_project_dialog_message">Are you sure you want to delete this project named %1$s?</string>
     <string name="src_code_editor_unsaved_changes_dialog_warning_message">You have unsaved changes. Are you sure you want to exit?</string>
