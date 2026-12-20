@@ -1,6 +1,12 @@
 <resources>
     <style name="Base.Theme.AndroidX" parent="Scheme.AndroidX.DayNight" />
     <style name="Theme.AndroidX" parent="Platform.Theme.AndroidX">
+        <!-- Miuix Shape Hierarchy -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.AndroidX.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.AndroidX.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.AndroidX.Large</item>
+
+        <!-- Miuix Widget Styles -->
         <item name="bottomNavigationStyle">@style/Widget.AndroidX.BottomNavigationView</item>
         <item name="chipStyle">@style/Widget.AndroidX.Chip</item>
         <item name="collapsingToolbarLayoutStyle">?attr/collapsingToolbarLayoutLargeStyle</item>
@@ -8,17 +14,24 @@
         <item name="collapsingToolbarLayoutLargeStyle">@style/Widget.AndroidX.CollapsingToolbar</item>
         <item name="homeAsUpIndicator">@drawable/abc_ic_ab_back_material</item>
         <item name="textInputStyle">@style/Widget.AndroidX.TextInputLayout</item>
+        <item name="materialSwitchStyle">@style/Widget.AndroidX.Switch</item>
         <item name="switchPreferenceCompatStyle">
             @style/Preference.AndroidX.SwitchPreferenceCompat
         </item>
+        <item name="materialButtonStyle">@style/Widget.AndroidX.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.AndroidX.Button.Outlined</item>
         <item name="tabStyle">@style/Widget.AndroidX.TabLayout</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.AndroidX.AlertDialog</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.AndroidX.AlertDialog</item>
-        <item name="popupMenuStyle">@style/Widget.Material3.PopupMenu</item>
-        <item name="android:popupMenuStyle">@style/Widget.Material3.PopupMenu</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.AndroidX.BottomSheetDialog</item>
+        <item name="popupMenuStyle">@style/Widget.AndroidX.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/Widget.AndroidX.PopupMenu</item>
         <item name="materialCardViewStyle">?attr/materialCardViewFilledStyle</item>
         <item name="materialCardViewFilledStyle">@style/Widget.AndroidX.CardView</item>
-        <!-- Type styles. -->
+        <item name="materialDividerHeavyStyle">@style/Widget.AndroidX.Divider</item>
+        <item name="android:listDivider">@drawable/miuix_divider</item>
+
+        <!-- Miuix Type Styles -->
         <item name="textAppearanceDisplayLarge">@style/TextAppearance.AndroidX.DisplayLarge</item>
         <item name="textAppearanceDisplayMedium">@style/TextAppearance.AndroidX.DisplayMedium</item>
         <item name="textAppearanceDisplaySmall">@style/TextAppearance.AndroidX.DisplaySmall</item>
@@ -55,15 +68,16 @@
         <item name="android:navigationBarColor">@color/splash_bg_color</item>
         <item name="android:statusBarColor">@color/splash_bg_color</item>
         <item name="android:windowLightStatusBar">@bool/is_light_theme</item>
-        <item name="android:windowLightNavigationBar">@bool/is_light_theme
-        </item>
+        <item name="android:windowLightNavigationBar">@bool/is_light_theme</item>
     </style>
 
     <style name="Theme.AndroidX.Starting" parent="Theme.AndroidX.Starting.Base" />
 
     <style name="Platform.V21.Theme.AndroidX" parent="Base.Theme.AndroidX">
-        <item name="android:navigationBarColor">@android:color/black</item>
-        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">?android:attr/colorBackground</item>
+        <item name="android:statusBarColor">?android:attr/colorBackground</item>
+        <item name="android:windowLightStatusBar">@bool/is_light_theme</item>
+        <item name="android:windowLightNavigationBar">@bool/is_light_theme</item>
     </style>
     <style name="Platform.Theme.AndroidX" parent="Platform.V21.Theme.AndroidX" />
 </resources>
