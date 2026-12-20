@@ -142,17 +142,11 @@ public class XmlEditorFragment extends qA {
         } else if (itemId == R.id.menu_view_redo) {
             if (editor != null) editor.redo();
             return true;
-        } else if (itemId == R.id.menu_view_preview) {
-            openLayoutPreview();
-            return true;
-        } else if (itemId == R.id.menu_view_fix_xml) {
-            fixXml();
-            return true;
         }
         return super.onOptionsItemSelected(item);
     }
 
-    private void openLayoutPreview() {
+    public void showLayoutPreview() {
         if (editor == null) return;
         Intent intent = new Intent(requireContext(), LayoutPreviewActivity.class);
         intent.putExtra("sc_id", scId);
@@ -163,7 +157,7 @@ public class XmlEditorFragment extends qA {
         layoutPreviewLauncher.launch(intent);
     }
 
-    private void fixXml() {
+    public void fixXml() {
         if (editor == null) return;
         String source = editor.getText().toString();
         AiXmlFixer.FixReport report = new AiXmlFixer().fix(source);

@@ -559,7 +559,10 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         });
 
         btnOptions = binding.btnOptions;
-        btnOptions.setOnClickListener(v -> bottomPopupMenu.show());
+        btnOptions.setOnClickListener(v -> {
+            updateXmlToolsMenu(currentTabNumber);
+            bottomPopupMenu.show();
+        });
 
         bottomPopupMenu = new PopupMenu(this, btnOptions);
         bottomMenu = bottomPopupMenu.getMenu();
@@ -570,6 +573,18 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         bottomMenu.add(Menu.NONE, 1, Menu.NONE, R.string.common_word_build_settings).setOnMenuItemClickListener(item -> {
             BuildSettingsBottomSheet sheet = BuildSettingsBottomSheet.newInstance(sc_id);
             sheet.show(getSupportFragmentManager(), BuildSettingsBottomSheet.TAG);
+            return true;
+        });
+        bottomMenu.add(Menu.NONE, 10, Menu.NONE, R.string.common_word_layout_preview).setOnMenuItemClickListener(item -> {
+            if (currentTabNumber == 0 && viewTabAdapter != null) {
+                viewTabAdapter.showLayoutPreview();
+            }
+            return true;
+        });
+        bottomMenu.add(Menu.NONE, 11, Menu.NONE, R.string.xml_fixer_fix_xml).setOnMenuItemClickListener(item -> {
+            if (currentTabNumber == 0 && viewTabAdapter != null) {
+                viewTabAdapter.fixXml();
+            }
             return true;
         });
         bottomMenu.add(Menu.NONE, 2, Menu.NONE, R.string.design_clean_temp_files).setVisible(false).setOnMenuItemClickListener(item -> {
@@ -641,6 +656,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 }
                 refresh();
                 currentTabNumber = position;
+                updateXmlToolsMenu(position);
                 if (position != 1 && eventTabAdapter != null) {
                     eventTabAdapter.hideSearchKeyboard();
                 }
@@ -675,8 +691,18 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 var isDebugApkExists = isDebugApkExists();
                 bottomMenu.findItem(4).setVisible(isDebugApkExists);
                 bottomMenu.findItem(6).setVisible(isDebugApkExists);
+                updateXmlToolsMenu(currentTabNumber);
             });
         }
+    }
+
+    private void updateXmlToolsMenu(int position) {
+        if (bottomMenu == null) return;
+        MenuItem previewItem = bottomMenu.findItem(10);
+        MenuItem fixItem = bottomMenu.findItem(11);
+        boolean visible = position == 0;
+        if (previewItem != null) previewItem.setVisible(visible);
+        if (fixItem != null) fixItem.setVisible(visible);
     }
 
     @Override
