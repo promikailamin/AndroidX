@@ -15,4 +15,18 @@
         android:title="@string/common_word_redo"
         app:showAsAction="always" />
 
+    <item
+        android:id="@+id/menu_view_preview"
+        android:icon="@drawable/ic_mtrl_preview"
+        android:orderInCategory="90"
+        android:title="@string/common_word_layout_preview"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/menu_view_fix_xml"
+        android:icon="@drawable/ic_mtrl_check"
+        android:orderInCategory="95"
+        android:title="@string/xml_fixer_fix_xml"
+        app:showAsAction="ifRoom" />
+
 </menu>

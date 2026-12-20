@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_preview_fix_xml"
+        android:icon="@drawable/ic_mtrl_check"
+        android:title="@string/xml_fixer_fix_xml"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_preview_copy_xml"
+        android:title="@string/layout_preview_copy_xml"
+        app:showAsAction="never" />
+
+</menu>

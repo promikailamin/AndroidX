@@ -9,6 +9,8 @@ import android.view.MenuItem;
 import android.view.View;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
 
@@ -25,6 +27,7 @@ import io.github.rosemoe.sora.widget.CodeEditor;
 import mod.hey.studios.util.Helper;
 import pro.androidx.R;
 import pro.androidx.activities.appcompat.ManageAppCompatActivity;
+import pro.androidx.activities.preview.AiXmlFixer;
 import pro.androidx.activities.preview.LayoutPreviewActivity;
 import pro.androidx.databinding.ViewCodeEditorBinding;
 import pro.androidx.managers.inject.InjectRootLayoutManager;
@@ -49,6 +52,17 @@ public class ViewCodeEditorActivity extends BaseAppCompatActivity {
     private ProjectLibraryBean projectLibrary;
 
     private InjectRootLayoutManager rootLayoutManager;
+
+    private final ActivityResultLauncher<Intent> layoutPreviewLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null && editor != null) {
+                    String fixedXml = result.getData().getStringExtra(LayoutPreviewActivity.EXTRA_FIXED_XML);
+                    if (fixedXml != null && !fixedXml.equals(editor.getText().toString())) {
+                        editor.setText(fixedXml);
+                        AndroidXUtil.toast(Helper.getResString(R.string.xml_fixer_applied_from_preview));
+                    }
+                }
+            });
 
     private final OnBackPressedCallback onBackPressedCallback =
             new OnBackPressedCallback(true) {
@@ -148,6 +162,7 @@ public class ViewCodeEditorActivity extends BaseAppCompatActivity {
         }
         menu.add(Menu.NONE, 4, Menu.NONE, R.string.view_code_editor_reload_color_schemes);
         menu.add(Menu.NONE, 5, Menu.NONE, R.string.common_word_layout_preview);
+        menu.add(Menu.NONE, 6, Menu.NONE, R.string.xml_fixer_fix_xml);
         return true;
     }
 
@@ -178,6 +193,10 @@ public class ViewCodeEditorActivity extends BaseAppCompatActivity {
                 toLayoutPreview();
                 return true;
             }
+            case 6 -> {
+                fixXml();
+                return true;
+            }
             default -> {
                 return super.onOptionsItemSelected(item);
             }
@@ -194,8 +213,28 @@ public class ViewCodeEditorActivity extends BaseAppCompatActivity {
     private void toLayoutPreview() {
         var intent = new Intent(getApplicationContext(), LayoutPreviewActivity.class);
         intent.putExtras(getIntent());
-        intent.putExtra("xml", editor.getText().toString());
-        startActivity(intent);
+        intent.putExtra(LayoutPreviewActivity.EXTRA_XML, editor.getText().toString());
+        layoutPreviewLauncher.launch(intent);
+    }
+
+    private void fixXml() {
+        String source = editor.getText().toString();
+        AiXmlFixer.FixReport report = new AiXmlFixer().fix(source);
+        if (report.isWasModified()) {
+            editor.setText(report.getFixedXml());
+        }
+        if (!report.isValid()) {
+            String error = report.getRemainingError() != null
+                    ? report.getRemainingError()
+                    : getString(R.string.layout_preview_unknown_error);
+            AndroidXUtil.toastError(getString(R.string.xml_fixer_incomplete, error));
+        } else if (!report.getFixesApplied().isEmpty()) {
+            AndroidXUtil.toast(getString(R.string.xml_fixer_applied, report.getFixesApplied().size()));
+        } else if (report.isWasModified()) {
+            AndroidXUtil.toast(getString(R.string.xml_fixer_formatted));
+        } else {
+            AndroidXUtil.toast(getString(R.string.xml_fixer_no_changes));
+        }
     }
 
     private void setNote(String note) {
