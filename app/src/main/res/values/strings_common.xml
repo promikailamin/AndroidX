@@ -287,6 +287,7 @@
     <string name="common_word_edit_style">Edit style</string>
     <string name="common_word_edit_color">Edit color</string>
     <string name="common_word_edit_array">Edit array</string>
+    <string name="common_word_xml">XML</string>
     <string name="common_word_xml_editor">XML Editor</string>
     <string name="common_word_confirmation">Confirmation</string>
     <string name="common_word_filter_icons">Filter icons</string>

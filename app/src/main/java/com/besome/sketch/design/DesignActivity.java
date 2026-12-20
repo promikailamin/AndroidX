@@ -80,9 +80,7 @@ import java.util.concurrent.Executors;
 
 import a.a.a.DB;
 import a.a.a.DeviceUtils;
-import a.a.a.Ox;
 import a.a.a.ProjectBuilder;
-import a.a.a.ViewEditorFragment;
 import a.a.a.bB;
 import a.a.a.bC;
 import a.a.a.br;
@@ -127,7 +125,7 @@ import pro.androidx.core.debug.RemoteDeviceTarget;
 import pro.androidx.activities.appcompat.ManageAppCompatActivity;
 import pro.androidx.activities.editor.command.ManageXMLCommandActivity;
 import pro.androidx.activities.editor.view.CodeViewerActivity;
-import pro.androidx.activities.editor.view.ViewCodeEditorActivity;
+import pro.androidx.activities.editor.view.XmlEditorFragment;
 import pro.androidx.activities.resourceseditor.ResourcesEditorActivity;
 import pro.androidx.databinding.DesignBinding;
 import pro.androidx.databinding.FileSelectorPopupSelectJavaBinding;
@@ -158,28 +156,19 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     private ProjectFileBean projectFile;
     private TextView fileName;
     private String currentJavaFileName;
-    private ViewEditorFragment viewTabAdapter;
+    private XmlEditorFragment viewTabAdapter;
     private FloatingProgressWindow fProgress;
     private boolean buildCancelReceiverRegistered;
     private final ActivityResultLauncher<Intent> openCollectionManager = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
         if (result.getResultCode() == RESULT_OK) {
-            if (viewTabAdapter != null) {
-                viewTabAdapter.j();
-            }
+            refresh();
         }
     });
     private final ActivityResultLauncher<Intent> openResourcesManager = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
         if (result.getResultCode() == RESULT_OK) {
             if (viewTabAdapter != null && viewPager.getCurrentItem() == 0) {
-                viewTabAdapter.i();
+                viewTabAdapter.reload();
                 refreshViewTabAdapter();
-            }
-        }
-    });
-    private final ActivityResultLauncher<Intent> openViewCodeEditor = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-        if (result.getResultCode() == RESULT_OK) {
-            if (viewTabAdapter != null) {
-                viewTabAdapter.i();
             }
         }
     });
@@ -200,9 +189,6 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     private final ActivityResultLauncher<Intent> openLibraryManager = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
         if (result.getResultCode() == RESULT_OK) {
             refresh();
-            if (viewTabAdapter != null) {
-                viewTabAdapter.n();
-            }
         }
     });
     private final ActivityResultLauncher<Intent> openViewManager = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -474,17 +460,19 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 .show();
     }
 
-    public void hideViewPropertyView() {
-        viewTabAdapter.a(false);
+    private boolean saveXmlEditorChanges() {
+        return viewTabAdapter == null || viewTabAdapter.saveNow(true);
     }
 
     private void saveChangesAndCloseProject() {
+        if (!saveXmlEditorChanges()) return;
         k();
         SaveChangesProjectCloser saveChangesProjectCloser = new SaveChangesProjectCloser(this);
         saveChangesProjectCloser.execute();
     }
 
     private void saveProject() {
+        if (!saveXmlEditorChanges()) return;
         k();
         ProjectSaver projectSaver = new ProjectSaver(this);
         projectSaver.execute();
@@ -520,18 +508,13 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             public void handleOnBackPressed() {
                 if (drawer.isDrawerOpen(GravityCompat.END)) {
                     drawer.closeDrawer(GravityCompat.END);
-                } else if (viewTabAdapter.isPropertyViewVisible()) {
-                    hideViewPropertyView();
+                } else if (currentTabNumber > 0) {
+                    currentTabNumber--;
+                    viewPager.setCurrentItem(currentTabNumber);
+                } else if (t.c("P12I2")) {
+                    saveChangesAndCloseProject();
                 } else {
-                    if (currentTabNumber > 0) {
-                        currentTabNumber--;
-                        viewPager.setCurrentItem(currentTabNumber);
-                    } else if (t.c("P12I2")) {
-                        k();
-                        saveChangesAndCloseProject();
-                    } else {
-                        showSaveBeforeQuittingDialog();
-                    }
+                    showSaveBeforeQuittingDialog();
                 }
             }
         });
@@ -552,6 +535,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 currentBuildTask.cancelBuild();
                 return;
             }
+
+            if (!saveXmlEditorChanges()) return;
 
             RemoteDeviceTarget runTarget = null;
             RemoteDebugSettings settings = new RemoteDebugSettings(this);
@@ -614,10 +599,6 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             apkSignatures.showSignaturesDialog();
             return true;
         });
-        bottomMenu.add(Menu.NONE, 7, Menu.NONE, R.string.design_direct_xml_editor).setOnMenuItemClickListener(item -> {
-            toViewCodeEditor();
-            return true;
-        });
         bottomPopupMenu.setOnDismissListener(menu -> btnOptions.setChecked(false));
 
         xmlLayoutOrientation = binding.imgOrientation;
@@ -644,28 +625,18 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     componentTabAdapter.unselectAll();
                 }
                 if (position == 0) {
-                    bottomMenu.findItem(7).setVisible(true);
-                    if (viewTabAdapter != null) {
-                        viewTabAdapter.showHidePropertyView(true);
+                    if (xmlLayoutOrientation != null) {
                         xmlLayoutOrientation.setImageResource(R.drawable.ic_mtrl_screen);
                     }
                 } else if (position == 1) {
-                    bottomMenu.findItem(7).setVisible(false);
-                    if (viewTabAdapter != null) {
-                        xmlLayoutOrientation.setImageResource(R.drawable.ic_mtrl_code);
-                        viewTabAdapter.showHidePropertyView(false);
-                        if (eventTabAdapter != null) {
-                            eventTabAdapter.refreshEvents();
-                        }
+                    xmlLayoutOrientation.setImageResource(R.drawable.ic_mtrl_code);
+                    if (eventTabAdapter != null) {
+                        eventTabAdapter.refreshEvents();
                     }
                 } else {
-                    bottomMenu.findItem(7).setVisible(false);
-                    if (viewTabAdapter != null) {
-                        xmlLayoutOrientation.setImageResource(R.drawable.ic_mtrl_code);
-                        viewTabAdapter.showHidePropertyView(false);
-                        if (componentTabAdapter != null) {
-                            componentTabAdapter.refreshData();
-                        }
+                    xmlLayoutOrientation.setImageResource(R.drawable.ic_mtrl_code);
+                    if (componentTabAdapter != null) {
+                        componentTabAdapter.refreshData();
                     }
                 }
                 refresh();
@@ -831,6 +802,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         }
 
         if (!B) {
+            if (viewTabAdapter != null) {
+                viewTabAdapter.saveNow(false);
+            }
             UnsavedChangesSaver unsavedChangesSaver = new UnsavedChangesSaver(this);
             unsavedChangesSaver.execute();
         }
@@ -994,30 +968,6 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         intent.putExtra("current_xml", projectFile.getXmlName());
         intent.putExtra("is_custom_view", projectFile.fileType == 1 || projectFile.fileType == 2);
         changeOpenFile.launch(intent);
-    }
-
-    /**
-     * Opens {@link ViewCodeEditorActivity}.
-     */
-    void toViewCodeEditor() {
-        if (projectFile == null) return;
-        k();
-        new Thread(() -> {
-            String filename = Helper.getText(fileName);
-            // var yq = new yq(getApplicationContext(), sc_id);
-            var xmlGenerator = new Ox(q.N, projectFile);
-            var projectDataManager = jC.a(sc_id);
-            var viewBeans = projectDataManager.d(filename);
-            var viewFab = projectDataManager.h(filename);
-            xmlGenerator.setExcludeAppCompat(true);
-            xmlGenerator.a(eC.a(viewBeans), viewFab);
-            String content = xmlGenerator.b();
-            runOnUiThread(() -> {
-                if (isFinishing()) return;
-                h();
-                launchActivity(ViewCodeEditorActivity.class, openViewCodeEditor, new Pair<>("title", filename), new Pair<>("content", content));
-            });
-        }).start();
     }
 
     /**
@@ -1677,7 +1627,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         public ViewPagerAdapter(FragmentManager fragmentManager) {
             super(fragmentManager);
             labels = new String[]{
-                    Helper.getResString(R.string.common_word_view),
+                    Helper.getResString(R.string.common_word_xml),
                     Helper.getResString(R.string.property_group_event),
                     Helper.getResString(R.string.common_word_component)};
         }
@@ -1697,7 +1647,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         public Object instantiateItem(@NonNull ViewGroup container, int position) {
             Fragment fragment = (Fragment) super.instantiateItem(container, position);
             if (position == 0) {
-                viewTabAdapter = (ViewEditorFragment) fragment;
+                viewTabAdapter = (XmlEditorFragment) fragment;
             } else if (position == 1) {
                 eventTabAdapter = (rs) fragment;
             } else {
@@ -1711,7 +1661,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         @NonNull
         public Fragment getItem(int position) {
             if (position == 0) {
-                return new ViewEditorFragment();
+                return new XmlEditorFragment();
             } else {
                 return position == 1 ? new rs() : new br();
             }

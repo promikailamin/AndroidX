@@ -288,6 +288,7 @@
     <string name="common_word_edit_style">ویرایش Style</string>
     <string name="common_word_edit_color">ویرایش رنگ</string>
     <string name="common_word_edit_array">ویرایش آرایه</string>
+    <string name="common_word_xml">XML</string>
     <string name="common_word_xml_editor">ویرایشگر XML</string>
     <string name="common_word_confirmation">تأیید</string>
     <string name="common_word_filter_icons">فیلتر آیکون‌ها</string>

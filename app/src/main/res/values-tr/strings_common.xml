@@ -288,6 +288,7 @@
     <string name="common_word_edit_style">Stili düzenle</string>
     <string name="common_word_edit_color">Rengi düzenle</string>
     <string name="common_word_edit_array">Diziyi düzenle</string>
+    <string name="common_word_xml">XML</string>
     <string name="common_word_xml_editor">XML Düzenleyici</string>
     <string name="common_word_confirmation">Onay</string>
     <string name="common_word_filter_icons">Simgeleri filtrele</string>

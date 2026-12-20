@@ -18,9 +18,9 @@ import android.widget.ListView;
 import android.widget.PopupMenu;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.Fragment;
 
 import com.besome.sketch.beans.ViewBean;
-import com.besome.sketch.editor.view.ViewEditor;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -40,7 +40,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import a.a.a.ViewEditorFragment;
 import dev.pranav.filepicker.FilePickerCallback;
 import dev.pranav.filepicker.FilePickerDialogFragment;
 import dev.pranav.filepicker.FilePickerOptions;
@@ -69,15 +68,13 @@ public class WidgetsCreatorManager {
             "SwipeRefreshLayout", "TabLayout", "TextInputLayout", "TextView", "VideoView", "ViewPager", "WebView"
     );
     private final List<String> availableWidgetsTypes = new ArrayList<>();
-    private final ViewEditor viewEditor;
-    private final ViewEditorFragment viewEditorFragment;
+    private final Fragment fragment;
     private final Context context;
     private ArrayList<HashMap<String, Object>> widgetConfigurationsList = new ArrayList<>();
 
-    public WidgetsCreatorManager(ViewEditorFragment viewEditorFragment) {
-        this.viewEditorFragment = viewEditorFragment;
-        viewEditor = viewEditorFragment.viewEditor;
-        context = viewEditorFragment.requireContext();
+    public WidgetsCreatorManager(Fragment fragment) {
+        this.fragment = fragment;
+        context = fragment.requireContext();
         initialize();
     }
 
@@ -278,7 +275,6 @@ public class WidgetsCreatorManager {
                                     if (!allCategories.contains(widgetClass)) {
                                         allCategories.add(widgetClass);
                                     }
-                                    viewEditorFragment.e();
                                     dialog.dismiss();
                                 });
                             }
@@ -325,7 +321,7 @@ public class WidgetsCreatorManager {
                     }
                 };
 
-                new FilePickerDialogFragment(options, callback).show(viewEditorFragment.getChildFragmentManager(), "file_picker");
+                new FilePickerDialogFragment(options, callback).show(fragment.getChildFragmentManager(), "file_picker");
             } else {
                 String exportFilePath = widgetExportDirectoryPath + "allWidgets.json";
                 FileUtil.writeFile(exportFilePath, getGson().toJson(widgetConfigurationsList));
@@ -370,7 +366,6 @@ public class WidgetsCreatorManager {
 
         if (!widgetConfigurationsList.isEmpty()) {
             persistWidgetsAsync(getGson().toJson(new ArrayList<>(widgetConfigurationsList)));
-            viewEditorFragment.e();
             AndroidXUtil.toast(Helper.getResString(R.string.widgets_creator_imported_excl));
         }
     }
@@ -477,38 +472,8 @@ public class WidgetsCreatorManager {
         });
     }
 
-    public void addWidgetsByTitle(String title) {
-        for (HashMap<String, Object> map : widgetConfigurationsList) {
-            try {
-                if (Objects.requireNonNull(map.get("Class")).toString().equals(title)) {
-                    Object typeObj = map.get("type");
-                    if (typeObj instanceof Double) {
-                        map.put("type", ((Double) typeObj).intValue());
-                    }
-                    viewEditor.createCustomWidget(map);
-                }
-            } catch (Exception ignored) {
-            }
-        }
-    }
-
-    public void addExtraClasses() {
-        ArrayList<String> myArrayListCopy = new ArrayList<>(allCategories);
-        myArrayListCopy.removeAll(mainCategories);
-
-        if (!myArrayListCopy.isEmpty()) {
-            try {
-                for (String item : myArrayListCopy) {
-                    viewEditor.paletteWidget.extraTitle(item, 1);
-                    addWidgetsByTitle(item);
-                }
-            } catch (Exception ignored) {
-            }
-        }
-    }
-
     public void showActionsDialog(int tag) {
-        Activity activity = viewEditorFragment.requireActivity();
+        Activity activity = fragment.requireActivity();
         DialogSelectorActionsBinding dialogBinding = DialogSelectorActionsBinding.inflate(LayoutInflater.from(activity));
         MaterialAlertDialogBuilder dialogBuilder = new MaterialAlertDialogBuilder(activity);
         dialogBuilder.setTitle(R.string.common_word_actions);
@@ -560,7 +525,6 @@ public class WidgetsCreatorManager {
                 allCategories.remove(Class);
             }
             persistWidgetsAsync(getGson().toJson(new ArrayList<>(widgetConfigurationsList)));
-            viewEditorFragment.e();
             v.dismiss();
         });
         dialog.setNegativeButton(R.string.common_word_cancel, null);
