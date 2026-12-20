@@ -41,11 +41,6 @@
         <item name="navigationViewStyle">@style/Widget.AndroidX.NavigationView.Main</item>
     </style>
 
-    <style name="Theme.AndroidX.ProjectPreview">
-        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.AndroidX.BottomSheetDialog
-        </item>
-    </style>
-
     <style name="Theme.AndroidX.SmallToolbar">
         <item name="actionBarSize">@dimen/mtrl_toolbar_default_height</item>
         <item name="toolbarStyle">@style/Widget.AndroidX.Toolbar.SmallText</item>

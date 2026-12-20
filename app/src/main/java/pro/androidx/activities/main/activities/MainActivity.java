@@ -17,19 +17,16 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.core.splashscreen.SplashScreen;
 import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.besome.sketch.lib.base.BasePermissionAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
-import com.google.android.material.tabs.TabLayout;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.messaging.FirebaseMessaging;
@@ -48,7 +45,6 @@ import mod.tyron.backup.SingleCopyTask;
 import pro.androidx.R;
 import pro.androidx.activities.about.AboutActivity;
 import pro.androidx.activities.main.fragments.projects.ProjectsFragment;
-import pro.androidx.activities.main.fragments.projects_store.ProjectsStoreFragment;
 import pro.androidx.databinding.MainBinding;
 import pro.androidx.lib.base.BottomSheetDialogView;
 import pro.androidx.utility.DataResetter;
@@ -58,7 +54,6 @@ import pro.androidx.utility.UI;
 
 public class MainActivity extends BasePermissionAppCompatActivity {
     private static final String PROJECTS_FRAGMENT_TAG = "projects_fragment";
-    private static final String PROJECTS_STORE_FRAGMENT_TAG = "projects_store_fragment";
     private ActionBarDrawerToggle drawerToggle;
     private DB u;
     private Snackbar storageAccessDenied;
@@ -70,10 +65,6 @@ public class MainActivity extends BasePermissionAppCompatActivity {
         }
     };
     private ProjectsFragment projectsFragment;
-    private ProjectsStoreFragment projectsStoreFragment;
-    private Fragment activeFragment;
-    @IdRes
-    private int currentNavItemId = R.id.item_projects;
 
     public final ActivityResultLauncher<Intent> programInfoLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -97,7 +88,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
         if (i == 9501) {
             allFilesAccessCheck();
 
-            if (activeFragment instanceof ProjectsFragment) {
+            if (projectsFragment != null) {
                 projectsFragment.refreshProjectsList();
             }
         }
@@ -119,7 +110,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
     }
 
     public void n() {
-        if (activeFragment instanceof ProjectsFragment) {
+        if (projectsFragment != null) {
             projectsFragment.refreshProjectsList();
         }
     }
@@ -230,111 +221,23 @@ public class MainActivity extends BasePermissionAppCompatActivity {
             }
         }
 
-        binding.tabs.setClipToOutline(true);
-        binding.tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override
-            public void onTabSelected(TabLayout.Tab tab) {
-                int position = tab.getPosition();
-                if (position == 0) {
-                    navigateToProjectsFragment();
-                } else if (position == 1) {
-                    navigateToSketchubFragment();
-                }
-            }
-
-            @Override
-            public void onTabUnselected(TabLayout.Tab tab) {}
-
-            @Override
-            public void onTabReselected(TabLayout.Tab tab) {}
-        });
-        UI.addSystemWindowInsetToMargin(binding.tabs, true, false, true, true);
         UI.addSystemWindowInsetToMargin(binding.createNewProject, false, false, true, true);
-
-        if (savedInstanceState != null) {
-            projectsFragment = (ProjectsFragment) getSupportFragmentManager().findFragmentByTag(PROJECTS_FRAGMENT_TAG);
-            projectsStoreFragment = (ProjectsStoreFragment) getSupportFragmentManager().findFragmentByTag(PROJECTS_STORE_FRAGMENT_TAG);
-            currentNavItemId = savedInstanceState.getInt("selected_tab_id");
-            Fragment current = getFragmentForNavId(currentNavItemId);
-            if (current instanceof ProjectsFragment) {
-                activeFragment = projectsStoreFragment;
-                navigateToProjectsFragment();
-            } else if (current instanceof ProjectsStoreFragment) {
-                activeFragment = projectsFragment;
-                navigateToSketchubFragment();
-            }
-
-            return;
-        }
 
         navigateToProjectsFragment();
     }
 
-    private Fragment getFragmentForNavId(int navItemId) {
-        if (navItemId == R.id.item_projects) {
-            return projectsFragment;
-        } else if (navItemId == R.id.item_sketchub) {
-            return projectsStoreFragment;
-        }
-        throw new IllegalArgumentException();
-    }
-
-    @Override
-    protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putInt("selected_tab_id", currentNavItemId);
-    }
-
     private void navigateToProjectsFragment() {
         if (projectsFragment == null) {
+            projectsFragment = (ProjectsFragment) getSupportFragmentManager().findFragmentByTag(PROJECTS_FRAGMENT_TAG);
+        }
+        if (projectsFragment == null) {
             projectsFragment = new ProjectsFragment();
+            FragmentManager fm = getSupportFragmentManager();
+            FragmentTransaction transaction = fm.beginTransaction();
+            transaction.replace(binding.container.getId(), projectsFragment, PROJECTS_FRAGMENT_TAG);
+            transaction.commit();
         }
-
-        boolean shouldShow = true;
-        FragmentManager fm = getSupportFragmentManager();
-        FragmentTransaction transaction = fm.beginTransaction();
-
         binding.createNewProject.show();
-        if (activeFragment != null) transaction.hide(activeFragment);
-        if (fm.findFragmentByTag(PROJECTS_FRAGMENT_TAG) == null) {
-            shouldShow = false;
-            transaction.add(binding.container.getId(), projectsFragment, PROJECTS_FRAGMENT_TAG);
-        }
-        if (shouldShow) transaction.show(projectsFragment);
-        transaction.commit();
-
-        activeFragment = projectsFragment;
-        currentNavItemId = R.id.item_projects;
-        TabLayout.Tab projectsTab = binding.tabs.getTabAt(0);
-        if (projectsTab != null && !projectsTab.isSelected()) {
-            projectsTab.select();
-        }
-    }
-
-    private void navigateToSketchubFragment() {
-        if (projectsStoreFragment == null) {
-            projectsStoreFragment = new ProjectsStoreFragment();
-        }
-
-        boolean shouldShow = true;
-        FragmentManager fm = getSupportFragmentManager();
-        FragmentTransaction transaction = fm.beginTransaction();
-
-        binding.createNewProject.hide();
-        if (activeFragment != null) transaction.hide(activeFragment);
-        if (fm.findFragmentByTag(PROJECTS_STORE_FRAGMENT_TAG) == null) {
-            shouldShow = false;
-            transaction.add(binding.container.getId(), projectsStoreFragment, PROJECTS_STORE_FRAGMENT_TAG);
-        }
-        if (shouldShow) transaction.show(projectsStoreFragment);
-        transaction.commit();
-
-        activeFragment = projectsStoreFragment;
-        currentNavItemId = R.id.item_sketchub;
-        TabLayout.Tab storeTab = binding.tabs.getTabAt(1);
-        if (storeTab != null && !storeTab.isSelected()) {
-            storeTab.select();
-        }
     }
 
     @NonNull

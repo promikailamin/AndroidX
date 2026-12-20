@@ -77,13 +77,11 @@
     <string name="common_word_pretty_print">Düzgün biçimlendir</string>
     <string name="common_word_auto_complete">Otomatik tamamlama</string>
     <string name="common_word_projects">Projeler</string>
-    <string name="common_word_store">Mağaza</string>
     <string name="common_word_import_events">Olayları içe aktar</string>
     <string name="common_word_export_events">Olayları dışa aktar</string>
     <string name="common_word_blocks_collection">Blok koleksiyonu</string>
     <string name="common_word_app_information">Uygulama bilgileri</string>
     <string name="common_word_create_keystore">Anahtar deposu oluştur</string>
-    <string name="common_word_apps">Uygulamalar</string>
     <string name="common_word_related_links">İlgili bağlantılar</string>
     <string name="common_word_style_name">Stil adı</string>
     <string name="common_word_style_parent">Üst Stil</string>

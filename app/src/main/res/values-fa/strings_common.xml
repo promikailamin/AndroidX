@@ -77,13 +77,11 @@
     <string name="common_word_pretty_print">چاپ زیبا</string>
     <string name="common_word_auto_complete">تکمیل خودکار</string>
     <string name="common_word_projects">پروژه‌ها</string>
-    <string name="common_word_store">فروشگاه</string>
     <string name="common_word_import_events">وارد کردن رویدادها</string>
     <string name="common_word_export_events">صدور رویدادها</string>
     <string name="common_word_blocks_collection">مجموعه بلوک‌ها</string>
     <string name="common_word_app_information">اطلاعات اپلیکیشن</string>
     <string name="common_word_create_keystore">ایجاد keystore</string>
-    <string name="common_word_apps">اپلیکیشن‌ها</string>
     <string name="common_word_related_links">لینک‌های مرتبط</string>
     <string name="common_word_style_name">نام Style</string>
     <string name="common_word_style_parent">Style والد</string>
