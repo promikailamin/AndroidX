@@ -17,6 +17,7 @@ public class CodeViewerActivity extends BaseAppCompatActivity {
 
     public static final String SCHEME_XML = "xml";
     public static final String SCHEME_JAVA = "java";
+    public static final String SCHEME_KOTLIN = "kotlin";
 
     private ActivityCodeViewerBinding binding;
 
@@ -37,7 +38,15 @@ public class CodeViewerActivity extends BaseAppCompatActivity {
 
         binding.editor.setTypefaceText(EditorUtils.getTypeface(this));
         binding.editor.setTextSize(14);
-        binding.editor.setText(CodeFormatter.format(code));
+        CodeFormatter.Language language = CodeFormatter.Language.AUTO;
+        if (SCHEME_JAVA.equals(scheme)) {
+            language = CodeFormatter.Language.JAVA;
+        } else if (SCHEME_KOTLIN.equals(scheme)) {
+            language = CodeFormatter.Language.KOTLIN;
+        } else if (SCHEME_XML.equals(scheme)) {
+            language = CodeFormatter.Language.XML;
+        }
+        binding.editor.setText(CodeFormatter.format(code, language));
         binding.editor.setEditable(false);
         binding.editor.setWordwrap(false);
         loadColorScheme(scheme);
@@ -47,8 +56,10 @@ public class CodeViewerActivity extends BaseAppCompatActivity {
     }
 
     private void loadColorScheme(String scheme) {
-        if (scheme.equals(SCHEME_XML)) {
+        if (SCHEME_XML.equals(scheme)) {
             EditorUtils.loadXmlConfig(binding.editor);
+        } else if (SCHEME_KOTLIN.equals(scheme)) {
+            EditorUtils.loadKotlinConfig(binding.editor);
         } else {
             EditorUtils.loadJavaConfig(binding.editor);
         }

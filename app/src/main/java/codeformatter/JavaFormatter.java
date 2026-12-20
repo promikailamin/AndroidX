@@ -22,6 +22,16 @@ public final class JavaFormatter {
 
     private boolean keepLineWraps = true;
     private int maxBlankLines = 1;
+    private boolean blankLineAfterHeader = true;
+
+    /**
+     * true (default): exactly one blank line after the package line and after the last import,
+     * even if the source had none. Imports among themselves stay together.
+     */
+    public JavaFormatter setBlankLineAfterHeader(boolean on) {
+        this.blankLineAfterHeader = on;
+        return this;
+    }
 
     /** true: line breaks inside a statement are kept (continuation indent). false: joined. */
     public JavaFormatter setKeepLineWraps(boolean keep) {
@@ -43,7 +53,7 @@ public final class JavaFormatter {
         if (src.length() > 0 && src.charAt(0) == '\uFEFF') {
             src = src.substring(1);
         }
-        return new Engine(lex(src), keepLineWraps, maxBlankLines).run();
+        return new Engine(lex(src), keepLineWraps, maxBlankLines, blankLineAfterHeader).run();
     }
 
     // ------------------------------------------------------------------
@@ -126,16 +136,16 @@ public final class JavaFormatter {
     }
 
     private static boolean identStart(char c) {
-        return Character.isJavaIdentifierStart(c) || Character.isSurrogate(c);
+        return Character.isJavaIdentifierStart(c) || (c >= '\uD800' && c <= '\uDFFF');
     }
 
     private static boolean identPart(char c) {
-        return Character.isJavaIdentifierPart(c) || Character.isSurrogate(c);
+        return Character.isJavaIdentifierPart(c) || (c >= '\uD800' && c <= '\uDFFF');
     }
 
     private static List<Tok> lex(String s) {
-        List<Tok> out = new ArrayList<Tok>();
         int n = s.length();
+        List<Tok> out = new ArrayList<Tok>(n / 5 + 16);
         int i = 0;
         int lineStart = 0;
         int nl = 0;
@@ -298,6 +308,23 @@ public final class JavaFormatter {
     }
 
     private static int scanOperator(String s, int i) {
+        // characters that can never start a longer operator: skip the table lookups
+        switch (s.charAt(i)) {
+            case '{':
+            case '}':
+            case '(':
+            case ')':
+            case '[':
+            case ']':
+            case ';':
+            case ',':
+            case '@':
+            case '~':
+            case '?':
+                return i + 1;
+            default:
+                break;
+        }
         for (String op : OPS3) {
             if (s.startsWith(op, i)) {
                 return i + op.length();
@@ -350,9 +377,10 @@ public final class JavaFormatter {
         private final List<Tok> toks;
         private final boolean keepWraps;
         private final int maxBlank;
-        private final StringBuilder out = new StringBuilder();
+        private final StringBuilder out;
         private final ArrayList<Ctx> ctx = new ArrayList<Ctx>();
         private final ArrayList<Frame> frames = new ArrayList<Frame>();
+        private final ArrayList<String> indents = new ArrayList<String>();
 
         private int level;
         private int pendingBreak;
@@ -367,10 +395,16 @@ public final class JavaFormatter {
         private int pendingType; // 0 none, 1 class-like, 2 enum
         private int annBreakAt = -1;
 
-        Engine(List<Tok> toks, boolean keepWraps, int maxBlank) {
+        private final boolean sepHeader;
+        private int stmtKind;   // 1 = package statement being read, 2 = import statement being read
+        private int headerDone; // kind of the package/import statement that just ended (0 = none)
+
+        Engine(List<Tok> toks, boolean keepWraps, int maxBlank, boolean sepHeader) {
+            this.sepHeader = sepHeader;
             this.toks = toks;
             this.keepWraps = keepWraps;
             this.maxBlank = maxBlank;
+            this.out = new StringBuilder(toks.size() * 6 + 64);
         }
 
         String run() {
@@ -400,23 +434,31 @@ public final class JavaFormatter {
 
         private void computeMatches() {
             ArrayList<Integer> st = new ArrayList<Integer>();
+            int[] open = new int[3]; // how many ( [ { are currently on the stack
             for (int i = 0; i < toks.size(); i++) {
                 Tok t = toks.get(i);
-                if (t.type != Type.OP) {
+                if (t.type != Type.OP || t.text.length() != 1) {
                     continue;
                 }
-                String s = t.text;
-                if (s.equals("(") || s.equals("[") || s.equals("{")) {
+                char c = t.text.charAt(0);
+                int kind = c == '(' || c == ')' ? 0 : c == '[' || c == ']' ? 1 : c == '{' || c == '}' ? 2 : -1;
+                if (kind < 0) {
+                    continue;
+                }
+                if (c == '(' || c == '[' || c == '{') {
                     st.add(i);
-                } else if (s.equals(")") || s.equals("]") || s.equals("}")) {
-                    String open = s.equals(")") ? "(" : s.equals("]") ? "[" : "{";
+                    open[kind]++;
+                } else if (open[kind] > 0) { // an unmatched closer is ignored in O(1)
+                    String want = c == ')' ? "(" : c == ']' ? "[" : "{";
                     for (int k = st.size() - 1; k >= 0; k--) {
                         int o = st.get(k);
-                        if (toks.get(o).text.equals(open)) {
+                        if (toks.get(o).text.equals(want)) {
                             toks.get(o).mate = i;
                             t.mate = o;
                             while (st.size() > k) {
-                                st.remove(st.size() - 1);
+                                int r = st.remove(st.size() - 1);
+                                char rc = toks.get(r).text.charAt(0);
+                                open[rc == '(' ? 0 : rc == '[' ? 1 : 2]--;
                             }
                             break;
                         }
@@ -667,6 +709,9 @@ public final class JavaFormatter {
         private void word(int i, Tok t) {
             String w = t.text;
             Ctx top = top();
+            if (atStmtStart && ctx.isEmpty() && (w.equals("package") || w.equals("import"))) {
+                stmtKind = w.equals("package") ? 1 : 2;
+            }
             if (top != null && top.kind == Ctx.BRACE && top.bk == BK.SWITCH
                     && (w.equals("case") || (w.equals("default") && isLabelDefault(i)))) {
                 if (top.caseBody) {
@@ -1050,6 +1095,10 @@ public final class JavaFormatter {
                 return;
             }
             write(t);
+            if (top == null && stmtKind != 0) {
+                headerDone = stmtKind;
+                stmtKind = 0;
+            }
             if (top != null && top.bk == BK.ENUM && top.enumConstants) {
                 top.enumConstants = false;
                 top.noCont = false;
@@ -1102,7 +1151,16 @@ public final class JavaFormatter {
             }
             boolean multi = t.type == Type.BLOCK_COMMENT
                     && (t.text.indexOf('\n') >= 0 || t.text.startsWith("/**"));
+            int savedHeader = headerDone;
+            int nxi = nextSig(i);
+            boolean importFollows = savedHeader == 2 && nxi >= 0 && toks.get(nxi).isWord("import");
+            if (importFollows) {
+                headerDone = 0;
+            }
             write(t);
+            if (importFollows) {
+                headerDone = savedHeader;
+            }
             atStmtStart = savedStmt;
             if (t.type == Type.LINE_COMMENT) {
                 pendingBreak = 1;
@@ -1134,11 +1192,14 @@ public final class JavaFormatter {
             if (!closing && !atStmtStart && !topNoCont()) {
                 lvl++;
             }
-            StringBuilder sb = new StringBuilder();
-            for (int k = 0; k < lvl * INDENT_SIZE; k++) {
-                sb.append(' ');
+            while (indents.size() <= lvl) {
+                StringBuilder sb = new StringBuilder();
+                for (int k = 0; k < indents.size() * INDENT_SIZE; k++) {
+                    sb.append(' ');
+                }
+                indents.add(sb.toString());
             }
-            return sb.toString();
+            return indents.get(lvl);
         }
 
         private static String rtrim(String s) {
@@ -1196,11 +1257,17 @@ public final class JavaFormatter {
             if (breaks > 0 && out.length() > 0) {
                 trimTrailingSpaces();
                 out.append('\n');
+                int blanks = 0;
                 if (!wrapped && !suppressBlank && !closing && maxBlank > 0 && t.newlines >= 2) {
-                    int blanks = Math.min(maxBlank, t.newlines - 1);
-                    for (int k = 0; k < blanks; k++) {
-                        out.append('\n');
-                    }
+                    blanks = Math.min(maxBlank, t.newlines - 1);
+                }
+                if (headerDone != 0 && sepHeader && ctx.isEmpty()
+                        && !(headerDone == 2 && t.type == Type.WORD && t.text.equals("import"))) {
+                    blanks = Math.max(blanks, 1); // blank line after "package" and after the last "import"
+                }
+                headerDone = 0;
+                for (int k = 0; k < blanks; k++) {
+                    out.append('\n');
                 }
                 ind = indentString(closing);
                 out.append(ind);

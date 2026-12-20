@@ -955,28 +955,28 @@ public class yq {
 
         if (!javaFiles.contains(new File(javaDir + "RequestNetwork.java")) && N.isHttp3Used) {
             srcCodeBeans.add(new SrcCodeBean("RequestNetwork.java",
-                    CodeFormatter.format(Lx.h(packageName))));
+                    CodeFormatter.formatJava(Lx.h(packageName))));
         }
 
         if (!FileUtil.isExistFile(javaDir + "RequestNetworkController.java") && N.isHttp3Used) {
             srcCodeBeans.add(new SrcCodeBean("RequestNetworkController.java",
-                    CodeFormatter.format(Lx.g(packageName))));
+                    CodeFormatter.formatJava(Lx.g(packageName))));
         }
 
         if (!javaFiles.contains(new File(javaDir + "BluetoothConnect.java")) && N.hasPermission(jq.PERMISSION_BLUETOOTH)) {
             srcCodeBeans.add(new SrcCodeBean("BluetoothConnect.java",
-                    CodeFormatter.format(Lx.b(packageName))));
+                    CodeFormatter.formatJava(Lx.b(packageName))));
         }
 
         if (!javaFiles.contains(new File(javaDir + "BluetoothController.java")) && N.hasPermission(jq.PERMISSION_BLUETOOTH)) {
             srcCodeBeans.add(new SrcCodeBean("BluetoothController.java",
-                    CodeFormatter.format(Lx.c(packageName))));
+                    CodeFormatter.formatJava(Lx.c(packageName))));
         }
 
         if (N.isMapUsed) {
             if (!javaFiles.contains(new File(javaDir + "GoogleMapController.java")) && N.isMapUsed) {
                 srcCodeBeans.add(new SrcCodeBean("GoogleMapController.java",
-                        CodeFormatter.format(Lx.f(packageName))));
+                        CodeFormatter.formatJava(Lx.f(packageName))));
             }
         }
 

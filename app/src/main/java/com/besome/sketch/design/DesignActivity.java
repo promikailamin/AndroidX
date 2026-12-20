@@ -960,7 +960,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     AndroidXUtil.toast(Helper.getResString(R.string.design_failed_to_generate_source));
                     return;
                 }
-                var scheme = filename.endsWith(".xml") ? CodeViewerActivity.SCHEME_XML : CodeViewerActivity.SCHEME_JAVA;
+                var scheme = filename.endsWith(".xml") ? CodeViewerActivity.SCHEME_XML
+                        : (filename.endsWith(".kt") || filename.endsWith(".kts"))
+                        ? CodeViewerActivity.SCHEME_KOTLIN : CodeViewerActivity.SCHEME_JAVA;
                 launchActivity(CodeViewerActivity.class, null, new Pair<>("code", code), new Pair<>("sc_id", sc_id), new Pair<>("scheme", scheme));
             });
         }).start();

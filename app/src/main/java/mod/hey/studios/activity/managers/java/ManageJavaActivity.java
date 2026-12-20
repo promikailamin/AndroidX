@@ -475,8 +475,9 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
         public void goEditFile(int position) {
             Intent intent = new Intent();
             intent.setClass(getApplicationContext(), SrcCodeEditor.class);
-            intent.putExtra("java", "");
-            intent.putExtra("title", getFileName(position));
+            String fileName = getFileName(position);
+            intent.putExtra(fileName.endsWith(".kt") ? "kotlin" : "java", "");
+            intent.putExtra("title", fileName);
             intent.putExtra("content", getItem(position));
 
             startActivity(intent);

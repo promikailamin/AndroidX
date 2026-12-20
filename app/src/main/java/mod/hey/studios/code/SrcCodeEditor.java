@@ -14,6 +14,7 @@ import android.view.MenuItem;
 import android.view.View;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.graphics.ColorUtils;
 
@@ -26,6 +27,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -334,6 +336,29 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
         });
     }
 
+    @Nullable
+    private CodeFormatter.Language getFormatterLanguage() {
+        String title = getIntent().getStringExtra("title");
+        if (title != null) {
+            String name = title.toLowerCase(Locale.ROOT);
+            if (name.endsWith(".java")) {
+                return CodeFormatter.Language.JAVA;
+            } else if (name.endsWith(".kt") || name.endsWith(".kts")) {
+                return CodeFormatter.Language.KOTLIN;
+            } else if (name.endsWith(".xml") || name.endsWith(".svg")) {
+                return CodeFormatter.Language.XML;
+            }
+        }
+        if (getIntent().hasExtra("kotlin")) {
+            return CodeFormatter.Language.KOTLIN;
+        } else if (getIntent().hasExtra("java")) {
+            return CodeFormatter.Language.JAVA;
+        } else if (getIntent().hasExtra("xml")) {
+            return CodeFormatter.Language.XML;
+        }
+        return null;
+    }
+
     public void save() {
         beforeContent = binding.editor.getText().toString();
 
@@ -407,14 +432,12 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
                         break;
 
                     case 7: // Pretty print
-                        if (getIntent().hasExtra("java")) {
-                            binding.editor.setText(CodeFormatter.formatJava(
-                                    binding.editor.getText().toString()));
-                        } else if (getIntent().hasExtra("xml")) {
-                            binding.editor.setText(CodeFormatter.formatXml(
-                                    binding.editor.getText().toString()));
-                        } else {
+                        CodeFormatter.Language language = getFormatterLanguage();
+                        if (language == null) {
                             AndroidXUtil.toast(Helper.getResString(R.string.code_editor_only_java_xml_formattable));
+                        } else {
+                            binding.editor.setText(CodeFormatter.format(
+                                    binding.editor.getText().toString(), language));
                         }
                         break;
 

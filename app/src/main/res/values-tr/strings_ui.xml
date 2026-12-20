@@ -161,7 +161,7 @@
     <string name="code_editor_layout_exit_confirmation">Çıkış onayı</string>
     <string name="code_editor_layout_font_size">Yazı tipi boyutu</string>
     <string name="code_editor_layout_select_font_size">Yazı tipi boyutunu seçin</string>
-    <string name="code_editor_only_java_xml_formattable">Yalnızca Java ve XML dosyaları biçimlendirilebilir</string>
+    <string name="code_editor_only_java_xml_formattable">Yalnızca Java, Kotlin ve XML dosyaları biçimlendirilebilir</string>
     <string name="code_editor_select_language">Dil seç</string>
     <string name="code_editor_select_theme">Tema seç</string>
     <string name="collect_error_copied">Kopyalandı</string>

@@ -1,6 +1,7 @@
 package codeformatter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -72,17 +73,42 @@ public final class XmlFormatter {
                 DOCTYPE = 6, STRAY_END = 7;
         final int type;
         String name = "";
-        String raw = "";
-        final List<String[]> attrs = new ArrayList<String[]>();
-        final List<Node> children = new ArrayList<Node>();
+        // leaf nodes (text, comment, ...) remember their range; the string is cut lazily
+        int start;
+        int end;
+        private String cached;
+        List<String[]> attrs = Collections.emptyList();
+        List<Node> children = Collections.emptyList();
         boolean selfClosing;
         boolean hasEnd;
+        boolean cutOff;
         int innerStart;
         int innerEnd;
         int col;
 
         Node(int type) {
             this.type = type;
+        }
+
+        String raw(String src) {
+            if (cached == null) {
+                cached = src.substring(start, end);
+            }
+            return cached;
+        }
+
+        void addChild(Node c) {
+            if (children.isEmpty()) {
+                children = new ArrayList<Node>(4);
+            }
+            children.add(c);
+        }
+
+        void addAttr(String[] a) {
+            if (attrs.isEmpty()) {
+                attrs = new ArrayList<String[]>(4);
+            }
+            attrs.add(a);
         }
     }
 
@@ -147,8 +173,22 @@ public final class XmlFormatter {
             return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\f';
         }
 
+        // Positions are requested in increasing order, so the line start is tracked
+        // incrementally (amortized O(1) instead of scanning back on every node).
+        private int scanPos;
+        private int lineStartPos;
+
         private int columnOf(int pos) {
-            return pos - (src.lastIndexOf('\n', pos - 1) + 1);
+            if (pos < scanPos) {
+                return pos - (src.lastIndexOf('\n', pos - 1) + 1);
+            }
+            while (scanPos < pos) {
+                if (src.charAt(scanPos) == '\n') {
+                    lineStartPos = scanPos + 1;
+                }
+                scanPos++;
+            }
+            return pos - lineStartPos;
         }
 
         private Node top() {
@@ -157,16 +197,21 @@ public final class XmlFormatter {
 
         private void addLeaf(int type, int start, int end) {
             Node nd = new Node(type);
-            nd.raw = src.substring(start, end);
-            nd.col = columnOf(start);
-            top().children.add(nd);
+            nd.start = start;
+            nd.end = end;
+            nd.col = type == Node.COMMENT ? columnOf(start) : 0;
+            top().addChild(nd);
         }
 
         private void addText(int start, int end) {
-            List<Node> kids = top().children;
-            if (!kids.isEmpty() && kids.get(kids.size() - 1).type == Node.TEXT) {
-                kids.get(kids.size() - 1).raw += src.substring(start, end);
-                return;
+            Node top = top();
+            int size = top.children.size();
+            if (size > 0) {
+                Node last = top.children.get(size - 1);
+                if (last.type == Node.TEXT && last.end == start) {
+                    last.end = end; // text pieces are contiguous: just extend the range
+                    return;
+                }
             }
             addLeaf(Node.TEXT, start, end);
         }
@@ -256,12 +301,12 @@ public final class XmlFormatter {
             }
             Node el = new Node(Node.ELEMENT);
             el.name = src.substring(s, p);
-            el.col = columnOf(pos);
             while (true) {
                 while (p < n && isWs(src.charAt(p))) {
                     p++;
                 }
                 if (p >= n) {
+                    el.cutOff = true; // file ended inside the start tag
                     break;
                 }
                 char c = src.charAt(p);
@@ -328,10 +373,10 @@ public final class XmlFormatter {
                     }
                     p = q;
                 }
-                el.attrs.add(new String[] {an, av});
+                el.addAttr(new String[] {an, av});
             }
             el.innerStart = p;
-            top().children.add(el);
+            top().addChild(el);
             if (!el.selfClosing) {
                 stack.add(el);
             }
@@ -348,13 +393,15 @@ public final class XmlFormatter {
         private final AttributeLayout layout;
         private final int maxWidth;
         private final boolean selfCloseSpace;
-        private final StringBuilder out = new StringBuilder();
+        private final StringBuilder out;
+        private final ArrayList<String> indents = new ArrayList<String>();
 
         Printer(String src, AttributeLayout layout, int maxWidth, boolean selfCloseSpace) {
             this.src = src;
             this.layout = layout;
             this.maxWidth = maxWidth;
             this.selfCloseSpace = selfCloseSpace;
+            this.out = new StringBuilder(src.length() + (src.length() >> 2) + 16);
         }
 
         String print(Node root) {
@@ -370,31 +417,46 @@ public final class XmlFormatter {
             return out.toString();
         }
 
-        private static String indent(int depth) {
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < depth * INDENT_SIZE; i++) {
-                sb.append(' ');
+        /** Indent strings are built once per depth and reused. */
+        private String indent(int depth) {
+            while (indents.size() <= depth) {
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < indents.size() * INDENT_SIZE; i++) {
+                    sb.append(' ');
+                }
+                indents.add(sb.toString());
             }
-            return sb.toString();
+            return indents.get(depth);
         }
 
-        private static boolean isBlank(String s) {
-            for (int i = 0; i < s.length(); i++) {
-                if (!Character.isWhitespace(s.charAt(i))) {
+        /** true if the node's source range [start, end) is only whitespace (no substring copy). */
+        private boolean blank(Node k) {
+            for (int i = k.start; i < k.end; i++) {
+                if (!Character.isWhitespace(src.charAt(i))) {
                     return false;
                 }
             }
             return true;
         }
 
-        private static int count(String s, char c) {
-            int k = 0;
-            for (int i = 0; i < s.length(); i++) {
-                if (s.charAt(i) == c) {
-                    k++;
+        private int newlines(Node k) {
+            int c = 0;
+            for (int i = k.start; i < k.end; i++) {
+                if (src.charAt(i) == '\n') {
+                    c++;
                 }
             }
-            return k;
+            return c;
+        }
+
+        /** true if src[from, to) contains a line break. */
+        private boolean hasNewline(int from, int to) {
+            for (int i = from; i < to; i++) {
+                if (src.charAt(i) == '\n') {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static String rtrim(String s) {
@@ -410,8 +472,8 @@ public final class XmlFormatter {
             boolean blankPending = false;
             for (Node k : parent.children) {
                 if (k.type == Node.TEXT) {
-                    if (isBlank(k.raw)) {
-                        if (printed && count(k.raw, '\n') >= 2) {
+                    if (blank(k)) {
+                        if (printed && newlines(k) >= 2) {
                             blankPending = true;
                         }
                         continue;
@@ -420,7 +482,7 @@ public final class XmlFormatter {
                         out.append('\n');
                         blankPending = false;
                     }
-                    for (String line : k.raw.trim().split("\n")) {
+                    for (String line : k.raw(src).trim().split("\n")) {
                         String s = line.trim();
                         if (s.length() > 0) {
                             out.append(indent(depth)).append(s).append('\n');
@@ -447,14 +509,14 @@ public final class XmlFormatter {
                     printComment(nd, depth);
                     break;
                 default:
-                    out.append(indent(depth)).append(nd.raw.trim()).append('\n');
+                    out.append(indent(depth)).append(nd.raw(src).trim()).append('\n');
                     break;
             }
         }
 
         private void printComment(Node nd, int depth) {
             String ind = indent(depth);
-            String[] lines = nd.raw.split("\n", -1);
+            String[] lines = nd.raw(src).split("\n", -1);
             out.append(ind).append(rtrim(lines[0]));
             for (int k = 1; k < lines.length; k++) {
                 String ln = rtrim(lines[k]);
@@ -492,13 +554,13 @@ public final class XmlFormatter {
                 printChildren(nd, depth + 1);
                 return;
             }
-            String raw = src.substring(nd.innerStart, Math.max(nd.innerStart, nd.innerEnd));
-            String close = "</" + nd.name + ">";
+            int rawStart = nd.innerStart;
+            int rawEnd = Math.max(nd.innerStart, nd.innerEnd);
             boolean anyText = false;
             boolean anyOther = false;
             for (Node k : nd.children) {
                 if (k.type == Node.TEXT) {
-                    if (!isBlank(k.raw)) {
+                    if (!blank(k)) {
                         anyText = true;
                     }
                 } else if (k.type == Node.CDATA) {
@@ -507,19 +569,25 @@ public final class XmlFormatter {
                     anyOther = true;
                 }
             }
+            // The inner text is only cut out of the source when it is really needed;
+            // elements that contain only child elements never copy it.
             if (hasPreserve(nd) || (anyText && anyOther)) {
-                out.append(ind).append(open).append(raw).append(close).append('\n');
+                out.append(ind).append(open).append(src, rawStart, rawEnd)
+                        .append("</").append(nd.name).append(">\n");
                 return;
             }
             if (!anyText && !anyOther) {
-                if (raw.length() > 0 && raw.indexOf('\n') < 0) {
-                    out.append(ind).append(open).append(raw).append(close).append('\n');
+                if (rawEnd > rawStart && !hasNewline(rawStart, rawEnd)) {
+                    out.append(ind).append(open).append(src, rawStart, rawEnd);
                 } else {
-                    out.append(ind).append(open).append(close).append('\n');
+                    out.append(ind).append(open);
                 }
+                out.append("</").append(nd.name).append(">\n");
                 return;
             }
+            String close = "</" + nd.name + ">";
             if (!anyOther) {
+                String raw = src.substring(rawStart, rawEnd);
                 if (raw.indexOf('\n') < 0) {
                     out.append(ind).append(open).append(raw).append(close).append('\n');
                     return;
@@ -559,7 +627,8 @@ public final class XmlFormatter {
         }
 
         private String startTag(Node nd, int depth, boolean selfClose) {
-            String close = selfClose ? (selfCloseSpace ? " />" : "/>") : ">";
+            // a tag cut off by the end of the file is left as it is: no ">" is invented
+            String close = nd.cutOff ? "" : selfClose ? (selfCloseSpace ? " />" : "/>") : ">";
             StringBuilder one = new StringBuilder("<").append(nd.name);
             for (String[] a : nd.attrs) {
                 one.append(' ').append(attrText(a));

@@ -161,7 +161,7 @@
     <string name="code_editor_layout_exit_confirmation">Exit confirmation</string>
     <string name="code_editor_layout_font_size">Font size</string>
     <string name="code_editor_layout_select_font_size">Select font size</string>
-    <string name="code_editor_only_java_xml_formattable">Only Java and XML files can be formatted</string>
+    <string name="code_editor_only_java_xml_formattable">Only Java, Kotlin and XML files can be formatted</string>
     <string name="code_editor_select_language">Select language</string>
     <string name="code_editor_select_theme">Select theme</string>
     <string name="collect_error_copied">Copied</string>

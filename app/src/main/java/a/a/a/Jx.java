@@ -106,12 +106,12 @@ public class Jx {
 
     public String activityResult() {
         ArrayList<BlockBean> blocks = jC.a(projectDataManager.a).a(projectFileBean.getJavaName(), "onActivityResult_onActivityResult");
-        return CodeFormatter.format(new Fx(projectFileBean.getActivityName(), buildConfig, blocks, isViewBindingEnabled).a());
+        return CodeFormatter.formatJava(new Fx(projectFileBean.getActivityName(), buildConfig, blocks, isViewBindingEnabled).a());
     }
 
     public String initializeLogic() {
         ArrayList<BlockBean> blocks = jC.a(projectDataManager.a).a(projectFileBean.getJavaName(), "initializeLogic_initializeLogic");
-        return CodeFormatter.format(new Fx(projectFileBean.getActivityName(), buildConfig, blocks, isViewBindingEnabled).a());
+        return CodeFormatter.formatJava(new Fx(projectFileBean.getActivityName(), buildConfig, blocks, isViewBindingEnabled).a());
     }
 
     /**
@@ -700,7 +700,7 @@ public class Jx {
             code = code.replaceAll(projectFileBean.getActivityName() + "\\.this", "getContext()");
         }
 
-        return CommandBlock.CB(CodeFormatter.format(code));
+        return CommandBlock.CB(CodeFormatter.formatJava(code));
     }
 
     private String getListDeclarationAndAddImports(int listType, String listName) {

@@ -161,7 +161,7 @@
     <string name="code_editor_layout_exit_confirmation">تأیید خروج</string>
     <string name="code_editor_layout_font_size">اندازه فونت</string>
     <string name="code_editor_layout_select_font_size">انتخاب اندازه فونت</string>
-    <string name="code_editor_only_java_xml_formattable">فقط فایل‌های Java و XML قابل فرمت کردن هستند</string>
+    <string name="code_editor_only_java_xml_formattable">فقط فایل‌های Java، Kotlin و XML قابل فرمت کردن هستند</string>
     <string name="code_editor_select_language">انتخاب زبان</string>
     <string name="code_editor_select_theme">انتخاب تم</string>
     <string name="collect_error_copied">کپی شد</string>
