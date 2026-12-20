@@ -24,6 +24,7 @@ import com.besome.sketch.beans.ViewBean;
 import java.io.IOException;
 import java.util.ArrayList;
 
+import pro.androidx.core.Jx;
 import pro.androidx.core.Ox;
 import pro.androidx.core.cC;
 import pro.androidx.core.eC;
@@ -57,6 +58,7 @@ public class XmlEditorFragment extends qA {
     private CodeEditor editor;
     private ProjectFileBean projectFile;
     private String scId;
+    private String activeXmlName;
     private String appliedContent = "";
 
     private boolean isSettingText;
@@ -152,7 +154,7 @@ public class XmlEditorFragment extends qA {
         Intent intent = new Intent(requireContext(), LayoutPreviewActivity.class);
         intent.putExtra("sc_id", scId);
         if (projectFile != null) {
-            intent.putExtra("title", projectFile.getXmlName());
+            intent.putExtra("title", Jx.getEffectiveXmlName(scId, projectFile));
         }
         intent.putExtra(LayoutPreviewActivity.EXTRA_XML, editor.getText().toString());
         layoutPreviewLauncher.launch(intent);
@@ -200,21 +202,31 @@ public class XmlEditorFragment extends qA {
     public void initialize(ProjectFileBean projectFile) {
         if (projectFile == null) return;
 
-        boolean fileChanged = this.projectFile != null
-                && !this.projectFile.getXmlName().equals(projectFile.getXmlName());
+        String targetXmlName = Jx.getEffectiveXmlName(scId, projectFile);
+        boolean fileChanged = this.projectFile == null
+                || activeXmlName == null
+                || !activeXmlName.equals(targetXmlName);
         if (!fileChanged) {
             this.projectFile = projectFile;
-            if (editor != null && appliedContent.isEmpty()) {
-                loadContent(generateXml(projectFile));
+            if (editor != null) {
+                if (appliedContent.isEmpty()) {
+                    loadContent(generateXml(projectFile));
+                } else if (!hasPendingChanges()) {
+                    String freshContent = generateXml(projectFile);
+                    if (!freshContent.equals(appliedContent)) {
+                        loadContent(freshContent);
+                    }
+                }
             }
             return;
         }
 
-        if (editor != null) {
+        if (editor != null && this.projectFile != null) {
             // Commit any valid edits for the file we are leaving.
             applyContent(false);
         }
         this.projectFile = projectFile;
+        activeXmlName = targetXmlName;
         if (editor != null) {
             loadContent(generateXml(projectFile));
         }
@@ -261,9 +273,13 @@ public class XmlEditorFragment extends qA {
     }
 
     private String generateXml(ProjectFileBean projectFile) {
-        String xmlName = projectFile.getXmlName();
+        String xmlName = Jx.getEffectiveXmlName(scId, projectFile);
+        if (xmlName == null || xmlName.isEmpty()) {
+            xmlName = projectFile.getXmlName();
+        }
         String existing = ProjectLayoutSync.readLayoutIfExists(scId, xmlName);
         if (existing != null) {
+            ProjectLayoutSync.syncModelFromLayout(scId, xmlName, existing);
             return existing;
         }
 
@@ -287,7 +303,10 @@ public class XmlEditorFragment extends qA {
             return true;
         }
 
-        String filename = projectFile.getXmlName();
+        String filename = Jx.getEffectiveXmlName(scId, projectFile);
+        if (filename == null || filename.isEmpty()) {
+            filename = projectFile.getXmlName();
+        }
         try {
             ViewBeanParser parser = new ViewBeanParser(content);
             parser.setSkipRoot(true);
@@ -326,6 +345,7 @@ public class XmlEditorFragment extends qA {
             if (ProjectLayoutSync.layoutExists(scId, filename)) {
                 ProjectLayoutSync.writeLayout(scId, filename, content);
             }
+            activeXmlName = filename;
             appliedContent = content;
             if (notifyUser) {
                 AndroidXUtil.toast(Helper.getResString(R.string.common_word_saved));

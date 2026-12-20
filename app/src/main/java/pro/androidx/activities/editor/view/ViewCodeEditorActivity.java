@@ -33,6 +33,7 @@ import pro.androidx.databinding.ViewCodeEditorBinding;
 import pro.androidx.managers.inject.InjectRootLayoutManager;
 import pro.androidx.tools.ViewBeanParser;
 import pro.androidx.utility.EditorUtils;
+import pro.androidx.utility.ProjectLayoutSync;
 import pro.androidx.utility.AndroidXUtil;
 import pro.androidx.utility.relativelayout.CircularDependencyDetector;
 
@@ -305,6 +306,9 @@ public class ViewCodeEditorActivity extends BaseAppCompatActivity {
             cc.a(filename, bean);
             // Replace the view beans with the parsed layout
             jC.a(sc_id).c.put(filename, parsedLayout);
+            if (ProjectLayoutSync.layoutExists(sc_id, filename)) {
+                ProjectLayoutSync.writeLayout(sc_id, filename, content);
+            }
             setResult(RESULT_OK);
         } catch (Exception e) {
             AndroidXUtil.toastError(e.toString());

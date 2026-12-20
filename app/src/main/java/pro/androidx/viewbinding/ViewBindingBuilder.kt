@@ -192,9 +192,18 @@ ${
     companion object {
         @JvmStatic
         fun generateParameterFromId(id: String): String {
-            return if (id.contains('_')) id.substringBefore('_') + id.substringAfter('_')
-                .split('_')
-                .joinToString("") { part -> part.replaceFirstChar { it.uppercaseChar() } } else id
+            if (!id.contains('_')) {
+                return id
+            }
+            val parts = id.split('_')
+            val sb = StringBuilder()
+            for (part in parts) {
+                if (part.isEmpty()) {
+                    continue
+                }
+                sb.append(part.substring(0, 1).uppercase() + part.substring(1))
+            }
+            return sb.toString()
         }
 
         @JvmStatic

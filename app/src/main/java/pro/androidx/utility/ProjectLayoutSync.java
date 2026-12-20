@@ -1,6 +1,14 @@
 package pro.androidx.utility;
 
+import com.besome.sketch.beans.ViewBean;
+
 import java.io.File;
+import java.util.ArrayList;
+
+import pro.androidx.core.eC;
+import pro.androidx.core.jC;
+import pro.androidx.managers.inject.InjectRootLayoutManager;
+import pro.androidx.tools.ViewBeanParser;
 
 /**
  * Resolves and reads/writes layout XML files under {@code files/resource/layout/}.
@@ -65,6 +73,34 @@ public final class ProjectLayoutSync {
         return null;
     }
 
+    /**
+     * Synchronizes the project data model (view beans and root layout) with the given layout XML
+     * content. This does not write the layout file and does not create missing files.
+     */
+    public static boolean syncModelFromLayout(String scId, String xmlName, String content) {
+        try {
+            String fileName = normalizeLayoutFileName(xmlName);
+            if (fileName == null || content == null) {
+                return false;
+            }
+            ViewBeanParser parser = new ViewBeanParser(content);
+            parser.setSkipRoot(true);
+            ArrayList<ViewBean> parsedLayout = parser.parse();
+            var root = parser.getRootAttributes();
+            if (root == null) {
+                return false;
+            }
+            new InjectRootLayoutManager(scId).set(fileName, InjectRootLayoutManager.toRoot(root));
+            eC dataManager = jC.a(scId);
+            if (dataManager != null) {
+                dataManager.c.put(fileName, parsedLayout);
+            }
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
     public static void writeLayout(String scId, String xmlName, String content) {
         if (scId == null || scId.isEmpty() || content == null) {
             return;
@@ -75,10 +111,12 @@ public final class ProjectLayoutSync {
         }
         try {
             File layoutDir = getLayoutDir(scId);
-            if (!layoutDir.exists()) {
-                layoutDir.mkdirs();
+            File target = new File(layoutDir, fileName);
+            // Layout files are optional and must never be auto-created.
+            if (!target.isFile()) {
+                return;
             }
-            FileUtil.writeFile(new File(layoutDir, fileName).getAbsolutePath(), content);
+            FileUtil.writeFile(target.getAbsolutePath(), content);
         } catch (Exception ignored) {
         }
     }

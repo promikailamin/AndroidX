@@ -52,11 +52,17 @@ public class InjectAttributeHandler {
             XmlPullParserFactory factory = XmlPullParserFactory.newInstance();
             factory.setNamespaceAware(true);
             XmlPullParser parser = factory.newPullParser();
+            String inject = viewBean.inject;
+            if (inject == null || inject.isEmpty()) {
+                inject = "";
+            } else {
+                inject = " " + inject.trim().replace("\n", " ");
+            }
             parser.setInput(new StringReader(
                     "<tag xmlns:android=\"http://schemas.android.com/apk/res/android\" " +
                             "xmlns:app=\"http://schemas.android.com/apk/res-auto\" " +
                             "xmlns:tools=\"http://schemas.android.com/tools\" " +
-                            viewBean.inject + "></tag>"));
+                            inject + "></tag>"));
 
             int eventType = parser.getEventType();
             while (eventType != XmlPullParser.END_DOCUMENT) {

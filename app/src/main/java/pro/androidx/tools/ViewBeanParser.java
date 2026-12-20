@@ -191,7 +191,7 @@ public class ViewBeanParser {
                     // hasId=false so no android:id is emitted and no Java field is generated.
                     String attrId = parser.getAttributeValue(null, "android:id");
                     String parsedAttrId = attrId != null ? parseReferName(attrId, "/") : null;
-                    boolean hasExplicitId = parsedAttrId != null && !parsedAttrId.isEmpty() && !ids.contains(parsedAttrId);
+                    boolean hasExplicitId = parsedAttrId != null && !parsedAttrId.isEmpty();
                     String id = hasExplicitId ? parsedAttrId : generateUniqueId(ids, type, className);
 
                     // Special case for 'include' tag with layout reference, treated as ID in

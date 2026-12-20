@@ -12,6 +12,8 @@ import java.util.Map;
 
 import pro.androidx.project.ProjectSettings;
 import pro.androidx.components.ComponentExtraCode;
+import pro.androidx.utility.LayoutXmlInspector;
+import pro.androidx.utility.ProjectLayoutSync;
 import pro.androidx.viewbinding.ViewBindingBuilder;
 
 public class Hx {
@@ -27,6 +29,7 @@ public class Hx {
     private final ArrayList<String> imports = new ArrayList<>();
     private final HashMap<String, String> activityLifecycleEvents = new HashMap<>();
     private final Boolean isViewBindingEnabled;
+    private final String drawerBindingPrefix;
     public String k = "";
     public String l = "";
 
@@ -37,11 +40,26 @@ public class Hx {
         ProjectSettings projectSettings = new ProjectSettings(logicHolder.sc_id);
         isViewBindingEnabled = projectSettings.getValue(ProjectSettings.SETTING_ENABLE_VIEWBINDING, "false").equals("true");
 
-        ArrayList<ViewBean> views = new ArrayList<>(eC.d(projectFileBean.getXmlName()));
-        if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FAB)) {
-            ViewBean fab = eC.h(projectFileBean.getXmlName());
-            views.add(fab);
+        String effectiveXmlName = Jx.getEffectiveXmlName(eC.a, projectFileBean);
+        LayoutXmlInspector.Result physicalLayout = LayoutXmlInspector.parseLayout(eC.a, effectiveXmlName);
+        ArrayList<ViewBean> views;
+        if (physicalLayout != null) {
+            views = physicalLayout.toViewBeans();
+        } else {
+            String modelXmlName = effectiveXmlName != null ? effectiveXmlName : projectFileBean.getXmlName();
+            views = new ArrayList<>(eC.d(modelXmlName));
+            if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FAB)) {
+                ViewBean fab = eC.h(modelXmlName);
+                if (fab != null) {
+                    views.add(fab);
+                }
+            }
         }
+        String resolvedDrawerPrefix = "binding.drawer";
+        if (isViewBindingEnabled) {
+            resolvedDrawerPrefix = resolveDrawerBindingPrefix(physicalLayout);
+        }
+        drawerBindingPrefix = resolvedDrawerPrefix;
         for (ViewBean view : views) {
             if (view == null || !view.hasViewId()) {
                 continue;
@@ -60,16 +78,52 @@ public class Hx {
         }
 
         if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER)) {
-            ArrayList<ViewBean> drawerViews = eC.d(projectFileBean.getDrawerXmlName());
+            ArrayList<ViewBean> drawerViews = Jx.loadViewBeans(eC.a, projectFileBean.getDrawerXmlName(), eC);
             for (ViewBean view : drawerViews) {
                 if (view == null || !view.hasViewId()) {
                     continue;
                 }
-                drawerViewEvents.add(new Event(this, isViewBindingEnabled ? "binding.drawer." + ViewBindingBuilder.generateParameterFromId(view.id) : "_drawer_" + view.id, view.getClassInfo(), isViewBindingEnabled));
+                drawerViewEvents.add(new Event(this, isViewBindingEnabled
+                        ? drawerBindingPrefix + "." + ViewBindingBuilder.generateParameterFromId(view.id)
+                        : "_drawer_" + view.id, view.getClassInfo(), isViewBindingEnabled));
             }
         }
 
         a(eC.g(projectFileBean.getJavaName()), eC.b(projectFileBean.getJavaName()));
+    }
+
+    private String resolveDrawerBindingPrefix(LayoutXmlInspector.Result physicalLayout) {
+        if (physicalLayout == null) {
+            return "binding.drawer";
+        }
+        String drawerLayoutName = ProjectLayoutSync.normalizeLayoutFileName(projectFileBean.getDrawerXmlName());
+        String drawerLayoutBare = drawerLayoutName != null && drawerLayoutName.endsWith(".xml")
+                ? drawerLayoutName.substring(0, drawerLayoutName.length() - 4)
+                : drawerLayoutName;
+        for (LayoutXmlInspector.Element element : physicalLayout.elements) {
+            if (!"include".equals(element.simpleName) || !element.hasId || element.id == null || element.id.isEmpty()) {
+                continue;
+            }
+            String layoutName = LayoutXmlInspector.normalizeLayoutReference(element.getAttribute("layout"));
+            if (drawerLayoutBare != null && drawerLayoutBare.equals(layoutName)) {
+                return "binding." + ViewBindingBuilder.generateParameterFromId(element.id);
+            }
+        }
+        // If there is a single include and it was renamed, use its generated binding field.
+        LayoutXmlInspector.Element include = null;
+        for (LayoutXmlInspector.Element element : physicalLayout.elements) {
+            if ("include".equals(element.simpleName) && element.hasId && element.id != null && !element.id.isEmpty()) {
+                if (include != null) {
+                    include = null;
+                    break;
+                }
+                include = element;
+            }
+        }
+        if (include != null) {
+            return "binding." + ViewBindingBuilder.generateParameterFromId(include.id);
+        }
+        return "binding.drawer";
     }
 
     public String getOnActivityResultSwitchCases() {
@@ -233,7 +287,7 @@ public class Hx {
         // strip it to resolve the drawer Event. Legacy events stored the raw id.
         String rawId = targetId.startsWith("_drawer_") ? targetId.substring("_drawer_".length()) : targetId;
         for (Event next : drawerViewEvents) {
-            if (next.id.equals(isViewBindingEnabled ? "binding.drawer." + ViewBindingBuilder.generateParameterFromId(rawId) : "_drawer_" + rawId)) {
+            if (next.id.equals(isViewBindingEnabled ? drawerBindingPrefix + "." + ViewBindingBuilder.generateParameterFromId(rawId) : "_drawer_" + rawId)) {
                 next.addEvent(targetId, eventName, eventLogic);
                 return;
             }

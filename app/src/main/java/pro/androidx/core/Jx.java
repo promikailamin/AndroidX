@@ -30,6 +30,7 @@ import pro.androidx.blocks.CommandBlock;
 import pro.androidx.events.LogicHandler;
 import pro.androidx.viewbinding.ViewBindingBuilder;
 import pro.androidx.control.logic.PermissionManager;
+import pro.androidx.utility.LayoutXmlInspector;
 import pro.androidx.utility.ProjectLayoutSync;
 
 public class Jx {
@@ -46,6 +47,10 @@ public class Jx {
     private final Boolean isViewBindingEnabled;
     private final String setContentViewLayout;
     private final boolean hasSetContentView;
+    private final String effectiveXmlName;
+    private final LayoutXmlInspector.Result physicalLayout;
+    private final ArrayList<ViewBean> effectiveViewBeans;
+    private final ArrayList<String> postViewInitializerCode = new ArrayList<>();
     /**
      * Fields with static initializer that added Components need,
      * e.g. {"private Timer _timer = new Timer();"}
@@ -106,6 +111,14 @@ public class Jx {
         setContentViewLayout = getSetContentViewLayout(eCVar.a, projectFileBean);
         hasSetContentView = setContentViewLayout != null && !setContentViewLayout.isEmpty()
                 && ProjectLayoutSync.layoutExists(eCVar.a, setContentViewLayout);
+        String resolvedXmlName = hasSetContentView
+                ? ProjectLayoutSync.normalizeLayoutFileName(setContentViewLayout)
+                : projectFileBean.getXmlName();
+        effectiveXmlName = resolvedXmlName != null ? resolvedXmlName : projectFileBean.getXmlName();
+        physicalLayout = LayoutXmlInspector.parseLayout(eCVar.a, effectiveXmlName);
+        effectiveViewBeans = physicalLayout != null
+                ? physicalLayout.toViewBeans()
+                : projectDataManager.d(effectiveXmlName);
         materialLibraryManager = new Material3LibraryManager(projectDataManager.a);
     }
 
@@ -148,6 +161,42 @@ public class Jx {
     public static boolean hasSetContentView(String scId, ProjectFileBean projectFileBean) {
         String layout = getSetContentViewLayout(scId, projectFileBean);
         return layout != null && !layout.isEmpty() && ProjectLayoutSync.layoutExists(scId, layout);
+    }
+
+    /**
+     * Returns the layout XML file name (with {@code .xml}) that is actually used by the given
+     * project file: the {@code setContentView} layout when it exists, otherwise the project
+     * file's own layout name.
+     */
+    public static String getEffectiveXmlName(String scId, ProjectFileBean projectFileBean) {
+        if (projectFileBean == null) {
+            return null;
+        }
+        if (hasSetContentView(scId, projectFileBean)) {
+            String normalized = ProjectLayoutSync.normalizeLayoutFileName(getSetContentViewLayout(scId, projectFileBean));
+            if (normalized != null) {
+                return normalized;
+            }
+        }
+        return projectFileBean.getXmlName();
+    }
+
+    /**
+     * Loads view beans for a layout. A physically existing layout XML is authoritative;
+     * otherwise the project data model is used as a fallback.
+     */
+    public static ArrayList<ViewBean> loadViewBeans(String scId, String xmlName, eC dataManager) {
+        if (xmlName == null || xmlName.isEmpty()) {
+            return new ArrayList<>();
+        }
+        LayoutXmlInspector.Result result = LayoutXmlInspector.parseLayout(scId, xmlName);
+        if (result != null) {
+            return result.toViewBeans();
+        }
+        if (dataManager != null) {
+            return new ArrayList<>(dataManager.d(xmlName));
+        }
+        return new ArrayList<>();
     }
 
     private static String findSetContentViewLayoutInBlocks(ArrayList<BlockBean> blocks) {
@@ -295,6 +344,7 @@ public class Jx {
         handleAppCompat();
         addFieldsDeclaration();
         addDrawerComponentInitializer();
+        initializeMethodCode.addAll(postViewInitializerCode);
         initializeEventsCodeGenerator();
         int targetSdk = VAR_DEFAULT_TARGET_SDK_VERSION;
         try {
@@ -307,7 +357,7 @@ public class Jx {
         boolean hasDrawer = projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER);
         boolean hasToolbar = projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR) && buildConfig.g;
         boolean hasBottomNavigation = false;
-        for (ViewBean viewBean : projectDataManager.d(projectFileBean.getXmlName())) {
+        for (ViewBean viewBean : effectiveViewBeans) {
             if (viewBean.type == ViewBeans.VIEW_TYPE_LAYOUT_BOTTOMNAVIGATIONVIEW) {
                 hasBottomNavigation = true;
                 break;
@@ -601,13 +651,22 @@ public class Jx {
         }
 
         if (applyWindowInsets && !isFragment && hasSetContentView) {
+            String appBarViewExpression = "null";
+            if (physicalLayout != null) {
+                LayoutXmlInspector.Element appBar = findPhysicalElement("_app_bar", "AppBarLayout");
+                if (appBar != null) {
+                    appBarViewExpression = "findViewById(R.id." + appBar.id + ")";
+                }
+            } else if (hasToolbar) {
+                appBarViewExpression = "findViewById(R.id._app_bar)";
+            }
             sb.append(EOL);
             sb.append("AndroidXUtil.applyEdgeToEdgeInsets(this, ")
                     .append(hasDrawer)
                     .append(", ")
                     .append(hasBottomNavigation)
                     .append(", ")
-                    .append(hasToolbar ? "findViewById(R.id._app_bar)" : "null")
+                    .append(appBarViewExpression)
                     .append(");")
                     .append(EOL);
         }
@@ -671,7 +730,7 @@ public class Jx {
             eventManager.addLifecycleEvent("onBackPressed", "DrawerLayout", "_drawer");
         }
 
-        ArrayList<ViewBean> beans = projectDataManager.d(projectFileBean.getXmlName());
+        ArrayList<ViewBean> beans = effectiveViewBeans;
         for (ViewBean next : beans) {
             if (!next.hasViewId()) {
                 continue;
@@ -897,90 +956,10 @@ public class Jx {
         }
 
         if (buildConfig.g) {
-            if (hasSetContentView && projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR) && !isFragmentFile) {
-                addImport(
-                        (materialLibraryManager.isMaterial3Enabled()) ? "com.google.android.material.appbar.MaterialToolbar" : "androidx.appcompat.widget.Toolbar"
-                );
-                addImport("androidx.coordinatorlayout.widget.CoordinatorLayout");
-                addImport("com.google.android.material.appbar.AppBarLayout");
-
-                if (isViewBindingEnabled) {
-                    initializeMethodCode.add(
-                            "setSupportActionBar(binding.Toolbar);" + EOL +
-                                    "getSupportActionBar().setDisplayHomeAsUpEnabled(true);" + EOL +
-                                    "getSupportActionBar().setHomeButtonEnabled(true);" + EOL +
-                                    "binding.Toolbar.setNavigationOnClickListener(new View.OnClickListener() {" + EOL +
-                                    "@Override" + EOL +
-                                    "public void onClick(View _v) {" + EOL +
-                                    "onBackPressed();" + EOL +
-                                    "}" + EOL +
-                                    "});"
-                    );
-                } else {
-                    fields.add("private " +
-                            (materialLibraryManager.isMaterial3Enabled() ? "MaterialToolbar" : "Toolbar") +
-                            " _toolbar;");
-                    fields.add("private AppBarLayout _app_bar;");
-                    fields.add("private CoordinatorLayout _coordinator;");
-
-                    initializeMethodCode.add(
-                            "_app_bar = findViewById(R.id._app_bar);" + EOL +
-                                    "_coordinator = findViewById(R.id._coordinator);" + EOL +
-                                    "_toolbar = findViewById(R.id._toolbar);" + EOL +
-                                    "setSupportActionBar(_toolbar);" + EOL +
-                                    "getSupportActionBar().setDisplayHomeAsUpEnabled(true);" + EOL +
-                                    "getSupportActionBar().setHomeButtonEnabled(true);" + EOL +
-                                    "_toolbar.setNavigationOnClickListener(new View.OnClickListener() {" + EOL +
-                                    "@Override" + EOL +
-                                    "public void onClick(View _v) {" + EOL +
-                                    "onBackPressed();" + EOL +
-                                    "}" + EOL +
-                                    "});"
-                    );
-                }
-            }
-            if ((hasSetContentView || isFragmentFile) && projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FAB)) {
-                addImport("com.google.android.material.floatingactionbutton.FloatingActionButton");
-
-                if (!isViewBindingEnabled) {
-                    fields.add("private FloatingActionButton _fab;");
-                    initializeMethodCode.add("_fab = " +
-                            (projectFileBean.fileName.contains("_fragment") ? "_view." : "") +
-                            "findViewById(R.id._fab);");
-                }
-            }
-            if (hasSetContentView && projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER) && !isFragmentFile) {
-                addImport("androidx.core.view.GravityCompat");
-                addImport("androidx.drawerlayout.widget.DrawerLayout");
-                addImport("androidx.appcompat.app.ActionBarDrawerToggle");
-
-
-                if (isViewBindingEnabled) {
-                    initializeMethodCode.add(
-                            "ActionBarDrawerToggle _toggle = new ActionBarDrawerToggle(" +
-                                    projectFileBean.getActivityName() + ".this, binding.Drawer, " +
-
-                                    (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR) ?
-                                            "binding.Toolbar, " : "") +
-
-                                    "R.string.app_name, R.string.app_name);" + EOL +
-                                    "binding.Drawer.addDrawerListener(_toggle);" + EOL +
-                                    "_toggle.syncState();" + EOL
-                    );
-                } else {
-                    fields.add("private DrawerLayout _drawer;");
-                    initializeMethodCode.add("_drawer = findViewById(R.id._drawer);" + EOL +
-                            "ActionBarDrawerToggle _toggle = new ActionBarDrawerToggle(" +
-                            projectFileBean.getActivityName() + ".this, _drawer, " +
-                            (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR) ?
-                                    "_toolbar, " : "") +
-                            "R.string.app_name, R.string.app_name);" + EOL +
-                            "_drawer.addDrawerListener(_toggle);" + EOL +
-                            "_toggle.syncState();" + EOL + EOL +
-                            "LinearLayout _nav_view = findViewById(R.id._nav_view);" + EOL
-                    );
-                }
-                addImports(mq.getImportsByTypeName(projectDataManager.a, "LinearLayout", null));
+            if (physicalLayout != null) {
+                addPhysicalAppCompatSetup(isFragmentFile);
+            } else {
+                addLegacyAppCompatSetup(isFragmentFile);
             }
         }
         addImport("android.app.*");
@@ -1008,32 +987,205 @@ public class Jx {
         onCreateEventCode = new Fx(projectFileBean.getActivityName(), buildConfig, projectDataManager.a(projectFileBean.getJavaName(), "onCreate_initializeLogic"), isViewBindingEnabled).a();
     }
 
+    private LayoutXmlInspector.Element findPhysicalElement(String defaultId, String... simpleNames) {
+        if (physicalLayout == null) {
+            return null;
+        }
+        for (LayoutXmlInspector.Element element : physicalLayout.elements) {
+            if (!element.hasId || element.id == null || element.id.isEmpty()) {
+                continue;
+            }
+            for (String simpleName : simpleNames) {
+                if (simpleName.equals(element.simpleName)
+                        || element.simpleName.endsWith(simpleName)) {
+                    return element;
+                }
+            }
+        }
+        return defaultId != null ? physicalLayout.findFirstById(defaultId) : null;
+    }
+
+    private String getViewReference(String viewId) {
+        if (isViewBindingEnabled) {
+            return "binding." + ViewBindingBuilder.generateParameterFromId(viewId);
+        }
+        return viewId;
+    }
+
+    private void addPhysicalAppCompatSetup(boolean isFragmentFile) {
+        LayoutXmlInspector.Element toolbarElement = findPhysicalElement("_toolbar", "Toolbar", "MaterialToolbar");
+        LayoutXmlInspector.Element drawerElement = findPhysicalElement("_drawer", "DrawerLayout");
+
+        if (!isFragmentFile && toolbarElement != null) {
+            String toolbarRef = getViewReference(toolbarElement.id);
+            postViewInitializerCode.add(
+                    "setSupportActionBar(" + toolbarRef + ");" + EOL +
+                            "getSupportActionBar().setDisplayHomeAsUpEnabled(true);" + EOL +
+                            "getSupportActionBar().setHomeButtonEnabled(true);" + EOL +
+                            toolbarRef + ".setNavigationOnClickListener(new View.OnClickListener() {" + EOL +
+                            "@Override" + EOL +
+                            "public void onClick(View _v) {" + EOL +
+                            "onBackPressed();" + EOL +
+                            "}" + EOL +
+                            "});"
+            );
+        }
+
+        if (!isFragmentFile && drawerElement != null) {
+            addImport("androidx.core.view.GravityCompat");
+            addImport("androidx.drawerlayout.widget.DrawerLayout");
+            addImport("androidx.appcompat.app.ActionBarDrawerToggle");
+
+            String drawerRef = getViewReference(drawerElement.id);
+            String toolbarArg = "";
+            if (toolbarElement != null) {
+                toolbarArg = getViewReference(toolbarElement.id) + ", ";
+            }
+            postViewInitializerCode.add(
+                    "ActionBarDrawerToggle _toggle = new ActionBarDrawerToggle(" +
+                            projectFileBean.getActivityName() + ".this, " + drawerRef + ", " +
+                            toolbarArg + "R.string.app_name, R.string.app_name);" + EOL +
+                            drawerRef + ".addDrawerListener(_toggle);" + EOL +
+                            "_toggle.syncState();" + EOL
+            );
+
+            if (!isViewBindingEnabled) {
+                LayoutXmlInspector.Element navElement = findPhysicalElement("_nav_view", "NavigationView");
+                if (navElement != null) {
+                    initializeMethodCode.add("View _drawer_nav_container = findViewById(R.id." + navElement.id + ");");
+                } else {
+                    initializeMethodCode.add("View _drawer_nav_container = null;");
+                }
+            }
+        }
+    }
+
+    private void addLegacyAppCompatSetup(boolean isFragmentFile) {
+        if (hasSetContentView && projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR) && !isFragmentFile) {
+            addImport(
+                    (materialLibraryManager.isMaterial3Enabled()) ? "com.google.android.material.appbar.MaterialToolbar" : "androidx.appcompat.widget.Toolbar"
+            );
+            addImport("androidx.coordinatorlayout.widget.CoordinatorLayout");
+            addImport("com.google.android.material.appbar.AppBarLayout");
+
+            if (isViewBindingEnabled) {
+                initializeMethodCode.add(
+                        "setSupportActionBar(binding.Toolbar);" + EOL +
+                                "getSupportActionBar().setDisplayHomeAsUpEnabled(true);" + EOL +
+                                "getSupportActionBar().setHomeButtonEnabled(true);" + EOL +
+                                "binding.Toolbar.setNavigationOnClickListener(new View.OnClickListener() {" + EOL +
+                                "@Override" + EOL +
+                                "public void onClick(View _v) {" + EOL +
+                                "onBackPressed();" + EOL +
+                                "}" + EOL +
+                                "});"
+                );
+            } else {
+                fields.add("private " +
+                        (materialLibraryManager.isMaterial3Enabled() ? "MaterialToolbar" : "Toolbar") +
+                        " _toolbar;");
+                fields.add("private AppBarLayout _app_bar;");
+                fields.add("private CoordinatorLayout _coordinator;");
+
+                initializeMethodCode.add(
+                        "_app_bar = findViewById(R.id._app_bar);" + EOL +
+                                "_coordinator = findViewById(R.id._coordinator);" + EOL +
+                                "_toolbar = findViewById(R.id._toolbar);" + EOL +
+                                "setSupportActionBar(_toolbar);" + EOL +
+                                "getSupportActionBar().setDisplayHomeAsUpEnabled(true);" + EOL +
+                                "getSupportActionBar().setHomeButtonEnabled(true);" + EOL +
+                                "_toolbar.setNavigationOnClickListener(new View.OnClickListener() {" + EOL +
+                                "@Override" + EOL +
+                                "public void onClick(View _v) {" + EOL +
+                                "onBackPressed();" + EOL +
+                                "}" + EOL +
+                                "});"
+                );
+            }
+        }
+        if ((hasSetContentView || isFragmentFile) && projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FAB)) {
+            addImport("com.google.android.material.floatingactionbutton.FloatingActionButton");
+
+            if (!isViewBindingEnabled) {
+                fields.add("private FloatingActionButton _fab;");
+                initializeMethodCode.add("_fab = " +
+                        (projectFileBean.fileName.contains("_fragment") ? "_view." : "") +
+                        "findViewById(R.id._fab);");
+            }
+        }
+        if (hasSetContentView && projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER) && !isFragmentFile) {
+            addImport("androidx.core.view.GravityCompat");
+            addImport("androidx.drawerlayout.widget.DrawerLayout");
+            addImport("androidx.appcompat.app.ActionBarDrawerToggle");
+
+            if (isViewBindingEnabled) {
+                initializeMethodCode.add(
+                        "ActionBarDrawerToggle _toggle = new ActionBarDrawerToggle(" +
+                                projectFileBean.getActivityName() + ".this, binding.Drawer, " +
+
+                                (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR) ?
+                                        "binding.Toolbar, " : "") +
+
+                                "R.string.app_name, R.string.app_name);" + EOL +
+                                "binding.Drawer.addDrawerListener(_toggle);" + EOL +
+                                "_toggle.syncState();" + EOL
+                );
+            } else {
+                fields.add("private DrawerLayout _drawer;");
+                initializeMethodCode.add("_drawer = findViewById(R.id._drawer);" + EOL +
+                        "ActionBarDrawerToggle _toggle = new ActionBarDrawerToggle(" +
+                        projectFileBean.getActivityName() + ".this, _drawer, " +
+                        (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR) ?
+                                "_toolbar, " : "") +
+                        "R.string.app_name, R.string.app_name);" + EOL +
+                        "_drawer.addDrawerListener(_toggle);" + EOL +
+                        "_toggle.syncState();" + EOL + EOL +
+                        "LinearLayout _nav_view = findViewById(R.id._nav_view);" + EOL
+                );
+            }
+            addImports(mq.getImportsByTypeName(projectDataManager.a, "LinearLayout", null));
+        }
+    }
+
     private String getDrawerViewInitializer(ViewBean viewBean) {
         String replaceAll = WIDGET_NAME_PATTERN.matcher(viewBean.convert).replaceAll("");
         if (replaceAll.isEmpty()) {
             replaceAll = viewBean.getClassInfo().getClassName();
         }
-        return Lx.getDrawerViewInitializer(replaceAll, viewBean.id, "_nav_view");
+        return Lx.getDrawerViewInitializer(replaceAll, viewBean.id,
+                physicalLayout != null ? "_drawer_nav_container" : "_nav_view");
     }
 
     private void addAdapterCode() {
-        for (ViewBean viewBean : projectDataManager.f(projectFileBean.getXmlName())) {
-            if (!viewBean.hasViewId()) {
+        for (ViewBean viewBean : effectiveViewBeans) {
+            if (!viewBean.hasViewId() || viewBean.convert == null || viewBean.convert.equals("include")) {
                 continue;
             }
-            String xmlName = ProjectFileBean.getXmlName(viewBean.customView);
-            projectFileBean.getJavaName();
+            int type = viewBean.type;
+            if (!(type == ViewBean.VIEW_TYPE_WIDGET_LISTVIEW
+                    || type == ViewBean.VIEW_TYPE_WIDGET_SPINNER
+                    || type == ViewBeans.VIEW_TYPE_WIDGET_GRIDVIEW
+                    || type == ViewBeans.VIEW_TYPE_WIDGET_RECYCLERVIEW
+                    || type == ViewBeans.VIEW_TYPE_LAYOUT_VIEWPAGER)) {
+                continue;
+            }
+            String customView = viewBean.customView;
+            if (customView == null || customView.isEmpty() || customView.equals("none")) {
+                continue;
+            }
+            String xmlName = ProjectFileBean.getXmlName(customView);
+            ArrayList<ViewBean> itemBeans = loadViewBeans(projectDataManager.a, xmlName, projectDataManager);
             String eventName = viewBean.id + "_onBindCustomView";
             String adapterLogic = new Fx(projectFileBean.getActivityName(), buildConfig, projectDataManager.a(projectFileBean.getJavaName(), eventName), isViewBindingEnabled).a();
             String adapterCode;
-            if (viewBean.type == ViewBeans.VIEW_TYPE_LAYOUT_VIEWPAGER) {
-                adapterCode = Lx.pagerAdapter(ox, viewBean.id, viewBean.customView, projectDataManager.d(xmlName), adapterLogic, isViewBindingEnabled);
-            } else if (viewBean.type == ViewBeans.VIEW_TYPE_WIDGET_RECYCLERVIEW) {
-                adapterCode = Lx.recyclerViewAdapter(ox, viewBean.id, viewBean.customView, projectDataManager.d(xmlName), adapterLogic, isViewBindingEnabled);
+            if (type == ViewBeans.VIEW_TYPE_LAYOUT_VIEWPAGER) {
+                adapterCode = Lx.pagerAdapter(ox, viewBean.id, customView, itemBeans, adapterLogic, isViewBindingEnabled);
+            } else if (type == ViewBeans.VIEW_TYPE_WIDGET_RECYCLERVIEW) {
+                adapterCode = Lx.recyclerViewAdapter(ox, viewBean.id, customView, itemBeans, adapterLogic, isViewBindingEnabled);
                 addImport("androidx.recyclerview.widget.LinearLayoutManager");
                 addImport("androidx.recyclerview.widget.RecyclerView");
             } else {
-                adapterCode = Lx.getListAdapterCode(ox, viewBean.id, viewBean.customView, projectDataManager.d(xmlName), adapterLogic, isViewBindingEnabled);
+                adapterCode = Lx.getListAdapterCode(ox, viewBean.id, customView, itemBeans, adapterLogic, isViewBindingEnabled);
             }
             adapterClasses.add(adapterCode);
         }
@@ -1149,9 +1301,9 @@ public class Jx {
     private void addDrawerComponentInitializer() {
         boolean isFragmentFile = projectFileBean.fileName.contains("_fragment");
         if (hasSetContentView || isFragmentFile) {
-            ArrayList<ViewBean> viewBeans = projectDataManager.d(projectFileBean.getXmlName());
+            ArrayList<ViewBean> viewBeans = effectiveViewBeans;
             for (ViewBean viewBean : viewBeans) {
-                if (!viewBean.convert.equals("include") && viewBean.hasViewId()) {
+                if (viewBean.convert != null && !viewBean.convert.equals("include") && viewBean.hasViewId()) {
                     Set<String> toNotAdd = ox.readAttributesToReplace(viewBean);
                     if (!toNotAdd.contains("android:id")) {
                         initializeMethodCode.add(getViewInitializer(viewBean));
@@ -1160,9 +1312,9 @@ public class Jx {
             }
             if (!isViewBindingEnabled) {
                 if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER)) {
-                    ArrayList<ViewBean> drawerBeans = projectDataManager.d(projectFileBean.getDrawerXmlName());
+                    ArrayList<ViewBean> drawerBeans = loadViewBeans(projectDataManager.a, projectFileBean.getDrawerXmlName(), projectDataManager);
                     for (ViewBean viewBean : drawerBeans) {
-                        if (!viewBean.convert.equals("include") && viewBean.hasViewId()) {
+                        if (viewBean.convert != null && !viewBean.convert.equals("include") && viewBean.hasViewId()) {
                             Set<String> toNotAdd = ox.readAttributesToReplace(viewBean);
                             if (!toNotAdd.contains("android:id")) {
                                 initializeMethodCode.add(getDrawerViewInitializer(viewBean));
@@ -1212,8 +1364,8 @@ public class Jx {
         for (Pair<Integer, String> next2 : projectDataManager.j(javaName)) {
             lists.add(getListDeclarationAndAddImports(next2.first, next2.second));
         }
-        for (ViewBean viewBean : projectDataManager.d(projectFileBean.getXmlName())) {
-            if (!viewBean.convert.equals("include") && viewBean.hasViewId()) {
+        for (ViewBean viewBean : effectiveViewBeans) {
+            if (viewBean.convert != null && !viewBean.convert.equals("include") && viewBean.hasViewId()) {
                 Set<String> toNotAdd = ox.readAttributesToReplace(viewBean);
                 if (!toNotAdd.contains("android:id")) {
                     String viewDeclarations = getViewDeclarationAndAddImports(viewBean);
@@ -1225,8 +1377,8 @@ public class Jx {
         }
 
         if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER)) {
-            for (ViewBean viewBean : projectDataManager.d(projectFileBean.getDrawerXmlName())) {
-                if (!viewBean.convert.equals("include") && viewBean.hasViewId()) {
+            for (ViewBean viewBean : loadViewBeans(projectDataManager.a, projectFileBean.getDrawerXmlName(), projectDataManager)) {
+                if (viewBean.convert != null && !viewBean.convert.equals("include") && viewBean.hasViewId()) {
                     Set<String> toNotAdd = ox.readAttributesToReplace(viewBean);
                     if (!toNotAdd.contains("android:id")) {
                         String drawerViewDeclarations = getDrawerViewDeclarationAndAddImports(viewBean);

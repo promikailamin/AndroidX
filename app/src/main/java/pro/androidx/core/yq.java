@@ -40,6 +40,7 @@ import pro.androidx.viewbinding.ViewBindingBuilder;
 import pro.androidx.AndroidXApplication;
 import pro.androidx.util.library.BuiltInLibraryManager;
 import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.ProjectLayoutSync;
 import pro.androidx.utility.ProjectManifest;
 import pro.androidx.xml.XmlBuilder;
 import pro.androidx.xml.XmlBuilderHelper;
@@ -1012,6 +1013,13 @@ public class yq {
         ArrayList<ProjectFileBean> files = new ArrayList<>(projectFileManager.b());
         files.addAll(new ArrayList<>(projectFileManager.c()));
         if (isXmlFile) {
+            String physicalLayout = ProjectLayoutSync.readLayoutIfExists(sc_id, filename);
+            if (physicalLayout != null) {
+                return physicalLayout;
+            }
+        }
+
+        if (isXmlFile) {
             var path = wq.b(sc_id) + "/command";
             var newXMLCommand = Boolean.parseBoolean(projectSettings.getValue(ProjectSettings.SETTING_NEW_XML_COMMAND, ProjectSettings.SETTING_GENERIC_VALUE_FALSE));
             if (newXMLCommand && FileUtil.isExistFile(path)) {
@@ -1055,6 +1063,10 @@ public class yq {
                 if (isJavaFile) {
                     return new Jx(N, file, projectDataManager).generateCode(isAndroidStudioExport, sc_id);
                 } else if (isXmlFile) {
+                    String physicalLayout = ProjectLayoutSync.readLayoutIfExists(sc_id, filename);
+                    if (physicalLayout != null) {
+                        return physicalLayout;
+                    }
                     Ox xmlGenerator = new Ox(N, file);
                     xmlGenerator.a(eC.a(projectDataManager.d(filename)), projectDataManager.h(filename));
                     return CommandBlock.applyCommands(filename, xmlGenerator.b());

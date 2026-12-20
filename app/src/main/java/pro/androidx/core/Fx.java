@@ -3,6 +3,7 @@ package pro.androidx.core;
 import android.util.Pair;
 
 import com.besome.sketch.beans.BlockBean;
+import com.besome.sketch.beans.ProjectFileBean;
 
 import java.nio.CharBuffer;
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ import java.util.stream.Collectors;
 import pro.androidx.editor.manage.block.ExtraBlockInfo;
 import pro.androidx.editor.manage.block.v2.BlockLoader;
 import pro.androidx.moreblock.ReturnMoreblockManager;
+import pro.androidx.utility.LayoutXmlInspector;
 import pro.androidx.viewbinding.ViewBindingBuilder;
 
 public class Fx {
@@ -236,6 +238,65 @@ public class Fx {
         }
 
         return matches;
+    }
+
+    /**
+     * Resolves the actual view id for special generated views (drawer/fab) from physical layout
+     * XML. Returns the legacy default id when no physical layout exists, or {@code null} when
+     * a physical layout exists but does not contain that special view.
+     */
+    private String resolveSpecialViewId(String defaultId, String... simpleNames) {
+        if (buildConfig == null || buildConfig.sc_id == null) {
+            return defaultId;
+        }
+        try {
+            var projectFileManager = jC.b(buildConfig.sc_id);
+            if (projectFileManager == null) {
+                return defaultId;
+            }
+            ArrayList<ProjectFileBean> files = projectFileManager.b();
+            if (files == null) {
+                return defaultId;
+            }
+            for (ProjectFileBean projectFile : files) {
+                if (projectFile == null || !activityName.equals(projectFile.getActivityName())) {
+                    continue;
+                }
+                String xmlName = Jx.getEffectiveXmlName(buildConfig.sc_id, projectFile);
+                LayoutXmlInspector.Result result = LayoutXmlInspector.parseLayout(buildConfig.sc_id, xmlName);
+                if (result == null) {
+                    return defaultId;
+                }
+                for (LayoutXmlInspector.Element element : result.elements) {
+                    if (!element.hasId || element.id == null || element.id.isEmpty()) {
+                        continue;
+                    }
+                    for (String simpleName : simpleNames) {
+                        if (simpleName.equals(element.simpleName) || element.simpleName.endsWith(simpleName)) {
+                            return element.id;
+                        }
+                    }
+                }
+                for (LayoutXmlInspector.Element element : result.elements) {
+                    if (element.hasId && defaultId.equals(element.id)) {
+                        return element.id;
+                    }
+                }
+                return null;
+            }
+        } catch (Exception ignored) {
+        }
+        return defaultId;
+    }
+
+    private String getSpecialViewReference(String defaultId, String... simpleNames) {
+        String viewId = resolveSpecialViewId(defaultId, simpleNames);
+        if (viewId == null) {
+            return null;
+        }
+        return isViewBindingEnabled
+                ? "binding." + ViewBindingBuilder.generateParameterFromId(viewId)
+                : viewId;
     }
 
     private String getBlockCode(BlockBean bean, ArrayList<String> params) {
@@ -577,21 +638,24 @@ public class Fx {
                 break;
             case "isDrawerOpen":
                 if (buildConfig.a(activityName).hasDrawer) {
-                    opcode = isViewBindingEnabled ? "binding.Drawer.isDrawerOpen(GravityCompat.START)" : "_drawer.isDrawerOpen(GravityCompat.START)";
+                    String drawerRef = getSpecialViewReference("_drawer", "DrawerLayout");
+                    opcode = drawerRef == null ? "" : drawerRef + ".isDrawerOpen(GravityCompat.START)";
                 } else {
                     opcode = "";
                 }
                 break;
             case "openDrawer":
                 if (buildConfig.a(activityName).hasDrawer) {
-                    opcode = isViewBindingEnabled ? "binding.Drawer.openDrawer(GravityCompat.START);" : "_drawer.openDrawer(GravityCompat.START);";
+                    String drawerRef = getSpecialViewReference("_drawer", "DrawerLayout");
+                    opcode = drawerRef == null ? "" : drawerRef + ".openDrawer(GravityCompat.START);";
                 } else {
                     opcode = "";
                 }
                 break;
             case "closeDrawer":
                 if (buildConfig.a(activityName).hasDrawer) {
-                    opcode = isViewBindingEnabled ? "binding.Drawer.closeDrawer(GravityCompat.START);" : "_drawer.closeDrawer(GravityCompat.START);";
+                    String drawerRef = getSpecialViewReference("_drawer", "DrawerLayout");
+                    opcode = drawerRef == null ? "" : drawerRef + ".closeDrawer(GravityCompat.START);";
                 } else {
                     opcode = "";
                 }
@@ -1410,18 +1474,24 @@ public class Fx {
                 opcode = params.get(0) + ".removeUpdates(_" + params.get(0) + "_location_listener);";
                 break;
 
-            case "fabIcon":
+            case "fabIcon": {
                 name = params.get(0).replaceAll("\\.9", "");
-                opcode = String.format("%s.setImageResource(R.drawable.%s);", isViewBindingEnabled ? "binding.Fab" : "_fab", name);
+                String fabRef = getSpecialViewReference("_fab", "FloatingActionButton");
+                opcode = fabRef == null ? "" : String.format("%s.setImageResource(R.drawable.%s);", fabRef, name);
                 break;
+            }
 
-            case "fabSize":
-                opcode = String.format("%s.setSize(FloatingActionButton.SIZE_%s);", isViewBindingEnabled ? "binding.Fab" : "_fab", params.get(0));
+            case "fabSize": {
+                String fabRef = getSpecialViewReference("_fab", "FloatingActionButton");
+                opcode = fabRef == null ? "" : String.format("%s.setSize(FloatingActionButton.SIZE_%s);", fabRef, params.get(0));
                 break;
+            }
 
-            case "fabVisibility":
-                opcode = String.format("%s.%s();", isViewBindingEnabled ? "binding.Fab" : "_fab", params.get(0));
+            case "fabVisibility": {
+                String fabRef = getSpecialViewReference("_fab", "FloatingActionButton");
+                opcode = fabRef == null ? "" : String.format("%s.%s();", fabRef, params.get(0));
                 break;
+            }
 
             default:
                 opcode = getCodeExtraBlock(bean, "\"\"");

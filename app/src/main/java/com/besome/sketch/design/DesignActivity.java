@@ -241,10 +241,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
     private boolean shouldShowXmlTab() {
         if (projectFile == null) return false;
-        String setContentViewLayout = Jx.getSetContentViewLayout(sc_id, projectFile);
-        return setContentViewLayout != null
-                && ProjectLayoutSync.layoutExists(sc_id, setContentViewLayout)
-                && ProjectLayoutSync.layoutExists(sc_id, projectFile.getXmlName());
+        return Jx.hasSetContentView(sc_id, projectFile);
     }
 
     private boolean isXmlTab(int position) {
@@ -315,16 +312,19 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         }
 
         String javaFileName = projectFile.getJavaName();
-        String xmlFileName = projectFile.getXmlName();
 
         if (!javaFileName.isEmpty()) {
             currentJavaFileName = javaFileName;
         }
 
         if (isXmlTab(viewPager.getCurrentItem())) {
-            if (!ProjectFileBean.DEFAULT_XML_NAME.equals(xmlFileName) && jC.b(sc_id).b(xmlFileName) == null) {
+            String xmlFileName = Jx.getEffectiveXmlName(sc_id, projectFile);
+            boolean setContentViewTarget = Jx.hasSetContentView(sc_id, projectFile);
+            if (!setContentViewTarget
+                    && !ProjectFileBean.DEFAULT_XML_NAME.equals(xmlFileName)
+                    && jC.b(sc_id).b(xmlFileName) == null) {
                 projectFile = getDefaultProjectFile();
-                xmlFileName = ProjectFileBean.DEFAULT_XML_NAME;
+                xmlFileName = Jx.getEffectiveXmlName(sc_id, projectFile);
             }
             fileName.setText(xmlFileName);
         } else {
@@ -1078,7 +1078,11 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     private void showAvailableViews() {
         Intent intent = new Intent(getApplicationContext(), ViewSelectorActivity.class);
         intent.putExtra("sc_id", sc_id);
-        intent.putExtra("current_xml", projectFile.getXmlName());
+        String currentXml = Jx.getEffectiveXmlName(sc_id, projectFile);
+        if (currentXml == null || currentXml.isEmpty()) {
+            currentXml = projectFile.getXmlName();
+        }
+        intent.putExtra("current_xml", currentXml);
         intent.putExtra("is_custom_view", projectFile.fileType == 1 || projectFile.fileType == 2);
         changeOpenFile.launch(intent);
     }

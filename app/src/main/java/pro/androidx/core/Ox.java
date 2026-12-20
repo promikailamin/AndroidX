@@ -98,7 +98,11 @@ public class Ox {
     }
 
     private void writeRootLayout() {
-        var root = rootManager.getLayoutByFileName(projectFile.getXmlName());
+        String effectiveXmlName = Jx.getEffectiveXmlName(buildConfig.sc_id, projectFile);
+        if (effectiveXmlName == null || effectiveXmlName.isEmpty()) {
+            effectiveXmlName = projectFile.getXmlName();
+        }
+        var root = rootManager.getLayoutByFileName(effectiveXmlName);
         XmlBuilder nx = new XmlBuilder(root.getClassName());
         var rootAttributes = root.getAttributes();
         if (!rootAttributes.containsKey("android:layout_width")) {
@@ -1001,10 +1005,16 @@ public class Ox {
             XmlPullParserFactory factory = XmlPullParserFactory.newInstance();
             factory.setNamespaceAware(true);
             XmlPullParser parser = factory.newPullParser();
+            String inject = viewBean.inject;
+            if (inject == null || inject.isEmpty()) {
+                inject = "";
+            } else {
+                inject = " " + inject.trim().replace("\n", " ");
+            }
             parser.setInput(new StringReader("<tag xmlns:android=\"http://schemas.android.com/apk/res/android\" " +
                     "xmlns:app=\"http://schemas.android.com/apk/res-auto\" " +
-                    "xmlns:tools=\"http://schemas.android.com/tools\"" +
-                    viewBean.inject + "></tag>"));
+                    "xmlns:tools=\"http://schemas.android.com/tools\" " +
+                    inject + "></tag>"));
 
             int eventType = parser.getEventType();
             while (eventType != XmlPullParser.END_DOCUMENT) {

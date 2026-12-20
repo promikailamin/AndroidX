@@ -49,6 +49,7 @@ import pro.androidx.databinding.CodeEditorHsBinding;
 import pro.androidx.utility.EditorUtils;
 import pro.androidx.utility.FileUtil;
 import pro.androidx.utility.AndroidXUtil;
+import pro.androidx.utility.ProjectLayoutSync;
 import pro.androidx.utility.ThemeUtils;
 import pro.androidx.utility.UI;
 
@@ -347,7 +348,22 @@ public class SrcCodeEditor extends BaseAppCompatActivity {
 
     public void save() {
         beforeContent = binding.editor.getText().toString();
-        FileUtil.writeFile(getIntent().getStringExtra("content"), beforeContent);
+        String filePath = getIntent().getStringExtra("content");
+        FileUtil.writeFile(filePath, beforeContent);
+        if (isFileInLayoutFolder() && filePath != null) {
+            int dataIndex = filePath.indexOf("/.projects/data/");
+            if (dataIndex >= 0) {
+                String rest = filePath.substring(dataIndex + "/.projects/data/".length());
+                int slash = rest.indexOf('/');
+                if (slash > 0) {
+                    ProjectLayoutSync.syncModelFromLayout(
+                            rest.substring(0, slash),
+                            new File(filePath).getName(),
+                            beforeContent
+                    );
+                }
+            }
+        }
 
         AndroidXUtil.toast(Helper.getResString(R.string.common_word_saved));
     }

@@ -420,10 +420,27 @@ public class mq {
                 return importList;
 
             case "Toolbar":
-                importList.add(
-                        materialLibraryManager.isMaterial3Enabled() ? "com.google.android.material.appbar.MaterialToolbar" : "androidx.appcompat.widget.Toolbar"
-                );
+                if (convert != null && convert.contains(".")) {
+                    importList.add(convert);
+                } else {
+                    importList.add(
+                            materialLibraryManager.isMaterial3Enabled() ? "com.google.android.material.appbar.MaterialToolbar" : "androidx.appcompat.widget.Toolbar"
+                    );
+                }
                 importList.add("androidx.annotation.NonNull");
+                return importList;
+
+            case "MaterialToolbar":
+                importList.add("com.google.android.material.appbar.MaterialToolbar");
+                importList.add("androidx.annotation.NonNull");
+                return importList;
+
+            case "AppBarLayout":
+                importList.add("com.google.android.material.appbar.AppBarLayout");
+                return importList;
+
+            case "CoordinatorLayout":
+                importList.add("androidx.coordinatorlayout.widget.CoordinatorLayout");
                 return importList;
 
             case "DrawerLayout":

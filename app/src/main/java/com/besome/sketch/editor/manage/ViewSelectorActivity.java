@@ -21,6 +21,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import java.util.ArrayList;
 
 import pro.androidx.core.eC;
+import pro.androidx.core.Jx;
 import pro.androidx.core.hC;
 import pro.androidx.core.jC;
 import pro.androidx.core.UiUtils;
@@ -196,6 +197,9 @@ public class ViewSelectorActivity extends BaseAppCompatActivity {
             currentXml = savedInstanceState.getString("current_xml");
             isCustomView = savedInstanceState.getBoolean("is_custom_view");
         }
+        if (currentXml == null) {
+            currentXml = "";
+        }
 
         if (isCustomView) {
             selectedTab = TAB_CUSTOM_VIEW;
@@ -259,11 +263,20 @@ public class ViewSelectorActivity extends BaseAppCompatActivity {
         super.onSaveInstanceState(outState);
     }
 
+    private String getEffectiveXmlName(ProjectFileBean projectFile) {
+        String effective = Jx.getEffectiveXmlName(sc_id, projectFile);
+        if (effective == null || effective.isEmpty()) {
+            effective = projectFile.getXmlName();
+        }
+        return effective;
+    }
+
     private void a(ProjectFileBean projectFile, ArrayList<ViewBean> presetViews) {
         jC.a(sc_id);
+        String xmlName = getEffectiveXmlName(projectFile);
         for (ViewBean view : eC.a(presetViews)) {
-            view.id = a(view.type, projectFile.getXmlName());
-            jC.a(sc_id).a(projectFile.getXmlName(), view);
+            view.id = a(view.type, xmlName);
+            jC.a(sc_id).a(xmlName, view);
             if (view.type == ViewBean.VIEW_TYPE_WIDGET_BUTTON
                     && projectFile.fileType == ProjectFileBean.PROJECT_FILE_TYPE_ACTIVITY) {
                 jC.a(sc_id).a(projectFile.getJavaName(), 1, view.type, view.id, "onClick");
@@ -272,15 +285,16 @@ public class ViewSelectorActivity extends BaseAppCompatActivity {
     }
 
     private void a(ProjectFileBean presetData, ProjectFileBean projectFile, int requestCode) {
-        ArrayList<ViewBean> d = jC.a(sc_id).d(projectFile.getXmlName());
+        String xmlName = getEffectiveXmlName(projectFile);
+        ArrayList<ViewBean> d = jC.a(sc_id).d(xmlName);
         for (int size = d.size() - 1; size >= 0; size--) {
             jC.a(sc_id).a(projectFile, d.get(size));
         }
         ArrayList<ViewBean> a = a(presetData.presetName, requestCode);
         jC.a(sc_id);
         for (ViewBean view : eC.a(a)) {
-            view.id = a(view.type, projectFile.getXmlName());
-            jC.a(sc_id).a(projectFile.getXmlName(), view);
+            view.id = a(view.type, xmlName);
+            jC.a(sc_id).a(xmlName, view);
             if (view.type == ViewBean.VIEW_TYPE_WIDGET_BUTTON
                     && projectFile.fileType == ProjectFileBean.PROJECT_FILE_TYPE_ACTIVITY) {
                 jC.a(sc_id).a(projectFile.getJavaName(), 1, view.type, view.id, "onClick");
@@ -344,7 +358,11 @@ public class ViewSelectorActivity extends BaseAppCompatActivity {
                 viewHolder.itemBinding.tvLinkedFilename.setVisibility(View.VISIBLE);
                 ProjectFileBean projectFileBean = jC.b(sc_id).b().get(position);
                 String xmlName = projectFileBean.getXmlName();
-                if (currentXml.equals(xmlName)) {
+                String effectiveXmlName = Jx.getEffectiveXmlName(sc_id, projectFileBean);
+                if (effectiveXmlName == null || effectiveXmlName.isEmpty()) {
+                    effectiveXmlName = xmlName;
+                }
+                if (currentXml.equals(xmlName) || currentXml.equals(effectiveXmlName)) {
                     viewHolder.itemBinding.cardView.setStrokeColor(
                             ThemeUtils.getColor(ViewSelectorActivity.this, R.attr.colorPrimary));
                     viewHolder.itemBinding.cardView.setStrokeWidth(AndroidXUtil.dpToPx(3f));
@@ -354,7 +372,7 @@ public class ViewSelectorActivity extends BaseAppCompatActivity {
                 String javaName = projectFileBean.getJavaName();
                 viewHolder.itemBinding.imgEdit.setVisibility(View.VISIBLE);
                 viewHolder.itemBinding.imgView.setImageResource(getViewIcon(projectFileBean.options));
-                viewHolder.itemBinding.tvFilename.setText(xmlName);
+                viewHolder.itemBinding.tvFilename.setText(effectiveXmlName);
                 viewHolder.itemBinding.tvLinkedFilename.setVisibility(View.VISIBLE);
                 viewHolder.itemBinding.tvLinkedFilename.setText(javaName);
             } else if (selectedTab == TAB_CUSTOM_VIEW) {
