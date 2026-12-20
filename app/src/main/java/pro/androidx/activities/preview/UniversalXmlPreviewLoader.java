@@ -5,6 +5,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
@@ -285,6 +286,32 @@ public class UniversalXmlPreviewLoader {
 
         Map<String, String> attrs = readAttributes(parser);
 
+        if ("layout".equals(rawTag)) {
+            int event = parser.next();
+            while (event != XmlPullParser.END_DOCUMENT) {
+                if (event == XmlPullParser.START_TAG) {
+                    String childTag = parser.getName();
+                    if ("data".equals(childTag)) {
+                        skipToEndTag(parser);
+                    } else {
+                        parseElement(parser, parent, depth);
+                        // Consume the closing </layout> tag.
+                        if (parser.getEventType() != XmlPullParser.END_DOCUMENT) {
+                            try {
+                                skipToEndTag(parser);
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                        return;
+                    }
+                } else if (event == XmlPullParser.END_TAG && "layout".equals(parser.getName())) {
+                    return;
+                }
+                event = parser.next();
+            }
+            return;
+        }
+
         if ("merge".equals(rawTag)) {
             parseChildren(parser, parent, depth);
             return;
@@ -373,7 +400,39 @@ public class UniversalXmlPreviewLoader {
             }
             return;
         }
+        int beforeCount = parent.getChildCount();
         tryParseInto(includedXml, parent, depth + 1);
+        if (parent.getChildCount() == beforeCount + 1) {
+            View includedRoot = parent.getChildAt(beforeCount);
+            applyIncludeOverrides(includedRoot, parent, attrs);
+        }
+    }
+
+    private void applyIncludeOverrides(View child, ViewGroup parent, Map<String, String> attrs) {
+        String id = attrs.get("android:id");
+        if (id != null) child.setId(getOrCreateId(id));
+        Map<String, String> override = new LinkedHashMap<>();
+        for (String key : new String[]{
+                "android:layout_width", "android:layout_height",
+                "android:layout_margin", "android:layout_marginHorizontal",
+                "android:layout_marginVertical", "android:layout_marginLeft",
+                "android:layout_marginRight", "android:layout_marginTop",
+                "android:layout_marginBottom", "android:layout_marginStart",
+                "android:layout_marginEnd", "android:layout_gravity",
+                "android:layout_weight"
+        }) {
+            if (attrs.containsKey(key)) override.put(key, attrs.get(key));
+        }
+        if (!override.isEmpty()) {
+            ViewGroup.LayoutParams lp = createLayoutParams(parent, override);
+            child.setLayoutParams(lp);
+        }
+        String visibility = attrs.get("android:visibility");
+        if (visibility != null) {
+            if ("invisible".equals(visibility)) child.setVisibility(View.INVISIBLE);
+            else if ("gone".equals(visibility)) child.setVisibility(View.GONE);
+            else child.setVisibility(View.VISIBLE);
+        }
     }
 
     private Map<String, String> readAttributes(XmlPullParser parser) {
@@ -399,7 +458,10 @@ public class UniversalXmlPreviewLoader {
     private Map<String, String> mergeStyleAttributes(Map<String, String> attrs) {
         String styleRef = attrs.get("style");
         if (styleRef == null) return attrs;
-        String styleName = stripPrefix(stripPrefix(styleRef, "@style/"), "?");
+        String styleName = styleRef.trim();
+        if (styleName.startsWith("@style/")) styleName = styleName.substring("@style/".length());
+        else if (styleName.startsWith("?style/")) styleName = styleName.substring("?style/".length());
+        else if (styleName.startsWith("style/")) styleName = styleName.substring("style/".length());
         Map<String, String> styleAttrs = resources.resolveStyleAttributes(styleName);
         if (styleAttrs == null || styleAttrs.isEmpty()) return attrs;
         Map<String, String> merged = new LinkedHashMap<>();
@@ -636,20 +698,38 @@ public class UniversalXmlPreviewLoader {
 
         String bg = attrs.get("android:background");
         if (bg != null) {
-            Integer color = parseColorOrNull(bg);
-            if (color != null) {
-                view.setBackgroundColor(color);
-            } else if (bg.startsWith("@drawable/") || bg.startsWith("@mipmap/")) {
-                String resName = bg.substring(bg.indexOf('/') + 1);
-                Drawable d = resources.resolveDrawable(resName);
-                if (d != null) view.setBackground(d);
+            if ("@null".equals(bg.trim())) {
+                view.setBackground(null);
+            } else {
+                Integer color = parseColorOrNull(bg);
+                ColorStateList bgStates = resolveColorStateList(bg);
+                if (bgStates != null) {
+                    view.setBackgroundColor(bgStates.getDefaultColor());
+                } else if (color != null) {
+                    view.setBackgroundColor(color);
+                } else {
+                    Drawable d = resolveDrawableRaw(bg);
+                    if (d != null) view.setBackground(d);
+                }
+            }
+        }
+
+        String foreground = attrs.get("android:foreground");
+        if (foreground != null) {
+            if ("@null".equals(foreground.trim())) {
+                view.setForeground(null);
+            } else {
+                Drawable d = resolveDrawableRaw(foreground);
+                Integer color = parseColorOrNull(foreground);
+                if (d != null) view.setForeground(d);
+                else if (color != null) view.setForeground(new ColorDrawable(color));
             }
         }
 
         String bgTint = firstNonNull(attrs.get("android:backgroundTint"), attrs.get("app:backgroundTint"));
         if (bgTint != null) {
-            Integer color = parseColorOrNull(bgTint);
-            if (color != null) view.setBackgroundTintList(ColorStateList.valueOf(color));
+            ColorStateList tint = resolveColorStateList(bgTint);
+            if (tint != null) view.setBackgroundTintList(tint);
         }
 
         String vis = firstNonNull(attrs.get("tools:visibility"), attrs.get("android:visibility"));
@@ -699,23 +779,64 @@ public class UniversalXmlPreviewLoader {
             if (previewText != null) tv.setText(resolveString(previewText));
 
             if (attrs.containsKey("android:hint")) tv.setHint(resolveString(attrs.get("android:hint")));
-            Integer textColor = parseColorOrNull(attrs.get("android:textColor"));
-            if (textColor != null) tv.setTextColor(textColor);
-            Integer hintColor = parseColorOrNull(attrs.get("android:textColorHint"));
-            if (hintColor != null) tv.setHintTextColor(hintColor);
+            ColorStateList textColors = resolveColorStateList(attrs.get("android:textColor"));
+            if (textColors != null) tv.setTextColor(textColors);
+            ColorStateList hintColors = resolveColorStateList(attrs.get("android:textColorHint"));
+            if (hintColors != null) tv.setHintTextColor(hintColors);
 
             if (attrs.containsKey("android:textSize")) {
                 Float sp = parseTextSizeSp(attrs.get("android:textSize"));
                 if (sp != null) tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
             }
             if (attrs.containsKey("android:gravity")) tv.setGravity(parseGravity(attrs.get("android:gravity")));
+            int tf = Typeface.NORMAL;
             String textStyle = attrs.get("android:textStyle");
             if (textStyle != null) {
-                int tf = Typeface.NORMAL;
                 if (textStyle.contains("bold") && textStyle.contains("italic")) tf = Typeface.BOLD_ITALIC;
                 else if (textStyle.contains("bold")) tf = Typeface.BOLD;
                 else if (textStyle.contains("italic")) tf = Typeface.ITALIC;
+            }
+            String fontFamily = firstNonNull(attrs.get("android:fontFamily"), attrs.get("app:fontFamily"));
+            if (fontFamily != null) {
+                Typeface family = resolveTypeface(fontFamily);
+                if (family != null) {
+                    tv.setTypeface(family, tf);
+                } else {
+                    tv.setTypeface(Typeface.create(fontFamily.trim(), tf));
+                }
+            } else if (textStyle != null) {
                 tv.setTypeface(tv.getTypeface(), tf);
+            }
+
+            if (attrs.containsKey("android:lineSpacingExtra") || attrs.containsKey("android:lineSpacingMultiplier")) {
+                float extra = attrs.containsKey("android:lineSpacingExtra")
+                        ? parseFloatOrZero(attrs.get("android:lineSpacingExtra")) : 0f;
+                float multiplier = attrs.containsKey("android:lineSpacingMultiplier")
+                        ? parseFloatOrZero(attrs.get("android:lineSpacingMultiplier")) : 1f;
+                tv.setLineSpacing(extra, multiplier);
+            }
+            Integer shadowColor = parseColorOrNull(attrs.get("android:shadowColor"));
+            if (shadowColor != null) {
+                float dx = parseFloatOrZero(attrs.get("android:shadowDx"));
+                float dy = parseFloatOrZero(attrs.get("android:shadowDy"));
+                float radius = parseFloatOrZero(attrs.get("android:shadowRadius"));
+                tv.setShadowLayer(radius, dx, dy, shadowColor);
+            }
+
+            Drawable dStart = resolveDrawableRaw(attrs.get("android:drawableStart"));
+            Drawable dTop = resolveDrawableRaw(attrs.get("android:drawableTop"));
+            Drawable dEnd = resolveDrawableRaw(attrs.get("android:drawableEnd"));
+            Drawable dBottom = resolveDrawableRaw(attrs.get("android:drawableBottom"));
+            if (dStart == null && dEnd == null) {
+                dStart = resolveDrawableRaw(attrs.get("android:drawableLeft"));
+                dEnd = resolveDrawableRaw(attrs.get("android:drawableRight"));
+            }
+            if (dStart != null || dTop != null || dEnd != null || dBottom != null) {
+                tv.setCompoundDrawablesRelativeWithIntrinsicBounds(dStart, dTop, dEnd, dBottom);
+            }
+            String drawablePadding = attrs.get("android:drawablePadding");
+            if (drawablePadding != null) {
+                tv.setCompoundDrawablePadding(parseDimenPx(drawablePadding));
             }
             if (attrs.containsKey("android:textAllCaps")) tv.setAllCaps("true".equals(attrs.get("android:textAllCaps")));
             if (attrs.containsKey("android:singleLine")) tv.setSingleLine("true".equals(attrs.get("android:singleLine")));
@@ -758,15 +879,25 @@ public class UniversalXmlPreviewLoader {
             ImageView iv = (ImageView) view;
             String src = firstNonNull(attrs.get("tools:src"), firstNonNull(attrs.get("app:srcCompat"), attrs.get("android:src")));
             if (src != null) {
-                Integer color = parseColorOrNull(src);
-                if (color != null) {
-                    iv.setImageDrawable(new ColorDrawable(color));
+                if ("@null".equals(src.trim())) {
+                    iv.setImageDrawable(null);
                 } else {
-                    String resName = src.substring(src.indexOf('/') + 1);
-                    Drawable drawable = resources.resolveDrawable(resName);
-                    if (drawable != null) iv.setImageDrawable(drawable);
-                    else iv.setImageResource(android.R.drawable.ic_menu_gallery);
+                    Integer color = parseColorOrNull(src);
+                    Drawable drawable = resolveDrawableRaw(src);
+                    if (drawable != null) {
+                        iv.setImageDrawable(drawable);
+                    } else if (color != null) {
+                        iv.setImageDrawable(new ColorDrawable(color));
+                    } else {
+                        iv.setImageResource(android.R.drawable.ic_menu_gallery);
+                    }
                 }
+            }
+            if (attrs.containsKey("android:adjustViewBounds")) {
+                iv.setAdjustViewBounds(!"false".equals(attrs.get("android:adjustViewBounds")));
+            }
+            if (attrs.containsKey("android:cropToPadding")) {
+                iv.setCropToPadding(!"false".equals(attrs.get("android:cropToPadding")));
             }
             String st = attrs.get("android:scaleType");
             if (st != null) {
@@ -787,9 +918,26 @@ public class UniversalXmlPreviewLoader {
             }
             String tint = firstNonNull(attrs.get("app:tint"), attrs.get("android:tint"));
             if (tint != null) {
-                Integer color = parseColorOrNull(tint);
-                if (color != null) iv.setImageTintList(ColorStateList.valueOf(color));
+                ColorStateList tintList = resolveColorStateList(tint);
+                if (tintList != null) iv.setImageTintList(tintList);
             }
+        }
+
+        if (view instanceof CompoundButton) {
+            String buttonDrawable = attrs.get("android:button");
+            if (buttonDrawable != null) {
+                if ("@null".equals(buttonDrawable.trim())) {
+                    ((CompoundButton) view).setButtonDrawable(null);
+                } else {
+                    Drawable d = resolveDrawableRaw(buttonDrawable);
+                    if (d != null) ((CompoundButton) view).setButtonDrawable(d);
+                }
+            }
+        }
+
+        if (view instanceof SeekBar) {
+            Drawable thumb = resolveDrawableRaw(attrs.get("android:thumb"));
+            if (thumb != null) ((SeekBar) view).setThumb(thumb);
         }
 
         if (view instanceof ProgressBar) {
@@ -799,6 +947,14 @@ public class UniversalXmlPreviewLoader {
             Integer progress = parseIntOrNull(attrs.get("android:progress"));
             if (progress != null) pb.setProgress(progress);
             if (attrs.containsKey("android:indeterminate")) pb.setIndeterminate("true".equals(attrs.get("android:indeterminate")));
+            ColorStateList progressTint = resolveColorStateList(attrs.get("android:progressTint"));
+            if (progressTint != null) pb.setProgressTintList(progressTint);
+            ColorStateList indeterminateTint = resolveColorStateList(attrs.get("android:indeterminateTint"));
+            if (indeterminateTint != null) pb.setIndeterminateTintList(indeterminateTint);
+            if (attrs.containsKey("android:progressBackgroundTint")) {
+                ColorStateList bgTint = resolveColorStateList(attrs.get("android:progressBackgroundTint"));
+                if (bgTint != null) pb.setProgressBackgroundTintList(bgTint);
+            }
         }
 
         if (view instanceof RatingBar) {
@@ -814,15 +970,30 @@ public class UniversalXmlPreviewLoader {
         if (tag.contains("CardView")) {
             if (attrs.containsKey("app:cardCornerRadius")) invokeIfExists(view, "setRadius", float.class, (float) parseDimenPx(attrs.get("app:cardCornerRadius")));
             if (attrs.containsKey("app:cardElevation")) invokeIfExists(view, "setCardElevation", float.class, (float) parseDimenPx(attrs.get("app:cardElevation")));
-            Integer cardBg = parseColorOrNull(attrs.get("app:cardBackgroundColor"));
-            if (cardBg != null) invokeIfExists(view, "setCardBackgroundColor", int.class, cardBg);
+            ColorStateList cardBg = resolveColorStateList(attrs.get("app:cardBackgroundColor"));
+            if (cardBg != null) {
+                if (!invokeIfExists(view, "setCardBackgroundColor", ColorStateList.class, cardBg)) {
+                    invokeIfExists(view, "setCardBackgroundColor", int.class, cardBg.getDefaultColor());
+                }
+            }
             if (attrs.containsKey("app:strokeWidth")) invokeIfExists(view, "setStrokeWidth", int.class, parseDimenPx(attrs.get("app:strokeWidth")));
-            Integer strokeColor = parseColorOrNull(attrs.get("app:strokeColor"));
-            if (strokeColor != null) invokeIfExists(view, "setStrokeColor", int.class, strokeColor);
+            ColorStateList strokeColor = resolveColorStateList(attrs.get("app:strokeColor"));
+            if (strokeColor != null) invokeIfExists(view, "setStrokeColor", int.class, strokeColor.getDefaultColor());
         }
 
-        if (tag.contains("MaterialButton") && attrs.containsKey("app:cornerRadius")) {
-            invokeIfExists(view, "setCornerRadius", int.class, parseDimenPx(attrs.get("app:cornerRadius")));
+        if (tag.contains("MaterialButton")) {
+            if (attrs.containsKey("app:cornerRadius")) {
+                invokeIfExists(view, "setCornerRadius", int.class, parseDimenPx(attrs.get("app:cornerRadius")));
+            }
+            if (attrs.containsKey("app:strokeWidth")) {
+                invokeIfExists(view, "setStrokeWidth", int.class, parseDimenPx(attrs.get("app:strokeWidth")));
+            }
+            ColorStateList strokeColor = resolveColorStateList(attrs.get("app:strokeColor"));
+            if (strokeColor != null) invokeIfExists(view, "setStrokeColor", int.class, strokeColor.getDefaultColor());
+            Drawable icon = resolveDrawableRaw(attrs.get("app:icon"));
+            if (icon != null) invokeIfExists(view, "setIcon", Drawable.class, icon);
+            ColorStateList iconTint = resolveColorStateList(firstNonNull(attrs.get("app:iconTint"), attrs.get("android:tint")));
+            if (iconTint != null) invokeIfExists(view, "setIconTint", ColorStateList.class, iconTint);
         }
 
         if (tag.contains("Toolbar")) {
@@ -837,12 +1008,14 @@ public class UniversalXmlPreviewLoader {
         }
     }
 
-    private void invokeIfExists(Object target, String methodName, Class<?> paramType, Object value) {
-        if (value == null) return;
+    private boolean invokeIfExists(Object target, String methodName, Class<?> paramType, Object value) {
+        if (value == null) return false;
         try {
             Method method = target.getClass().getMethod(methodName, paramType);
             method.invoke(target, value);
+            return true;
         } catch (Throwable ignored) {
+            return false;
         }
     }
 
@@ -859,12 +1032,122 @@ public class UniversalXmlPreviewLoader {
 
     private String resolveString(String raw) {
         if (raw == null) return "";
-        if (raw.startsWith("@string/")) {
-            String key = stripPrefix(raw, "@string/");
+        String value = raw.trim();
+        if (value.startsWith("@string/")) {
+            String key = stripPrefix(value, "@string/");
             String resolved = resources.resolveString(key);
             return resolved != null ? resolved : raw;
         }
-        return raw.replace("\\n", "\n");
+        if ("@null".equals(value)) return "";
+        return unescapeAndroidString(raw);
+    }
+
+    private String unescapeAndroidString(String value) {
+        StringBuilder out = new StringBuilder(value.length());
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c != '\\' || i + 1 >= value.length()) {
+                out.append(c);
+                continue;
+            }
+            char next = value.charAt(++i);
+            switch (next) {
+                case 'n': out.append('\n'); break;
+                case 't': out.append('\t'); break;
+                case 'r': out.append('\r'); break;
+                case '\'': out.append('\''); break;
+                case '"': out.append('"'); break;
+                case '\\': out.append('\\'); break;
+                case '@': out.append('@'); break;
+                case '?': out.append('?'); break;
+                default: out.append(next); break;
+            }
+        }
+        return out.toString();
+    }
+
+    private ColorStateList resolveColorStateList(String raw) {
+        if (raw == null) return null;
+        String value = raw.trim();
+        if (value.isEmpty() || "@null".equals(value)) return null;
+        if (value.startsWith("@color/")) {
+            String key = stripPrefix(value, "@color/");
+            ColorStateList csl = resources.resolveColorStateList(key);
+            if (csl != null) return csl;
+            Integer color = resources.resolveColor(key);
+            return color != null ? ColorStateList.valueOf(color) : null;
+        }
+        if (value.startsWith("@android:color/")) {
+            Integer color = parseAndroidColor(stripPrefix(value, "@android:color/"));
+            return color != null ? ColorStateList.valueOf(color) : null;
+        }
+        if (value.startsWith("?") || value.startsWith("?attr/")
+                || value.startsWith("?android:attr/")) {
+            Integer themeColor = resolveThemeColor(value);
+            return themeColor != null ? ColorStateList.valueOf(themeColor) : null;
+        }
+        Integer color = parseColorOrNull(value);
+        return color != null ? ColorStateList.valueOf(color) : null;
+    }
+
+    private Drawable resolveDrawableRaw(String raw) {
+        if (raw == null) return null;
+        String value = raw.trim();
+        if (value.isEmpty() || "@null".equals(value)) return null;
+        if (value.startsWith("@drawable/")) {
+            return resources.resolveDrawable(stripPrefix(value, "@drawable/"));
+        }
+        if (value.startsWith("@mipmap/")) {
+            return resources.resolveDrawable(stripPrefix(value, "@mipmap/"));
+        }
+        if (value.startsWith("@android:drawable/")) {
+            try {
+                int id = context.getResources().getIdentifier(
+                        stripPrefix(value, "@android:drawable/"), "drawable", "android");
+                if (id != 0) return context.getDrawable(id);
+            } catch (Throwable ignored) {
+            }
+            return null;
+        }
+        if (value.startsWith("@color/") || value.startsWith("#")
+                || value.startsWith("?") || value.startsWith("?attr/")
+                || value.startsWith("?android:attr/")) {
+            Integer color = parseColorOrNull(value);
+            return color != null ? new ColorDrawable(color) : null;
+        }
+        if (value.startsWith("@")) return null;
+        Integer color = parseColorOrNull(value);
+        if (color != null) return new ColorDrawable(color);
+        return resources.resolveDrawable(value);
+    }
+
+    private Typeface resolveTypeface(String raw) {
+        if (raw == null) return null;
+        String value = raw.trim();
+        if (value.startsWith("@font/")) {
+            Typeface tf = resources.resolveFont(stripPrefix(value, "@font/"));
+            if (tf != null) return tf;
+        }
+        if (value.startsWith("@")) return null;
+        if (value.contains("/")) {
+            String fontName = value.substring(value.lastIndexOf('/') + 1);
+            int dot = fontName.lastIndexOf('.');
+            if (dot > 0) fontName = fontName.substring(0, dot);
+            Typeface tf = resources.resolveFont(fontName);
+            if (tf != null) return tf;
+        }
+        // Common Android system font families; unknown names fall back gracefully.
+        return Typeface.create(value, Typeface.NORMAL);
+    }
+
+    private float parseFloatOrZero(String raw) {
+        if (raw == null) return 0f;
+        String value = raw.trim();
+        if (value.endsWith("sp") || value.endsWith("dp") || value.endsWith("dip") || value.endsWith("px")) {
+            return parseDimenPx(value);
+        }
+        Float f = parseFloatOrNull(value);
+        return f != null ? f : 0f;
     }
 
     private int parseLayoutSize(String raw, int defaultValue) {
@@ -880,6 +1163,34 @@ public class UniversalXmlPreviewLoader {
         if (trimmed.startsWith("@dimen/")) {
             Integer resolved = resources.resolveDimenPx(stripPrefix(trimmed, "@dimen/"));
             return resolved != null ? resolved : 0;
+        }
+        if (trimmed.startsWith("@android:dimen/")) {
+            try {
+                int id = context.getResources().getIdentifier(
+                        stripPrefix(trimmed, "@android:dimen/"), "dimen", "android");
+                if (id != 0) return context.getResources().getDimensionPixelSize(id);
+            } catch (Throwable ignored) {
+            }
+            return 0;
+        }
+        if (trimmed.startsWith("?") || trimmed.startsWith("?attr/")) {
+            try {
+                String attrName = stripPrefix(stripPrefix(trimmed, "?"), "attr/");
+                int attrId = context.getResources().getIdentifier(attrName, "attr", context.getPackageName());
+                if (attrId == 0) attrId = context.getResources().getIdentifier(attrName, "attr", "android");
+                if (attrId != 0) {
+                    TypedValue tv = new TypedValue();
+                    if (context.getTheme().resolveAttribute(attrId, tv, true)) {
+                        if (tv.type == TypedValue.TYPE_DIMENSION) {
+                            return TypedValue.complexToDimensionPixelSize(tv.data,
+                                    context.getResources().getDisplayMetrics());
+                        }
+                        if (tv.resourceId != 0) return context.getResources().getDimensionPixelSize(tv.resourceId);
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+            return 0;
         }
         Matcher matcher = DIMEN_PATTERN.matcher(trimmed);
         if (!matcher.find()) return 0;
@@ -910,6 +1221,23 @@ public class UniversalXmlPreviewLoader {
             }
             return px / context.getResources().getDisplayMetrics().scaledDensity;
         }
+        if (clean.startsWith("@android:dimen/")) {
+            try {
+                int id = context.getResources().getIdentifier(
+                        stripPrefix(clean, "@android:dimen/"), "dimen", "android");
+                if (id != 0) {
+                    float px = context.getResources().getDimension(id);
+                    if (Build.VERSION.SDK_INT >= 34) {
+                        return TypedValue.deriveDimension(
+                                TypedValue.COMPLEX_UNIT_SP, px,
+                                context.getResources().getDisplayMetrics());
+                    }
+                    return px / context.getResources().getDisplayMetrics().scaledDensity;
+                }
+            } catch (Throwable ignored) {
+            }
+            return null;
+        }
         clean = clean.replace("sp", "").replace("dp", "").replace("dip", "");
         return parseFloatOrNull(clean);
     }
@@ -917,7 +1245,13 @@ public class UniversalXmlPreviewLoader {
     private Integer parseColorOrNull(String raw) {
         if (raw == null) return null;
         String value = raw.trim();
-        if (value.startsWith("@color/")) return resources.resolveColor(stripPrefix(value, "@color/"));
+        if (value.isEmpty() || "@null".equals(value)) return null;
+        if (value.startsWith("@color/")) {
+            String key = stripPrefix(value, "@color/");
+            ColorStateList csl = resources.resolveColorStateList(key);
+            if (csl != null) return csl.getDefaultColor();
+            return resources.resolveColor(key);
+        }
         if (value.startsWith("@android:color/")) {
             Integer androidColor = parseAndroidColor(stripPrefix(value, "@android:color/"));
             if (androidColor != null) return androidColor;
@@ -991,7 +1325,13 @@ public class UniversalXmlPreviewLoader {
         String attrName = raw.trim();
         if (attrName.startsWith("?")) attrName = attrName.substring(1);
         if (attrName.startsWith("attr/")) attrName = attrName.substring("attr/".length());
+        if (attrName.startsWith("android:attr/")) attrName = attrName.substring("android:attr/".length());
         if (attrName.isEmpty()) return null;
+        try {
+            Integer projectColor = resources.resolveThemeColor(attrName);
+            if (projectColor != null) return projectColor;
+        } catch (Throwable ignored) {
+        }
         try {
             int attrId;
             if (attrName.startsWith("android:")) {
