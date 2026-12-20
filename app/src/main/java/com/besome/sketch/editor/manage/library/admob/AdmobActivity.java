@@ -14,13 +14,13 @@ import com.besome.sketch.beans.ProjectLibraryBean;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.DeviceUtils;
-import a.a.a.Uu;
-import a.a.a.bB;
-import a.a.a.iC;
-import a.a.a.UiUtils;
-import mod.hey.studios.util.Helper;
-import mod.jbk.editor.manage.library.LibrarySettingsImporter;
+import pro.androidx.core.DeviceUtils;
+import pro.androidx.core.Uu;
+import pro.androidx.core.bB;
+import pro.androidx.core.iC;
+import pro.androidx.core.UiUtils;
+import pro.androidx.util.Helper;
+import pro.androidx.editor.manage.library.LibrarySettingsImporter;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageLibraryAdmobBinding;
 

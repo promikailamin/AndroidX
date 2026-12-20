@@ -7,7 +7,7 @@ import com.google.gson.annotations.Expose;
 
 import java.util.Objects;
 
-import a.a.a.nA;
+import pro.androidx.core.nA;
 
 public class TextBean extends nA implements Parcelable {
     public static final Parcelable.Creator<TextBean> CREATOR = new Parcelable.Creator<>() {

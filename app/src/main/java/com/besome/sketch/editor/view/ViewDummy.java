@@ -9,8 +9,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
-import a.a.a.Rs;
-import a.a.a.wB;
+import pro.androidx.core.Rs;
+import pro.androidx.core.wB;
 import pro.androidx.R;
 
 public class ViewDummy extends RelativeLayout {

@@ -1,7 +1,7 @@
 package pro.androidx.util.library;
 
-import mod.jbk.build.BuiltInLibraries;
-import mod.jbk.build.BuiltInLibraries.BuiltInLibrary;
+import pro.androidx.build.BuiltInLibraries;
+import pro.androidx.build.BuiltInLibraries.BuiltInLibrary;
 
 public class BuiltInLibraryUtils {
 

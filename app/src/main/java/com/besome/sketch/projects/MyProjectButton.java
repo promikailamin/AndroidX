@@ -9,7 +9,7 @@ import android.widget.TextView;
 
 import androidx.annotation.DrawableRes;
 
-import a.a.a.wB;
+import pro.androidx.core.wB;
 import pro.androidx.R;
 
 public class MyProjectButton extends LinearLayout {

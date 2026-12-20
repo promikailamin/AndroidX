@@ -38,12 +38,12 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.stream.IntStream;
 
-import a.a.a.DA;
-import a.a.a.DB;
-import a.a.a.lC;
+import pro.androidx.core.DA;
+import pro.androidx.core.DB;
+import pro.androidx.core.lC;
 import dev.chrisbanes.insetter.Insetter;
-import mod.hey.studios.project.ProjectTracker;
-import mod.hey.studios.project.backup.BackupRestoreManager;
+import pro.androidx.project.ProjectTracker;
+import pro.androidx.project.backup.BackupRestoreManager;
 import pro.androidx.R;
 import pro.androidx.activities.main.activities.MainActivity;
 import pro.androidx.databinding.MyprojectsBinding;

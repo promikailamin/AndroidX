@@ -14,9 +14,9 @@ import android.widget.TextView;
 
 import com.google.android.material.card.MaterialCardView;
 
-import a.a.a.Rs;
-import a.a.a.Ts;
-import a.a.a.wB;
+import pro.androidx.core.Rs;
+import pro.androidx.core.Ts;
+import pro.androidx.core.wB;
 import pro.androidx.R;
 import pro.androidx.databinding.PaletteBlockBinding;
 

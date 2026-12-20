@@ -23,10 +23,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-import a.a.a.jC;
-import a.a.a.UiUtils;
-import dev.aldi.sayuti.editor.injection.AppCompatInjection;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.jC;
+import pro.androidx.core.UiUtils;
+import pro.androidx.editor.injection.AppCompatInjection;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.activities.appcompat.adapters.AppCompatAdapter;
 import pro.androidx.databinding.CustomDialogAttributeBinding;

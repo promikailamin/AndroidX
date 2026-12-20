@@ -16,7 +16,7 @@ import java.util.Map;
 
 import pro.androidx.R;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
-import mod.khaled.logcat.LogReaderActivity;
+import pro.androidx.logcat.LogReaderActivity;
 import pro.androidx.core.debug.DiscoveredAdbService;
 import pro.androidx.core.debug.RemoteDebugManager;
 import pro.androidx.core.debug.RemoteDebugSettings;

@@ -9,9 +9,9 @@ import java.util.HashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import a.a.a.eC;
-import a.a.a.jC;
-import mod.hilal.saif.activities.tools.ConfigActivity;
+import pro.androidx.core.eC;
+import pro.androidx.core.jC;
+import pro.androidx.activities.tools.ConfigActivity;
 
 public class ExtraBlocks {
 
@@ -60,6 +60,7 @@ public class ExtraBlocks {
         arrayList.add(addBlock("removePermission", " ", "", "", "#493F5A", "Permission Command Block: remove %m.Permission"));
         arrayList.add(addBlock("addCustomVariable", " ", "", "", "#493F5A", "Custom Variable Block: add variable %s"));
         arrayList.add(addBlock("addInitializer", " ", "", "", "#493F5A", "Initializer Block: add initializer %s"));
+        arrayList.add(addBlock("setContentView", " ", "", "", "#4a6cd4", "setContentView %m.layout"));
         //OtpView Blocks
         arrayList.add(addBlock("otpViewSetFieldCount", " ", "", "%1$s.setFieldCount(%2$s);", "#4a6cd4", "%m.otpview setFieldCount %d"));
         arrayList.add(addBlock("otpViewSetOTPText", " ", "", "%1$s.setOTPText(%2$s);", "#4a6cd4", "%m.otpview setOTPText %s"));

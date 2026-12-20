@@ -38,12 +38,12 @@ import com.besome.sketch.lib.ui.CustomScrollView;
 import java.util.ArrayList;
 import java.util.Map;
 
-import a.a.a.Kw;
-import a.a.a.cC;
-import a.a.a.jC;
-import a.a.a.UiUtils;
-import a.a.a.ro;
-import mod.hey.studios.project.ProjectSettings;
+import pro.androidx.core.Kw;
+import pro.androidx.core.cC;
+import pro.androidx.core.jC;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.ro;
+import pro.androidx.project.ProjectSettings;
 import pro.androidx.R;
 import pro.androidx.databinding.CommonCategoryTriangleItemBinding;
 import pro.androidx.databinding.PropertyBinding;

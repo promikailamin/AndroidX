@@ -20,12 +20,12 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import java.util.ArrayList;
 
-import a.a.a.eC;
-import a.a.a.hC;
-import a.a.a.jC;
-import a.a.a.UiUtils;
-import a.a.a.rq;
-import a.a.a.wq;
+import pro.androidx.core.eC;
+import pro.androidx.core.hC;
+import pro.androidx.core.jC;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.rq;
+import pro.androidx.core.wq;
 import pro.androidx.R;
 import pro.androidx.databinding.FileSelectorPopupSelectXmlActivityItemBinding;
 import pro.androidx.databinding.FileSelectorPopupSelectXmlBinding;

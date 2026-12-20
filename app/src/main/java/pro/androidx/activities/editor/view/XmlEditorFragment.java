@@ -24,15 +24,15 @@ import com.besome.sketch.beans.ViewBean;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import a.a.a.Ox;
-import a.a.a.cC;
-import a.a.a.eC;
-import a.a.a.jC;
-import a.a.a.jq;
-import a.a.a.qA;
+import pro.androidx.core.Ox;
+import pro.androidx.core.cC;
+import pro.androidx.core.eC;
+import pro.androidx.core.jC;
+import pro.androidx.core.jq;
+import pro.androidx.core.qA;
 import io.github.rosemoe.sora.event.ContentChangeEvent;
 import io.github.rosemoe.sora.widget.CodeEditor;
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.activities.preview.AiXmlFixer;
 import pro.androidx.activities.preview.LayoutPreviewActivity;
@@ -40,6 +40,7 @@ import pro.androidx.managers.inject.InjectRootLayoutManager;
 import pro.androidx.tools.ViewBeanParser;
 import pro.androidx.utility.AndroidXUtil;
 import pro.androidx.utility.EditorUtils;
+import pro.androidx.utility.ProjectLayoutSync;
 import pro.androidx.utility.relativelayout.CircularDependencyDetector;
 
 /**
@@ -260,16 +261,23 @@ public class XmlEditorFragment extends qA {
     }
 
     private String generateXml(ProjectFileBean projectFile) {
+        String xmlName = projectFile.getXmlName();
+        String existing = ProjectLayoutSync.readLayoutIfExists(scId, xmlName);
+        if (existing != null) {
+            return existing;
+        }
+
         jq buildConfig = new jq();
         buildConfig.sc_id = scId;
 
-        String xmlName = projectFile.getXmlName();
         eC projectDataManager = jC.a(scId);
 
         Ox generator = new Ox(buildConfig, projectFile);
         generator.setExcludeAppCompat(true);
         generator.a(eC.a(projectDataManager.d(xmlName)), projectDataManager.h(xmlName));
-        return generator.b();
+        String xml = generator.b();
+        ProjectLayoutSync.writeLayout(scId, xmlName, xml);
+        return xml;
     }
 
     private boolean applyContent(boolean notifyUser) {
@@ -316,6 +324,7 @@ public class XmlEditorFragment extends qA {
             historyManager.a(filename, historyBean);
 
             jC.a(scId).c.put(filename, parsedLayout);
+            ProjectLayoutSync.writeLayout(scId, filename, content);
             appliedContent = content;
             if (notifyUser) {
                 AndroidXUtil.toast(Helper.getResString(R.string.common_word_saved));

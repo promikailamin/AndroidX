@@ -25,8 +25,8 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 
 import java.util.ArrayList;
 
-import a.a.a.MA;
-import a.a.a.lC;
+import pro.androidx.core.MA;
+import pro.androidx.core.lC;
 import dev.chrisbanes.insetter.Insetter;
 import pro.androidx.dialogs.ProgressDialog;
 

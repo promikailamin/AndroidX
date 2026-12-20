@@ -8,10 +8,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import a.a.a.Jp;
-import a.a.a.ProjectBuilder;
-import mod.jbk.build.BuiltInLibraries;
-import mod.jbk.editor.manage.library.ExcludeBuiltInLibrariesActivity;
+import pro.androidx.core.Jp;
+import pro.androidx.core.ProjectBuilder;
+import pro.androidx.build.BuiltInLibraries;
+import pro.androidx.editor.manage.library.ExcludeBuiltInLibrariesActivity;
 
 /**
  * A class to keep track of a project's built-in libraries.

@@ -8,18 +8,20 @@ import com.besome.sketch.editor.LogicEditorActivity;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import a.a.a.Ss;
-import a.a.a.eC;
-import a.a.a.jC;
-import a.a.a.uq;
-import a.a.a.wq;
-import mod.agus.jcoderz.editor.manage.block.makeblock.BlockMenu;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.Ss;
+import pro.androidx.core.eC;
+import pro.androidx.core.jC;
+import pro.androidx.core.uq;
+import pro.androidx.core.wq;
+import pro.androidx.editor.manage.block.makeblock.BlockMenu;
+import pro.androidx.util.Helper;
 import pro.androidx.utility.CustomVariableUtil;
 import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.ProjectLayoutSync;
 
 public class DefaultExtraMenuBean {
 
@@ -110,14 +112,26 @@ public class DefaultExtraMenuBean {
             case "menu", "layout", "anim", "drawable" -> {
                 String path = getPath(sc_id, menuName);
                 title = "Select a " + menuName;
+                LinkedHashSet<String> uniqueItems = new LinkedHashSet<>(menus);
                 if (menuName.equals("layout")) {
+                    ProjectLayoutSync.syncActivityLayouts(sc_id);
                     for (String name : jC.b(sc_id).e()) {
-                        menus.add(name.substring(0, name.indexOf(".xml")));
+                        if (name != null && !name.isEmpty()) {
+                            int dotIndex = name.indexOf(".xml");
+                            String clean = dotIndex >= 0 ? name.substring(0, dotIndex) : name;
+                            if (!clean.isEmpty()) {
+                                uniqueItems.add(clean);
+                            }
+                        }
                     }
                 }
                 for (String file : FileUtil.listFiles(path, ".xml")) {
-                    menus.add(getFilename(file, ".xml"));
+                    String clean = getFilename(file, ".xml");
+                    if (clean != null && !clean.isEmpty()) {
+                        uniqueItems.add(clean);
+                    }
                 }
+                menus = new ArrayList<>(uniqueItems);
             }
             case "image" -> {
                 String path = getPath(sc_id, "drawable-xhdpi");
@@ -212,6 +226,10 @@ public class DefaultExtraMenuBean {
 
     private String getFilename(String filePath, String filenameExtensionToCutOff) {
         String lastPathSegment = Uri.parse(filePath).getLastPathSegment();
-        return lastPathSegment.substring(0, lastPathSegment.indexOf(filenameExtensionToCutOff));
+        if (lastPathSegment == null) {
+            return "";
+        }
+        int extIndex = lastPathSegment.indexOf(filenameExtensionToCutOff);
+        return extIndex >= 0 ? lastPathSegment.substring(0, extIndex) : lastPathSegment;
     }
 }

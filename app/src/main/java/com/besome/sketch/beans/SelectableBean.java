@@ -1,6 +1,6 @@
 package com.besome.sketch.beans;
 
-import a.a.a.nA;
+import pro.androidx.core.nA;
 
 public class SelectableBean extends nA {
     public static final int SAVED_POS_ETC = 2;

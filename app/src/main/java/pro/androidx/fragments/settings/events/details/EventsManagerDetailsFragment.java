@@ -19,11 +19,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 
-import a.a.a.oq;
-import a.a.a.qA;
-import mod.hey.studios.util.Helper;
-import mod.hilal.saif.events.EventsHandler;
-import mod.jbk.util.OldResourceIdMapper;
+import pro.androidx.core.oq;
+import pro.androidx.core.qA;
+import pro.androidx.util.Helper;
+import pro.androidx.events.EventsHandler;
+import pro.androidx.util.OldResourceIdMapper;
 import pro.androidx.R;
 import pro.androidx.databinding.FragmentEventsManagerDetailsBinding;
 import pro.androidx.databinding.LayoutEventItemBinding;

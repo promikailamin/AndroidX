@@ -14,7 +14,7 @@ import com.google.android.material.color.MaterialColors;
 
 import java.util.List;
 
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 
 public class CollapsibleComponentLayout extends CollapsibleLayout<CollapsibleButton> {

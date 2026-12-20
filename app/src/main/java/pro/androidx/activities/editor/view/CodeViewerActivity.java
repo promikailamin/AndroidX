@@ -8,7 +8,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import codeformatter.CodeFormatter;
 
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.databinding.ActivityCodeViewerBinding;
 import pro.androidx.utility.EditorUtils;
 import pro.androidx.utility.UI;

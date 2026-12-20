@@ -51,12 +51,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import a.a.a.iB;
-import a.a.a.jC;
-import a.a.a.kC;
-import a.a.a.oB;
-import a.a.a.qA;
-import a.a.a.bB;
+import pro.androidx.core.iB;
+import pro.androidx.core.jC;
+import pro.androidx.core.kC;
+import pro.androidx.core.oB;
+import pro.androidx.core.qA;
+import pro.androidx.core.bB;
 
 import pro.androidx.R;
 import pro.androidx.activities.importicon.ImportIconActivity;

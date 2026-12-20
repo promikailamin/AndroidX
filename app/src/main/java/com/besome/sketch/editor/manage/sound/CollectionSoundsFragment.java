@@ -27,14 +27,14 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Locale;
 
-import mod.jbk.util.AudioMetadata;
-import mod.jbk.util.SoundPlayingAdapter;
+import pro.androidx.util.AudioMetadata;
+import pro.androidx.util.SoundPlayingAdapter;
 
-import a.a.a.UiUtils;
-import a.a.a.oB;
-import a.a.a.qA;
-import a.a.a.Qp;
-import a.a.a.wq;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.oB;
+import pro.androidx.core.qA;
+import pro.androidx.core.Qp;
+import pro.androidx.core.wq;
 
 import pro.androidx.R;
 import pro.androidx.databinding.FrManageSoundListBinding;

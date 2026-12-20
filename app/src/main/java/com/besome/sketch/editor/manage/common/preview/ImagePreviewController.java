@@ -14,7 +14,7 @@ import com.bumptech.glide.request.target.BitmapImageViewTarget;
 import java.io.File;
 import java.util.Locale;
 
-import a.a.a.iB;
+import pro.androidx.core.iB;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageImagePreviewBinding;
 import pro.androidx.utility.SvgUtils;

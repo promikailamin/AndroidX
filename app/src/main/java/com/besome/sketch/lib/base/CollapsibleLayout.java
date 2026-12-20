@@ -16,7 +16,7 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 
-import a.a.a.wB;
+import pro.androidx.core.wB;
 import pro.androidx.R;
 
 public abstract class CollapsibleLayout<T extends View> extends FrameLayout {

@@ -43,7 +43,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
@@ -78,45 +78,46 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import a.a.a.DB;
-import a.a.a.DeviceUtils;
-import a.a.a.ProjectBuilder;
-import a.a.a.bB;
-import a.a.a.bC;
-import a.a.a.br;
-import a.a.a.cC;
-import a.a.a.eC;
-import a.a.a.jC;
-import a.a.a.kC;
-import a.a.a.lC;
-import a.a.a.UiUtils;
-import a.a.a.rs;
-import a.a.a.wq;
-import a.a.a.MapUtils;
-import a.a.a.yq;
-import a.a.a.zy;
+import pro.androidx.core.DB;
+import pro.androidx.core.Jx;
+import pro.androidx.core.DeviceUtils;
+import pro.androidx.core.ProjectBuilder;
+import pro.androidx.core.bB;
+import pro.androidx.core.bC;
+import pro.androidx.core.br;
+import pro.androidx.core.cC;
+import pro.androidx.core.eC;
+import pro.androidx.core.jC;
+import pro.androidx.core.kC;
+import pro.androidx.core.lC;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.rs;
+import pro.androidx.core.wq;
+import pro.androidx.core.MapUtils;
+import pro.androidx.core.yq;
+import pro.androidx.core.zy;
 import dev.chrisbanes.insetter.Insetter;
-import mod.agus.jcoderz.editor.manage.permission.ManagePermissionActivity;
-import mod.agus.jcoderz.editor.manage.resource.ManageResourceActivity;
-import mod.bobur.FloatingProgressWindow;
-import mod.hey.studios.activity.managers.assets.ManageAssetsActivity;
-import mod.hey.studios.activity.managers.java.ManageJavaActivity;
-import mod.hey.studios.compiler.kotlin.KotlinCompilerBridge;
-import mod.hey.studios.project.custom_blocks.CustomBlocksDialog;
+import pro.androidx.editor.manage.permission.ManagePermissionActivity;
+import pro.androidx.editor.manage.resource.ManageResourceActivity;
+import pro.androidx.FloatingProgressWindow;
+import pro.androidx.activity.managers.assets.ManageAssetsActivity;
+import pro.androidx.activity.managers.java.ManageJavaActivity;
+import pro.androidx.compiler.kotlin.KotlinCompilerBridge;
+import pro.androidx.project.custom_blocks.CustomBlocksDialog;
 import pro.androidx.activities.settings.CodeShrinkingActivity;
-import mod.hey.studios.project.proguard.ProguardHandler;
-import mod.hey.studios.project.stringfog.StringfogHandler;
-import mod.hey.studios.util.Helper;
-import mod.hey.studios.util.SystemLogPrinter;
-import mod.hilal.saif.activities.android_manifest.AndroidManifestInjection;
-import mod.hilal.saif.android_manifest.AndroidManifestInjector;
-import mod.hilal.saif.activities.tools.ConfigActivity;
-import mod.jbk.build.BuildProgressReceiver;
-import mod.jbk.build.BuiltInLibraries;
-import mod.jbk.diagnostic.CompileErrorSaver;
-import mod.jbk.diagnostic.MissingFileException;
-import mod.jbk.util.LogUtil;
-import mod.khaled.logcat.LogReaderActivity;
+import pro.androidx.project.proguard.ProguardHandler;
+import pro.androidx.project.stringfog.StringfogHandler;
+import pro.androidx.util.Helper;
+import pro.androidx.util.SystemLogPrinter;
+import pro.androidx.activities.android_manifest.AndroidManifestInjection;
+import pro.androidx.android_manifest.AndroidManifestInjector;
+import pro.androidx.activities.tools.ConfigActivity;
+import pro.androidx.build.BuildProgressReceiver;
+import pro.androidx.build.BuiltInLibraries;
+import pro.androidx.diagnostic.CompileErrorSaver;
+import pro.androidx.diagnostic.MissingFileException;
+import pro.androidx.util.LogUtil;
+import pro.androidx.logcat.LogReaderActivity;
 import pro.androidx.R;
 import pro.androidx.activities.debug.RemoteDebugActivity;
 import pro.androidx.core.debug.RemoteDebugManager;
@@ -143,6 +144,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     private ImageView xmlLayoutOrientation;
     private boolean B;
     private int currentTabNumber;
+    private boolean showXmlTab;
+    private ViewPagerAdapter viewPagerAdapter;
     private CustomViewPager viewPager;
     private CoordinatorLayout coordinatorLayout;
     private DrawerLayout drawer;
@@ -166,7 +169,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     });
     private final ActivityResultLauncher<Intent> openResourcesManager = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
         if (result.getResultCode() == RESULT_OK) {
-            if (viewTabAdapter != null && viewPager.getCurrentItem() == 0) {
+            syncTabsWithSetContentView();
+            if (viewTabAdapter != null && isXmlTab(viewPager.getCurrentItem())) {
                 viewTabAdapter.reload();
                 refreshViewTabAdapter();
             }
@@ -238,6 +242,62 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         return jC.b(sc_id).b(ProjectFileBean.DEFAULT_XML_NAME);
     }
 
+    private boolean shouldShowXmlTab() {
+        return projectFile != null && Jx.hasSetContentView(sc_id, projectFile);
+    }
+
+    private boolean isXmlTab(int position) {
+        return showXmlTab && position == 0;
+    }
+
+    private int getEventTabIndex() {
+        return showXmlTab ? 1 : 0;
+    }
+
+    private int getComponentTabIndex() {
+        return showXmlTab ? 2 : 1;
+    }
+
+    private boolean isEventTab(int position) {
+        return position == getEventTabIndex();
+    }
+
+    private boolean isComponentTab(int position) {
+        return position == getComponentTabIndex();
+    }
+
+    private void syncTabsWithSetContentView() {
+        if (viewPager == null || viewPagerAdapter == null) {
+            return;
+        }
+        boolean needed = shouldShowXmlTab();
+        if (needed == showXmlTab) {
+            return;
+        }
+        boolean wasEvent = isEventTab(currentTabNumber);
+        boolean wasComponent = isComponentTab(currentTabNumber);
+
+        showXmlTab = needed;
+        if (!showXmlTab) {
+            viewTabAdapter = null;
+        }
+        viewPagerAdapter.notifyDataSetChanged();
+        binding.tabLayout.setupWithViewPager(viewPager);
+
+        int newPosition;
+        if (wasComponent) {
+            newPosition = getComponentTabIndex();
+        } else if (wasEvent) {
+            newPosition = getEventTabIndex();
+        } else {
+            newPosition = 0;
+        }
+        currentTabNumber = newPosition;
+        viewPager.setCurrentItem(newPosition, false);
+        updateXmlToolsMenu(newPosition);
+        invalidateOptionsMenu();
+    }
+
     private void refreshFileSelector() {
         if (projectFile == null) {
             projectFile = getDefaultProjectFile();
@@ -250,7 +310,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             currentJavaFileName = javaFileName;
         }
 
-        if (viewPager.getCurrentItem() == 0) {
+        if (isXmlTab(viewPager.getCurrentItem())) {
             if (!ProjectFileBean.DEFAULT_XML_NAME.equals(xmlFileName) && jC.b(sc_id).b(xmlFileName) == null) {
                 projectFile = getDefaultProjectFile();
                 xmlFileName = ProjectFileBean.DEFAULT_XML_NAME;
@@ -294,8 +354,12 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     }
 
     private void refresh() {
+        if (projectFile == null) {
+            projectFile = getDefaultProjectFile();
+        }
+        syncTabsWithSetContentView();
         refreshFileSelector();
-        if (viewPager.getCurrentItem() == 0) {
+        if (isXmlTab(viewPager.getCurrentItem())) {
             refreshViewTabAdapter();
         } else {
             refreshEventTabAdapter();
@@ -576,13 +640,13 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             return true;
         });
         bottomMenu.add(Menu.NONE, 10, Menu.NONE, R.string.common_word_layout_preview).setOnMenuItemClickListener(item -> {
-            if (currentTabNumber == 0 && viewTabAdapter != null) {
+            if (isXmlTab(currentTabNumber) && viewTabAdapter != null) {
                 viewTabAdapter.showLayoutPreview();
             }
             return true;
         });
         bottomMenu.add(Menu.NONE, 11, Menu.NONE, R.string.xml_fixer_fix_xml).setOnMenuItemClickListener(item -> {
-            if (currentTabNumber == 0 && viewTabAdapter != null) {
+            if (isXmlTab(currentTabNumber) && viewTabAdapter != null) {
                 viewTabAdapter.fixXml();
             }
             return true;
@@ -617,8 +681,10 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         bottomPopupMenu.setOnDismissListener(menu -> btnOptions.setChecked(false));
 
         xmlLayoutOrientation = binding.imgOrientation;
+        showXmlTab = shouldShowXmlTab();
         viewPager = binding.viewpager;
-        viewPager.setAdapter(new ViewPagerAdapter(getSupportFragmentManager()));
+        viewPagerAdapter = new ViewPagerAdapter(getSupportFragmentManager());
+        viewPager.setAdapter(viewPagerAdapter);
         viewPager.setOffscreenPageLimit(3);
         viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
 
@@ -632,18 +698,18 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
             @Override
             public void onPageSelected(int position) {
-                if (currentTabNumber == 1) {
+                if (isEventTab(currentTabNumber)) {
                     if (eventTabAdapter != null) {
                         eventTabAdapter.c();
                     }
-                } else if (currentTabNumber == 2 && componentTabAdapter != null) {
+                } else if (isComponentTab(currentTabNumber) && componentTabAdapter != null) {
                     componentTabAdapter.unselectAll();
                 }
-                if (position == 0) {
+                if (isXmlTab(position)) {
                     if (xmlLayoutOrientation != null) {
                         xmlLayoutOrientation.setImageResource(R.drawable.ic_mtrl_screen);
                     }
-                } else if (position == 1) {
+                } else if (isEventTab(position)) {
                     xmlLayoutOrientation.setImageResource(R.drawable.ic_mtrl_code);
                     if (eventTabAdapter != null) {
                         eventTabAdapter.refreshEvents();
@@ -654,16 +720,16 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                         componentTabAdapter.refreshData();
                     }
                 }
-                refresh();
                 currentTabNumber = position;
-                updateXmlToolsMenu(position);
-                if (position != 1 && eventTabAdapter != null) {
+                refresh();
+                updateXmlToolsMenu(currentTabNumber);
+                if (!isEventTab(currentTabNumber) && eventTabAdapter != null) {
                     eventTabAdapter.hideSearchKeyboard();
                 }
                 invalidateOptionsMenu();
             }
         });
-        viewPager.getAdapter().notifyDataSetChanged();
+        viewPagerAdapter.notifyDataSetChanged();
         binding.tabLayout.setupWithViewPager(viewPager);
 
         IntentFilter filter = new IntentFilter(BuildTask.ACTION_CANCEL_BUILD);
@@ -700,7 +766,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         if (bottomMenu == null) return;
         MenuItem previewItem = bottomMenu.findItem(10);
         MenuItem fixItem = bottomMenu.findItem(11);
-        boolean visible = position == 0;
+        boolean visible = isXmlTab(position);
         if (previewItem != null) previewItem.setVisible(visible);
         if (fixItem != null) fixItem.setVisible(visible);
     }
@@ -738,7 +804,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         getMenuInflater().inflate(R.menu.design_menu, menu);
         MenuItem searchItem = menu.findItem(R.id.design_option_menu_search);
         if (searchItem != null) {
-            searchItem.setVisible(currentTabNumber == 1);
+            searchItem.setVisible(isEventTab(currentTabNumber));
         }
         return true;
     }
@@ -747,7 +813,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     public boolean onPrepareOptionsMenu(Menu menu) {
         MenuItem searchItem = menu.findItem(R.id.design_option_menu_search);
         if (searchItem != null) {
-            searchItem.setVisible(currentTabNumber == 1);
+            searchItem.setVisible(isEventTab(currentTabNumber));
             updateSearchMenuItem(searchItem);
         }
         return super.onPrepareOptionsMenu(menu);
@@ -816,6 +882,10 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         if (fProgress != null) {
             fProgress.stop();
         }
+
+        if (viewPager != null && projectFile != null) {
+            syncTabsWithSetContentView();
+        }
     }
 
     @Override
@@ -839,7 +909,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     @Override
     public void onClick(View view) {
         if (view.getId() == R.id.file_name_container) {
-            if (viewPager.getCurrentItem() == 0) {
+            if (isXmlTab(viewPager.getCurrentItem())) {
                 showAvailableViews();
             } else {
                 showAvailableJavaFiles();
@@ -978,7 +1048,11 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         var adapter = new JavaFileAdapter(sc_id);
         adapter.setOnItemClickListener(projectFileBean -> {
             projectFile = projectFileBean;
+            syncTabsWithSetContentView();
             refreshFileSelector();
+            if (isXmlTab(viewPager.getCurrentItem())) {
+                refreshViewTabAdapter();
+            }
             refreshEventTabAdapter();
             refreshComponentTabAdapter();
             dialog.dismiss();
@@ -1647,34 +1721,43 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         }
     }
 
-    private class ViewPagerAdapter extends FragmentPagerAdapter {
-        private final String[] labels;
+    private class ViewPagerAdapter extends FragmentStatePagerAdapter {
+        private final String xmlLabel;
+        private final String eventLabel;
+        private final String componentLabel;
 
         public ViewPagerAdapter(FragmentManager fragmentManager) {
-            super(fragmentManager);
-            labels = new String[]{
-                    Helper.getResString(R.string.common_word_xml),
-                    Helper.getResString(R.string.property_group_event),
-                    Helper.getResString(R.string.common_word_component)};
+            super(fragmentManager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
+            xmlLabel = Helper.getResString(R.string.common_word_xml);
+            eventLabel = Helper.getResString(R.string.property_group_event);
+            componentLabel = Helper.getResString(R.string.common_word_component);
         }
 
         @Override
         public int getCount() {
-            return 3;
+            return showXmlTab ? 3 : 2;
+        }
+
+        @Override
+        public int getItemPosition(@NonNull Object object) {
+            return POSITION_NONE;
         }
 
         @Override
         public CharSequence getPageTitle(int position) {
-            return labels[position];
+            if (isXmlTab(position)) {
+                return xmlLabel;
+            }
+            return isEventTab(position) ? eventLabel : componentLabel;
         }
 
         @Override
         @NonNull
         public Object instantiateItem(@NonNull ViewGroup container, int position) {
             Fragment fragment = (Fragment) super.instantiateItem(container, position);
-            if (position == 0) {
+            if (isXmlTab(position)) {
                 viewTabAdapter = (XmlEditorFragment) fragment;
-            } else if (position == 1) {
+            } else if (isEventTab(position)) {
                 eventTabAdapter = (rs) fragment;
             } else {
                 componentTabAdapter = (br) fragment;
@@ -1686,11 +1769,10 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         @Override
         @NonNull
         public Fragment getItem(int position) {
-            if (position == 0) {
+            if (isXmlTab(position)) {
                 return new XmlEditorFragment();
-            } else {
-                return position == 1 ? new rs() : new br();
             }
+            return isEventTab(position) ? new rs() : new br();
         }
     }
 }

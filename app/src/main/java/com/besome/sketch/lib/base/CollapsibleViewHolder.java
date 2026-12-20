@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.Collections;
 import java.util.Set;
 
-import a.a.a.gB;
+import pro.androidx.core.gB;
 
 public abstract class CollapsibleViewHolder extends RecyclerView.ViewHolder {
     private final int animationDurationInMs;

@@ -18,10 +18,10 @@ import androidx.core.view.WindowInsetsCompat;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import mod.hey.studios.util.CompileLogHelper;
-import mod.hey.studios.util.Helper;
-import mod.jbk.diagnostic.CompileErrorSaver;
-import mod.jbk.util.AddMarginOnApplyWindowInsetsListener;
+import pro.androidx.util.CompileLogHelper;
+import pro.androidx.util.Helper;
+import pro.androidx.diagnostic.CompileErrorSaver;
+import pro.androidx.util.AddMarginOnApplyWindowInsetsListener;
 import pro.androidx.databinding.CompileLogBinding;
 import pro.androidx.utility.AndroidXUtil;
 import pro.androidx.R;

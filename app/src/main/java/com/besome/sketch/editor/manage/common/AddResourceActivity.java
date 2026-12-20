@@ -35,23 +35,23 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-import a.a.a.By;
-import a.a.a.HB;
-import a.a.a.MA;
-import a.a.a.Np;
-import a.a.a.Op;
-import a.a.a.PB;
-import a.a.a.Qp;
-import a.a.a.ResNameValidator;
-import a.a.a.bB;
-import a.a.a.iB;
-import a.a.a.UiUtils;
-import a.a.a.oB;
-import a.a.a.uq;
-import a.a.a.wq;
-import a.a.a.yy;
-import mod.hey.studios.util.Helper;
-import mod.jbk.util.LogUtil;
+import pro.androidx.core.By;
+import pro.androidx.core.HB;
+import pro.androidx.core.MA;
+import pro.androidx.core.Np;
+import pro.androidx.core.Op;
+import pro.androidx.core.PB;
+import pro.androidx.core.Qp;
+import pro.androidx.core.ResNameValidator;
+import pro.androidx.core.bB;
+import pro.androidx.core.iB;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.oB;
+import pro.androidx.core.uq;
+import pro.androidx.core.wq;
+import pro.androidx.core.yy;
+import pro.androidx.util.Helper;
+import pro.androidx.util.LogUtil;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageResourceAddBinding;
 import pro.androidx.lib.validator.FontNameValidator;
@@ -1042,7 +1042,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
     /**
      * Adds the given images to the image collection. SVG files are copied
      * verbatim and registered directly, because the legacy
-     * {@code a.a.a.Op} path re-encodes new images to PNG through a bitmap
+     * {@code pro.androidx.core.Op} path re-encodes new images to PNG through a bitmap
      * transform that cannot read vector files. Rasters keep the legacy path.
      */
     private void addImagesToCollection(ProjectResourceBean image) throws By {

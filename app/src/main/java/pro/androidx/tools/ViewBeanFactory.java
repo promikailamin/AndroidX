@@ -10,7 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import mod.agus.jcoderz.beans.ViewBeans;
+import pro.androidx.beans.ViewBeans;
 import pro.androidx.utility.AttributeConstants;
 import pro.androidx.utility.PropertiesUtil;
 
@@ -38,7 +38,7 @@ public class ViewBeanFactory {
     public void applyAttributes(Map<String, String> attributes) {
         Map<String, String> injectAttributes = new LinkedHashMap<>();
         // Skip processing if the convert type is "include,"
-        // because a.a.a.Ox doesn't generate all the attributes below.
+        // because pro.androidx.core.Ox doesn't generate all the attributes below.
         // Instead, the `inject` property will handle the attributes.
         if ("include".equals(bean.convert)) {
             StringBuilder injectProperty = new StringBuilder();

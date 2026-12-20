@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import a.a.a.wB;
+import pro.androidx.core.wB;
 import pro.androidx.R;
 
 public class PropertyOneLineItem extends RelativeLayout {

@@ -6,8 +6,8 @@ import android.text.util.Linkify;
 
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
-import a.a.a.oB;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.oB;
+import pro.androidx.util.Helper;
 import pro.androidx.databinding.ActivityOssLibrariesBinding;
 
 public class LicenseActivity extends BaseAppCompatActivity {

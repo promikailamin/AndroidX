@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 
 import androidx.annotation.DrawableRes;
 
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.databinding.WidgetLayoutBinding;
 

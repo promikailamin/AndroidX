@@ -12,11 +12,11 @@ import com.besome.sketch.lib.ui.PropertyOneLineItem;
 import com.besome.sketch.lib.ui.PropertyTwoLineItem;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.DeviceUtils;
-import a.a.a.bB;
-import a.a.a.UiUtils;
-import a.a.a.wB;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.DeviceUtils;
+import pro.androidx.core.bB;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.wB;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.databinding.ProgramInfoBinding;
 

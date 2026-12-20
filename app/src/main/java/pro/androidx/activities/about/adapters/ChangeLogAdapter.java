@@ -22,7 +22,7 @@ import java.util.Set;
 
 import pro.androidx.activities.about.models.AboutResponseModel;
 import pro.androidx.databinding.AboutChangelogBinding;
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 
 public class ChangeLogAdapter extends RecyclerView.Adapter<ChangeLogAdapter.ViewHolder> {

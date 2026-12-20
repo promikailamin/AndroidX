@@ -11,7 +11,7 @@ import androidx.appcompat.widget.AppCompatTextView;
 import com.besome.sketch.beans.ViewBean;
 import com.besome.sketch.editor.view.ItemView;
 
-import a.a.a.wB;
+import pro.androidx.core.wB;
 
 public class ItemSpinner extends AppCompatTextView implements ItemView {
 

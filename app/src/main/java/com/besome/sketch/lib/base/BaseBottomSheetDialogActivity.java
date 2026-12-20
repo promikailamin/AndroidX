@@ -17,8 +17,8 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 
-import a.a.a.UiUtils;
-import a.a.a.wB;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.wB;
 import pro.androidx.R;
 import pro.androidx.databinding.CommonBottomSheetDialogLayoutBinding;
 

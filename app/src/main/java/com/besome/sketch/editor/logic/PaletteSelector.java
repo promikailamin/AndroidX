@@ -19,8 +19,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Executors;
 
-import a.a.a.Vs;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.Vs;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.databinding.PalettesSearchDialogBinding;
 import pro.androidx.utility.AnalyticsHelper;
@@ -78,7 +78,7 @@ public class PaletteSelector extends RecyclerView {
             allPalettes.add(new paletteSelectorRecord(MainCategoriesIds[i], MainCategoriesNames[i], MainCategoriesColors[i]));
         }
 
-        new mod.agus.jcoderz.editor.manage.block.palette.PaletteSelector()
+        new pro.androidx.editor.manage.block.palette.PaletteSelector()
                 .getPaletteSelector()
                 .forEach(this::addDynamicPalette);
 

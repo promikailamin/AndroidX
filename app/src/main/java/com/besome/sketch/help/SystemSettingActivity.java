@@ -11,7 +11,7 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.databinding.PreferenceActivityBinding;
 

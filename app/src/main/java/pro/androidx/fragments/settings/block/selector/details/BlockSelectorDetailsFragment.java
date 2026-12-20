@@ -23,8 +23,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 import java.util.List;
 
-import a.a.a.qA;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.qA;
+import pro.androidx.util.Helper;
 import pro.androidx.databinding.DialogAddCustomActivityBinding;
 import pro.androidx.databinding.DialogSelectorActionsBinding;
 import pro.androidx.databinding.FragmentBlockSelectorManagerBinding;

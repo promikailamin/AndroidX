@@ -15,7 +15,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.Arrays;
 
-import a.a.a.qA;
+import pro.androidx.core.qA;
 import pro.androidx.R;
 import pro.androidx.databinding.FragmentSettingsAppearanceBinding;
 import pro.androidx.utility.LanguageManager;

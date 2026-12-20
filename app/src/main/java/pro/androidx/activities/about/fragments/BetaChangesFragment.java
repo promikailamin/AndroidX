@@ -15,7 +15,7 @@ import com.google.gson.Gson;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.activities.about.adapters.CommitAdapter;
 import pro.androidx.activities.about.models.AboutAppViewModel;

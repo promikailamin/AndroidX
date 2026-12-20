@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
-import mod.jbk.util.LogUtil;
+import pro.androidx.util.LogUtil;
 
 public class StringFogInjector {
 

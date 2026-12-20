@@ -12,11 +12,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.HashMap;
 
-import mod.hilal.saif.blocks.CommandBlock;
+import pro.androidx.blocks.CommandBlock;
 import pro.androidx.R;
 import pro.androidx.databinding.ItemXmlCommandBinding;
 import pro.androidx.listeners.ItemClickListener;
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 
 public class XMLCommandAdapter
         extends ListAdapter<HashMap<String, Object>, XMLCommandAdapter.ViewHolder> {

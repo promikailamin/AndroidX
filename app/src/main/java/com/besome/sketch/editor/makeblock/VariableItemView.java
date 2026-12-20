@@ -18,9 +18,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
-import a.a.a.kq;
-import a.a.a.UiUtils;
-import a.a.a.wB;
+import pro.androidx.core.kq;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.wB;
 import pro.androidx.R;
 import pro.androidx.databinding.VarTypeItemBinding;
 import pro.androidx.databinding.VarTypeSelectorDialogBinding;

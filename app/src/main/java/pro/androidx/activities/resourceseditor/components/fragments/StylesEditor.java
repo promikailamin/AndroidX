@@ -22,7 +22,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
 
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.activities.resourceseditor.ResourcesEditorActivity;
 import pro.androidx.activities.resourceseditor.components.adapters.StylesAdapter;

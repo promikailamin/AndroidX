@@ -5,8 +5,8 @@ import android.os.Parcelable;
 
 import com.google.gson.annotations.Expose;
 
-import a.a.a.eC;
-import a.a.a.jC;
+import pro.androidx.core.eC;
+import pro.androidx.core.jC;
 import pro.androidx.R;
 
 public class EventBean extends CollapsibleBean implements Parcelable {

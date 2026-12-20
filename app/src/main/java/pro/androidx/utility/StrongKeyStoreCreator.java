@@ -17,7 +17,7 @@ import kellinwood.security.zipsigner.optional.KeyStoreFileManager;
 /**
  * Generates Google Play-compliant release keystores.
  *
- * <p>Replaces the legacy {@code a.a.a.iI} generator, which signed the self-signed certificate
+ * <p>Replaces the legacy {@code pro.androidx.core.iI} generator, which signed the self-signed certificate
  * with {@code MD5WithRSAEncryption} (rejected by Play as "key too weak") and passed the
  * certificate validity in years straight into {@link KeyPairGenerator#initialize(int)}.
  *

@@ -14,15 +14,15 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import java.util.ArrayList;
 
-import a.a.a.DeviceUtils;
-import a.a.a.NB;
-import a.a.a.Op;
-import a.a.a.Rp;
-import a.a.a.bB;
-import a.a.a.kC;
-import a.a.a.UiUtils;
-import a.a.a.wq;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.DeviceUtils;
+import pro.androidx.core.NB;
+import pro.androidx.core.Op;
+import pro.androidx.core.Rp;
+import pro.androidx.core.bB;
+import pro.androidx.core.kC;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.wq;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageCollectionShowWidgetBinding;
 

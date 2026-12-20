@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.activities.resourceseditor.ResourcesEditorActivity;
 import pro.androidx.activities.resourceseditor.components.adapters.ArraysAdapter;
 import pro.androidx.activities.resourceseditor.components.models.ArrayModel;

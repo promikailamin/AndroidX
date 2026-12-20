@@ -28,30 +28,30 @@ import java.security.Security;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import a.a.a.KB;
-import a.a.a.MA;
-import a.a.a.ProjectBuilder;
-import a.a.a.eC;
-import a.a.a.hC;
-import a.a.a.iC;
-import a.a.a.kC;
-import a.a.a.lC;
-import a.a.a.oB;
-import a.a.a.wq;
-import a.a.a.MapUtils;
-import a.a.a.yq;
+import pro.androidx.core.KB;
+import pro.androidx.core.MA;
+import pro.androidx.core.ProjectBuilder;
+import pro.androidx.core.eC;
+import pro.androidx.core.hC;
+import pro.androidx.core.iC;
+import pro.androidx.core.kC;
+import pro.androidx.core.lC;
+import pro.androidx.core.oB;
+import pro.androidx.core.wq;
+import pro.androidx.core.MapUtils;
+import pro.androidx.core.yq;
 import kellinwood.security.zipsigner.ZipSigner;
 import kellinwood.security.zipsigner.optional.CustomKeySigner;
 import kellinwood.security.zipsigner.optional.LoadKeystoreException;
-import mod.hey.studios.compiler.kotlin.KotlinCompilerBridge;
-import mod.hey.studios.project.proguard.ProguardHandler;
-import mod.hey.studios.project.stringfog.StringfogHandler;
-import mod.hey.studios.util.Helper;
-import mod.jbk.build.BuildProgressReceiver;
-import mod.jbk.build.BuiltInLibraries;
-import mod.jbk.build.compiler.bundle.AppBundleCompiler;
-import mod.jbk.export.GetKeyStoreCredentialsDialog;
-import mod.jbk.util.TestkeySignBridge;
+import pro.androidx.compiler.kotlin.KotlinCompilerBridge;
+import pro.androidx.project.proguard.ProguardHandler;
+import pro.androidx.project.stringfog.StringfogHandler;
+import pro.androidx.util.Helper;
+import pro.androidx.build.BuildProgressReceiver;
+import pro.androidx.build.BuiltInLibraries;
+import pro.androidx.build.compiler.bundle.AppBundleCompiler;
+import pro.androidx.export.GetKeyStoreCredentialsDialog;
+import pro.androidx.util.TestkeySignBridge;
 import pro.androidx.R;
 import pro.androidx.databinding.ExportProjectBinding;
 import pro.androidx.utility.AnalyticsHelper;
@@ -589,9 +589,9 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         }
 
         /**
-         * a.a.a.MA's doInBackground()
+         * pro.androidx.core.MA's doInBackground()
          */
-        @Override // a.a.a.MA
+        @Override // pro.androidx.core.MA
         public void b() {
             if (canceled) {
                 cancel(true);
@@ -867,9 +867,9 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         }
 
         /**
-         * a.a.a.MA's onPostExecute()
+         * pro.androidx.core.MA's onPostExecute()
          */
-        @Override // a.a.a.MA
+        @Override // pro.androidx.core.MA
         public void a() {
             ExportProjectActivity currentActivity = activity.get();
             if (currentActivity != null) {
@@ -895,10 +895,10 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         }
 
         /**
-         * Called by a.a.a.MA if doInBackground() (a.a.a.MA#b()) returned a non-empty String,
+         * Called by pro.androidx.core.MA if doInBackground() (pro.androidx.core.MA#b()) returned a non-empty String,
          * ergo, an error occurred.
          */
-        @Override // a.a.a.MA
+        @Override // pro.androidx.core.MA
         public void a(String str) {
             ExportProjectActivity currentActivity = activity.get();
             if (currentActivity != null) {

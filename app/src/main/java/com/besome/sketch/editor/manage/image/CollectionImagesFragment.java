@@ -29,10 +29,10 @@ import com.google.android.material.card.MaterialCardView;
 import java.io.File;
 import java.util.ArrayList;
 
-import a.a.a.UiUtils;
-import a.a.a.Op;
-import a.a.a.qA;
-import a.a.a.wq;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.Op;
+import pro.androidx.core.qA;
+import pro.androidx.core.wq;
 
 import pro.androidx.R;
 import pro.androidx.databinding.FrManageImageListBinding;

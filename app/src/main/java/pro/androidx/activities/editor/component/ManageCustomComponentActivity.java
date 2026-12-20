@@ -37,13 +37,13 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import a.a.a.wq;
+import pro.androidx.core.wq;
 import dev.pranav.filepicker.FilePickerCallback;
 import dev.pranav.filepicker.FilePickerDialogFragment;
 import dev.pranav.filepicker.FilePickerOptions;
-import mod.hey.studios.util.Helper;
-import mod.hilal.saif.components.ComponentsHandler;
-import mod.jbk.util.OldResourceIdMapper;
+import pro.androidx.util.Helper;
+import pro.androidx.components.ComponentsHandler;
+import pro.androidx.util.OldResourceIdMapper;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageCustomComponentBinding;
 import pro.androidx.utility.FileUtil;

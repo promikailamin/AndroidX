@@ -6,8 +6,8 @@ import android.os.Parcelable;
 
 import com.google.gson.annotations.Expose;
 
-import a.a.a.Gx;
-import mod.hilal.saif.components.ComponentsHandler;
+import pro.androidx.core.Gx;
+import pro.androidx.components.ComponentsHandler;
 import pro.androidx.R;
 
 public class ComponentBean extends CollapsibleBean implements Parcelable {

@@ -20,8 +20,8 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import java.util.ArrayList;
 
-import mod.hey.studios.util.Helper;
-import mod.hilal.saif.components.ComponentsHandler;
+import pro.androidx.util.Helper;
+import pro.androidx.components.ComponentsHandler;
 import pro.androidx.R;
 import pro.androidx.databinding.ComponentAddItemBinding;
 import pro.androidx.databinding.LogicAddComponentBinding;

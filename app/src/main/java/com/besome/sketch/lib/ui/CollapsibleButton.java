@@ -10,8 +10,8 @@ import android.widget.TextView;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
 
-import a.a.a.wB;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.wB;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 
 public class CollapsibleButton extends LinearLayout {

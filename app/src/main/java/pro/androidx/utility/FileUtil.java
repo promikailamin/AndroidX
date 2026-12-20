@@ -1,7 +1,7 @@
 package pro.androidx.utility;
 
-import a.a.a.DB;
-import a.a.a.wq;
+import pro.androidx.core.DB;
+import pro.androidx.core.wq;
 import com.besome.sketch.help.StorageConstants;
 
 import android.content.ActivityNotFoundException;

@@ -21,15 +21,15 @@ import com.besome.sketch.beans.ProjectLibraryBean;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.DeviceUtils;
-import a.a.a.bB;
-import a.a.a.iC;
-import a.a.a.kv;
-import a.a.a.lv;
-import a.a.a.UiUtils;
-import a.a.a.mv;
-import a.a.a.nv;
-import mod.jbk.editor.manage.library.LibrarySettingsImporter;
+import pro.androidx.core.DeviceUtils;
+import pro.androidx.core.bB;
+import pro.androidx.core.iC;
+import pro.androidx.core.kv;
+import pro.androidx.core.lv;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.mv;
+import pro.androidx.core.nv;
+import pro.androidx.editor.manage.library.LibrarySettingsImporter;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageLibraryFirebaseBinding;
 

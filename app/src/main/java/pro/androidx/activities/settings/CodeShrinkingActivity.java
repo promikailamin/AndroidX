@@ -32,10 +32,10 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import mod.agus.jcoderz.editor.manage.library.locallibrary.ManageLocalLibrary;
-import mod.hey.studios.code.SrcCodeEditor;
-import mod.hey.studios.project.proguard.ProguardHandler;
-import mod.hey.studios.project.stringfog.StringfogHandler;
+import pro.androidx.editor.manage.library.locallibrary.ManageLocalLibrary;
+import pro.androidx.code.SrcCodeEditor;
+import pro.androidx.project.proguard.ProguardHandler;
+import pro.androidx.project.stringfog.StringfogHandler;
 import pro.androidx.R;
 import pro.androidx.databinding.ActivityCodeShrinkingBinding;
 import pro.androidx.databinding.DialogFullModeLibrariesBinding;

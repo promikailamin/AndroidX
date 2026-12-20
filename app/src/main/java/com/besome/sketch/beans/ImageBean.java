@@ -6,7 +6,7 @@ import android.widget.ImageView;
 
 import com.google.gson.annotations.Expose;
 
-import a.a.a.nA;
+import pro.androidx.core.nA;
 
 public class ImageBean extends nA implements Parcelable {
     public static final Parcelable.Creator<ImageBean> CREATOR = new Parcelable.Creator<>() {

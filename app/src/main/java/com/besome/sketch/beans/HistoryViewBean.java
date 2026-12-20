@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import a.a.a.nA;
+import pro.androidx.core.nA;
 
 public class HistoryViewBean extends nA {
     public static final int ACTION_TYPE_ADD = 0;

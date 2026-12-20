@@ -15,9 +15,9 @@ import java.util.Map;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 
-import a.a.a.lC;
-import a.a.a.wq;
-import a.a.a.MapUtils;
+import pro.androidx.core.lC;
+import pro.androidx.core.wq;
+import pro.androidx.core.MapUtils;
 import pro.androidx.activities.resourceseditor.ResourcesEditorActivity;
 import pro.androidx.utility.XmlUtil;
 

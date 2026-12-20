@@ -8,8 +8,8 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-import a.a.a.MB;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.MB;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 
 public class VariableModifierValidator extends MB {

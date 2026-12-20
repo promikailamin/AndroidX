@@ -8,8 +8,8 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.Sp;
-import a.a.a.UiUtils;
+import pro.androidx.core.Sp;
+import pro.androidx.core.UiUtils;
 import pro.androidx.R;
 
 public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActivity {

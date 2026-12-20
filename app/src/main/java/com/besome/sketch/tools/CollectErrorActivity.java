@@ -22,10 +22,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.io.File;
 import java.util.Locale;
 
-import a.a.a.DeviceUtils;
+import pro.androidx.core.DeviceUtils;
 import pro.androidx.R;
 import pro.androidx.utility.AndroidXUtil;
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 
 public class CollectErrorActivity extends BaseAppCompatActivity {
     @SuppressLint("SetTextI18n")

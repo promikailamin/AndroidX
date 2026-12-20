@@ -22,7 +22,7 @@ import java.util.Locale;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import a.a.a.UiUtils;
+import pro.androidx.core.UiUtils;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageSoundPreviewBinding;
 

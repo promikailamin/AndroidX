@@ -9,9 +9,9 @@ import com.google.gson.annotations.Expose;
 
 import java.util.HashMap;
 
-import a.a.a.Gx;
-import a.a.a.nA;
-import mod.agus.jcoderz.beans.ViewBeans;
+import pro.androidx.core.Gx;
+import pro.androidx.core.nA;
+import pro.androidx.beans.ViewBeans;
 import pro.androidx.R;
 
 public class ViewBean extends nA implements Parcelable {

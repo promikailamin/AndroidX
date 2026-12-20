@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-import a.a.a.MB;
+import pro.androidx.core.MB;
 import pro.androidx.R;
 
 public class PropertyNameValidator extends MB {

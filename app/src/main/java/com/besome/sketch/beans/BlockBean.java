@@ -10,8 +10,8 @@ import com.google.gson.annotations.Expose;
 import java.util.ArrayList;
 import java.util.Objects;
 
-import a.a.a.Gx;
-import a.a.a.mq;
+import pro.androidx.core.Gx;
+import pro.androidx.core.mq;
 
 public class BlockBean extends SelectableBean implements Parcelable {
     public static final Parcelable.Creator<BlockBean> CREATOR = new Parcelable.Creator<>() {

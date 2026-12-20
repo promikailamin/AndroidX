@@ -11,9 +11,9 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.besome.sketch.lib.ui.PropertyOneLineItem;
 import com.besome.sketch.lib.ui.PropertyTwoLineItem;
 
-import a.a.a.DeviceUtils;
-import a.a.a.UiUtils;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.DeviceUtils;
+import pro.androidx.core.UiUtils;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.databinding.ActivitySystemInfoBinding;
 

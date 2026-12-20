@@ -1,6 +1,6 @@
 package com.besome.sketch.projects;
 
-import static mod.hey.studios.util.ProjectFile.getDefaultColor;
+import static pro.androidx.util.ProjectFile.getDefaultColor;
 
 import android.content.Context;
 import android.content.Intent;
@@ -37,20 +37,20 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import a.a.a.DeviceUtils;
-import a.a.a.MA;
-import a.a.a.VB;
-import a.a.a.lC;
-import a.a.a.UiUtils;
-import a.a.a.DateTimeUtils;
-import a.a.a.oB;
-import a.a.a.wB;
-import a.a.a.wq;
-import a.a.a.MapUtils;
-import mod.hey.studios.project.ProjectSettings;
-import mod.hey.studios.util.Helper;
-import mod.hey.studios.util.ProjectFile;
-import mod.hilal.saif.activities.tools.ConfigActivity;
+import pro.androidx.core.DeviceUtils;
+import pro.androidx.core.MA;
+import pro.androidx.core.VB;
+import pro.androidx.core.lC;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.DateTimeUtils;
+import pro.androidx.core.oB;
+import pro.androidx.core.wB;
+import pro.androidx.core.wq;
+import pro.androidx.core.MapUtils;
+import pro.androidx.project.ProjectSettings;
+import pro.androidx.util.Helper;
+import pro.androidx.util.ProjectFile;
+import pro.androidx.activities.tools.ConfigActivity;
 import pro.androidx.R;
 import pro.androidx.activities.iconcreator.IconCreatorActivity;
 import pro.androidx.control.VersionDialog;

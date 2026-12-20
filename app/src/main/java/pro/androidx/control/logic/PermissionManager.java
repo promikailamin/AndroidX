@@ -5,9 +5,9 @@ import com.besome.sketch.beans.BlockBean;
 import java.util.ArrayList;
 import java.util.Map.Entry;
 
-import a.a.a.Jx;
-import a.a.a.jC;
-import a.a.a.jq;
+import pro.androidx.core.Jx;
+import pro.androidx.core.jC;
+import pro.androidx.core.jq;
 
 public class PermissionManager {
 

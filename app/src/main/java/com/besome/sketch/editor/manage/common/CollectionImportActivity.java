@@ -30,9 +30,9 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-import a.a.a.bB;
-import a.a.a.UiUtils;
-import a.a.a.uq;
+import pro.androidx.core.bB;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.uq;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageCollectionImportBinding;
 import pro.androidx.databinding.ManageImportListItemBinding;
@@ -52,7 +52,7 @@ import pro.androidx.utility.SvgUtils;
  * </ul>
  *
  * <p>Validation is performed in-house via {@link #getValidationError(String, int, boolean)} and
- * surfaced through {@link #applyInputValidation()}. The legacy {@code a.a.a.QB} validator is not
+ * surfaced through {@link #applyInputValidation()}. The legacy {@code pro.androidx.core.QB} validator is not
  * used because it does not always re-validate when the EditText text is changed programmatically
  * (e.g. when the user taps a thumbnail to switch items), which left the error state stale.
  */

@@ -6,8 +6,8 @@ import android.os.StatFs;
 import android.view.View;
 import android.widget.LinearLayout;
 
-import a.a.a.DB;
-import a.a.a.wq;
+import pro.androidx.core.DB;
+import pro.androidx.core.wq;
 
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -16,7 +16,7 @@ import java.io.File;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.databinding.ActivityStorageUsageBinding;
 import pro.androidx.dialogs.ProgressDialog;

@@ -19,11 +19,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
-import a.a.a.Qs;
-import a.a.a.bB;
-import a.a.a.jC;
-import a.a.a.oq;
-import a.a.a.wB;
+import pro.androidx.core.Qs;
+import pro.androidx.core.bB;
+import pro.androidx.core.jC;
+import pro.androidx.core.oq;
+import pro.androidx.core.wB;
 import pro.androidx.R;
 import pro.androidx.databinding.EventGridItemBinding;
 

@@ -20,10 +20,10 @@ import com.besome.sketch.help.ProgramInfoActivity;
 import com.besome.sketch.tools.NewKeyStoreActivity;
 import com.google.android.material.navigation.NavigationView;
 
-import a.a.a.UiUtils;
+import pro.androidx.core.UiUtils;
 import dev.chrisbanes.insetter.Insetter;
 import dev.chrisbanes.insetter.Side;
-import mod.hilal.saif.activities.tools.AppSettings;
+import pro.androidx.activities.tools.AppSettings;
 import pro.androidx.R;
 import pro.androidx.activities.about.AboutActivity;
 import pro.androidx.activities.main.activities.MainActivity;

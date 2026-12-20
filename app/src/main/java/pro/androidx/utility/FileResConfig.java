@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 
 import java.util.ArrayList;
 
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 
 public class FileResConfig {
 
@@ -39,7 +39,7 @@ public class FileResConfig {
     }
 
     public String getPackageNameProject() {
-        return "mod.agus.jcoderz";
+        return "pro.androidx";
     }
 
     /**

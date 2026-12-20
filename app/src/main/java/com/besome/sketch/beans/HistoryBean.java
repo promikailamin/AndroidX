@@ -1,6 +1,6 @@
 package com.besome.sketch.beans;
 
-import a.a.a.nA;
+import pro.androidx.core.nA;
 
 public class HistoryBean extends nA {
     public static final int ACTION_TYPE_ADD = 0;

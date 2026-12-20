@@ -19,7 +19,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
-import a.a.a.UiUtils;
+import pro.androidx.core.UiUtils;
 import pro.androidx.R;
 import pro.androidx.activities.about.models.AboutResponseModel;
 import pro.androidx.databinding.AboutTeamviewBinding;

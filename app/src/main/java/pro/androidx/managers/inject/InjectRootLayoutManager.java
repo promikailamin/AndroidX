@@ -10,7 +10,7 @@ import com.google.gson.reflect.TypeToken;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import a.a.a.wq;
+import pro.androidx.core.wq;
 import pro.androidx.tools.ViewBeanFactory;
 import pro.androidx.tools.ViewBeanParser;
 import pro.androidx.utility.FileUtil;

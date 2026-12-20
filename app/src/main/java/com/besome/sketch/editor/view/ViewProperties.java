@@ -14,9 +14,9 @@ import com.besome.sketch.ctrls.ViewIdSpinnerItem;
 
 import java.util.ArrayList;
 
-import a.a.a.Jw;
-import a.a.a.wB;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.Jw;
+import pro.androidx.core.wB;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 
 public class ViewProperties extends RelativeLayout implements AdapterView.OnItemSelectedListener {

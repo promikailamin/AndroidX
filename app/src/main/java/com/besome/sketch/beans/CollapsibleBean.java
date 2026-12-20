@@ -1,6 +1,6 @@
 package com.besome.sketch.beans;
 
-import a.a.a.nA;
+import pro.androidx.core.nA;
 
 public class CollapsibleBean extends nA {
     public int buttonPressed = -1;

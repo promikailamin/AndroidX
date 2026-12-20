@@ -7,8 +7,8 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.regex.Pattern;
 
-import a.a.a.MB;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.MB;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 
 public class VariableTypeValidator extends MB {

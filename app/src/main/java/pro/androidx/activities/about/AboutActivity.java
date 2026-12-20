@@ -16,7 +16,7 @@ import com.google.android.material.tabs.TabLayoutMediator;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 
-import mod.hey.studios.util.Helper;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.activities.about.fragments.BetaChangesFragment;
 import pro.androidx.activities.about.fragments.ChangeLogFragment;

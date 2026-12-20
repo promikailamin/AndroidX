@@ -1,6 +1,6 @@
 package pro.androidx.activities.resourceseditor.components.utils;
 
-import static mod.hey.studios.util.ProjectFile.getDefaultColor;
+import static pro.androidx.util.ProjectFile.getDefaultColor;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -26,9 +26,9 @@ import java.util.Set;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 
-import a.a.a.lC;
-import a.a.a.wq;
-import a.a.a.MapUtils;
+import pro.androidx.core.lC;
+import pro.androidx.core.wq;
+import pro.androidx.core.MapUtils;
 import pro.androidx.R;
 import pro.androidx.AndroidXApplication;
 import pro.androidx.activities.resourceseditor.components.models.ColorModel;

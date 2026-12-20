@@ -12,8 +12,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
-import a.a.a.rq;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.rq;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageScreenActivityAddViewPresetSettingBinding;
 

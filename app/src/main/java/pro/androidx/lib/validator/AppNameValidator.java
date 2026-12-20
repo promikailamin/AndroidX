@@ -6,7 +6,7 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.regex.Pattern;
 
-import a.a.a.MB;
+import pro.androidx.core.MB;
 import pro.androidx.R;
 
 public class AppNameValidator extends MB {

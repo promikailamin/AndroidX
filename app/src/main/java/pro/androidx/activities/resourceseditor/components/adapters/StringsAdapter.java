@@ -24,9 +24,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import a.a.a.eC;
-import a.a.a.jC;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.eC;
+import pro.androidx.core.jC;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.activities.resourceseditor.ResourcesEditorActivity;
 import pro.androidx.databinding.PalletCustomviewBinding;

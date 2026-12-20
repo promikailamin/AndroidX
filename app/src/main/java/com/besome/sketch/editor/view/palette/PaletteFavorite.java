@@ -10,8 +10,8 @@ import com.besome.sketch.lib.ui.CustomScrollView;
 
 import java.util.ArrayList;
 
-import a.a.a.uy;
-import a.a.a.wB;
+import pro.androidx.core.uy;
+import pro.androidx.core.wB;
 import pro.androidx.R;
 
 public class PaletteFavorite extends LinearLayout {

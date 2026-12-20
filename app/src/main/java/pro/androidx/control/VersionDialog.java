@@ -7,8 +7,8 @@ import androidx.appcompat.app.AlertDialog;
 import com.besome.sketch.projects.MyProjectSettingActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.UiUtils;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.UiUtils;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.databinding.DialogAdvancedVersionControlBinding;
 import pro.androidx.lib.validator.VersionNamePostfixValidator;

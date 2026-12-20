@@ -25,16 +25,16 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map.Entry;
 
-import a.a.a.Cx;
-import a.a.a.Gx;
-import a.a.a.Kw;
-import a.a.a.Lw;
-import a.a.a.cC;
-import a.a.a.jC;
-import a.a.a.UiUtils;
-import a.a.a.oq;
-import mod.hey.studios.project.ProjectSettings;
-import mod.pranav.viewbinding.ViewBindingBuilder;
+import pro.androidx.core.Cx;
+import pro.androidx.core.Gx;
+import pro.androidx.core.Kw;
+import pro.androidx.core.Lw;
+import pro.androidx.core.cC;
+import pro.androidx.core.jC;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.oq;
+import pro.androidx.project.ProjectSettings;
+import pro.androidx.viewbinding.ViewBindingBuilder;
 import pro.androidx.R;
 
 public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickListener {

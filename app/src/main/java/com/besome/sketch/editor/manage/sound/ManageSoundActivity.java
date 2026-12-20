@@ -15,9 +15,9 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import java.lang.ref.WeakReference;
 
-import a.a.a.MA;
-import a.a.a.Qp;
-import a.a.a.UiUtils;
+import pro.androidx.core.MA;
+import pro.androidx.core.Qp;
+import pro.androidx.core.UiUtils;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageSoundBinding;
 

@@ -15,8 +15,8 @@ import com.besome.sketch.beans.QuizBean;
 import java.util.ArrayList;
 import java.util.Random;
 
-import a.a.a.UiUtils;
-import a.a.a.tq;
+import pro.androidx.core.UiUtils;
+import pro.androidx.core.tq;
 import pro.androidx.R;
 import pro.androidx.databinding.QuizBoardBinding;
 

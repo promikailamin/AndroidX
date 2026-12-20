@@ -194,63 +194,63 @@
             android:name="com.besome.sketch.editor.manage.library.googlemap.ManageGoogleMapActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="dev.aldi.sayuti.editor.manage.ManageLocalLibraryActivity"
+            android:name="pro.androidx.editor.manage.ManageLocalLibraryActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.agus.jcoderz.editor.manage.permission.ManagePermissionActivity"
+            android:name="pro.androidx.editor.manage.permission.ManagePermissionActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:windowSoftInputMode="stateHidden" />
         <activity
-            android:name="mod.agus.jcoderz.editor.manage.resource.ManageResourceActivity"
+            android:name="pro.androidx.editor.manage.resource.ManageResourceActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.hey.studios.activity.managers.assets.ManageAssetsActivity"
+            android:name="pro.androidx.activity.managers.assets.ManageAssetsActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.hey.studios.activity.managers.java.ManageJavaActivity"
+            android:name="pro.androidx.activity.managers.java.ManageJavaActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.hey.studios.activity.managers.nativelib.ManageNativelibsActivity"
+            android:name="pro.androidx.activity.managers.nativelib.ManageNativelibsActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.hey.studios.code.SrcCodeEditor"
+            android:name="pro.androidx.code.SrcCodeEditor"
             android:configChanges="orientation|screenSize" />
         <activity
             android:name="pro.androidx.activities.settings.CodeShrinkingActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.hilal.saif.activities.android_manifest.AndroidManifestInjection"
+            android:name="pro.androidx.activities.android_manifest.AndroidManifestInjection"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.hilal.saif.activities.android_manifest.AndroidManifestInjectionDetails"
+            android:name="pro.androidx.activities.android_manifest.AndroidManifestInjectionDetails"
             android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="stateAlwaysHidden" />
         <activity
-            android:name="mod.hilal.saif.activities.tools.BlocksManager"
+            android:name="pro.androidx.activities.tools.BlocksManager"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.hilal.saif.activities.tools.BlocksManagerCreatorActivity"
+            android:name="pro.androidx.activities.tools.BlocksManagerCreatorActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.hilal.saif.activities.tools.BlocksManagerDetailsActivity"
+            android:name="pro.androidx.activities.tools.BlocksManagerDetailsActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.hilal.saif.activities.tools.ConfigActivity"
+            android:name="pro.androidx.activities.tools.ConfigActivity"
             android:configChanges="orientation|screenSize" />
         <activity
-            android:name="mod.hilal.saif.activities.tools.AppSettings"
+            android:name="pro.androidx.activities.tools.AppSettings"
             android:configChanges="orientation|screenSize" />
         <activity
             android:name="pro.androidx.activities.about.AboutActivity"
             android:configChanges="orientation|screenSize" />
-        <activity android:name="mod.jbk.editor.manage.library.ExcludeBuiltInLibrariesActivity" />
+        <activity android:name="pro.androidx.editor.manage.library.ExcludeBuiltInLibrariesActivity" />
         <activity
             android:name="com.besome.sketch.editor.manage.view.PresetSettingActivity"
             android:configChanges="orientation|screenSize"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.Translucent"
             android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity
-            android:name="mod.khaled.logcat.LogReaderActivity"
+            android:name="pro.androidx.logcat.LogReaderActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
 
         <activity android:name="pro.androidx.activities.settings.SettingsActivity" />

@@ -29,12 +29,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import a.a.a.jC;
-import a.a.a.lC;
-import a.a.a.wq;
-import a.a.a.yq;
-import mod.hey.studios.code.SrcCodeEditor;
-import mod.hey.studios.util.Helper;
+import pro.androidx.core.jC;
+import pro.androidx.core.lC;
+import pro.androidx.core.wq;
+import pro.androidx.core.yq;
+import pro.androidx.code.SrcCodeEditor;
+import pro.androidx.util.Helper;
 import pro.androidx.R;
 import pro.androidx.activities.resourceseditor.components.adapters.EditorsAdapter;
 import pro.androidx.activities.resourceseditor.components.fragments.ArraysEditor;

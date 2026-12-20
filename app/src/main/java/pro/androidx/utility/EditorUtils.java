@@ -15,8 +15,8 @@ import io.github.rosemoe.sora.langs.java.JavaLanguage;
 import io.github.rosemoe.sora.widget.CodeEditor;
 import io.github.rosemoe.sora.widget.schemes.EditorColorScheme;
 import io.github.rosemoe.sora.widget.schemes.SchemeDarcula;
-import mod.jbk.code.CodeEditorColorSchemes;
-import mod.jbk.code.CodeEditorLanguages;
+import pro.androidx.code.CodeEditorColorSchemes;
+import pro.androidx.code.CodeEditorLanguages;
 import pro.androidx.R;
 
 public class EditorUtils {

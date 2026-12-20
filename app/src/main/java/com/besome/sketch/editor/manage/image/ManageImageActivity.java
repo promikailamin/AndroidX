@@ -18,9 +18,9 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import java.lang.ref.WeakReference;
 
-import a.a.a.MA;
-import a.a.a.Op;
-import a.a.a.UiUtils;
+import pro.androidx.core.MA;
+import pro.androidx.core.Op;
+import pro.androidx.core.UiUtils;
 import pro.androidx.R;
 import pro.androidx.databinding.ManageImageBinding;
 

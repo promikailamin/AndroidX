@@ -15,8 +15,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-import a.a.a.Vs;
-import a.a.a.wB;
+import pro.androidx.core.Vs;
+import pro.androidx.core.wB;
 import pro.androidx.R;
 import pro.androidx.databinding.PaletteSelectorItemBinding;
 
