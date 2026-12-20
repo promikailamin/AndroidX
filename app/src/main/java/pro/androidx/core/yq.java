@@ -895,9 +895,9 @@ public class yq {
 
         var viewBindingBuilder = new ViewBindingBuilder(List.of(), new File("."), packageName);
 
-        // Generate layouts unless a custom version of it exists already
-        // at /Internal storage/.projects/data/<sc_id>/files/resource/layout/
-        ArrayList<ProjectFileBean> regularLayouts = projectFileManager.b();
+        // Generate layout source for viewing only; never materialize missing layout files.
+        ArrayList<ProjectFileBean> regularLayouts = exportingType == ExportType.SOURCE_CODE_VIEWING
+                ? projectFileManager.b() : new ArrayList<>();
         for (ProjectFileBean layout : regularLayouts) {
             String xmlName = layout.getXmlName();
             Ox ox = new Ox(N, layout);
@@ -918,7 +918,8 @@ public class yq {
             }
         }
 
-        ArrayList<ProjectFileBean> customViewFiles = projectFileManager.c();
+        ArrayList<ProjectFileBean> customViewFiles = exportingType == ExportType.SOURCE_CODE_VIEWING
+                ? projectFileManager.c() : new ArrayList<>();
         for (ProjectFileBean customViewFile : customViewFiles) {
             String xmlName = customViewFile.getXmlName();
             Ox ox = new Ox(N, customViewFile);

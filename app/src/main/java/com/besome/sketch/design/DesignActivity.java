@@ -132,6 +132,7 @@ import pro.androidx.databinding.DesignBinding;
 import pro.androidx.databinding.FileSelectorPopupSelectJavaBinding;
 import pro.androidx.dialogs.BuildSettingsBottomSheet;
 import pro.androidx.utility.FileUtil;
+import pro.androidx.utility.ProjectLayoutSync;
 import pro.androidx.utility.AndroidXUtil;
 import pro.androidx.utility.ThemeUtils;
 import pro.androidx.utility.apk.ApkSignatures;
@@ -169,11 +170,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     });
     private final ActivityResultLauncher<Intent> openResourcesManager = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
         if (result.getResultCode() == RESULT_OK) {
-            syncTabsWithSetContentView();
-            if (viewTabAdapter != null && isXmlTab(viewPager.getCurrentItem())) {
-                viewTabAdapter.reload();
-                refreshViewTabAdapter();
-            }
+            refreshAfterResourceChange();
         }
     });
     private rs eventTabAdapter;
@@ -243,7 +240,11 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     }
 
     private boolean shouldShowXmlTab() {
-        return projectFile != null && Jx.hasSetContentView(sc_id, projectFile);
+        if (projectFile == null) return false;
+        String setContentViewLayout = Jx.getSetContentViewLayout(sc_id, projectFile);
+        return setContentViewLayout != null
+                && ProjectLayoutSync.layoutExists(sc_id, setContentViewLayout)
+                && ProjectLayoutSync.layoutExists(sc_id, projectFile.getXmlName());
     }
 
     private boolean isXmlTab(int position) {
@@ -266,13 +267,13 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         return position == getComponentTabIndex();
     }
 
-    private void syncTabsWithSetContentView() {
+    private boolean syncTabsWithSetContentView() {
         if (viewPager == null || viewPagerAdapter == null) {
-            return;
+            return false;
         }
         boolean needed = shouldShowXmlTab();
         if (needed == showXmlTab) {
-            return;
+            return false;
         }
         boolean wasEvent = isEventTab(currentTabNumber);
         boolean wasComponent = isComponentTab(currentTabNumber);
@@ -296,6 +297,16 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         viewPager.setCurrentItem(newPosition, false);
         updateXmlToolsMenu(newPosition);
         invalidateOptionsMenu();
+        return true;
+    }
+
+    private void refreshAfterResourceChange() {
+        syncTabsWithSetContentView();
+        refresh();
+        if (viewTabAdapter != null && isXmlTab(viewPager.getCurrentItem())) {
+            viewTabAdapter.reload();
+            refreshViewTabAdapter();
+        }
     }
 
     private void refreshFileSelector() {
@@ -884,7 +895,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         }
 
         if (viewPager != null && projectFile != null) {
-            syncTabsWithSetContentView();
+            if (syncTabsWithSetContentView()) {
+                refresh();
+            }
         }
     }
 

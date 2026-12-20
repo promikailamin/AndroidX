@@ -1,20 +1,10 @@
 package pro.androidx.utility;
 
-import com.besome.sketch.beans.ProjectFileBean;
-
 import java.io.File;
-import java.util.ArrayList;
-
-import pro.androidx.core.Ox;
-import pro.androidx.core.eC;
-import pro.androidx.core.hC;
-import pro.androidx.core.jC;
-import pro.androidx.core.jq;
 
 /**
- * Keeps project activity and custom-view XML layouts materialized under
- * {@code files/resource/layout/} so they are universally accessible and editable
- * in both the Resource Manager and {@code DesignActivity}.
+ * Resolves and reads/writes layout XML files under {@code files/resource/layout/}.
+ * Layout XML files are optional and are never created automatically.
  */
 public final class ProjectLayoutSync {
 
@@ -30,76 +20,57 @@ public final class ProjectLayoutSync {
     }
 
     /**
-     * Generates missing physical XML files in {@code files/resource/layout/} for
-     * every activity and custom view in the project without overwriting existing files.
+     * Accepts either a bare layout name or a name with the {@code .xml} suffix.
      */
-    public static void syncActivityLayouts(String scId) {
+    public static String normalizeLayoutFileName(String layoutName) {
+        if (layoutName == null) {
+            return null;
+        }
+        String name = layoutName.trim();
+        if (name.isEmpty()) {
+            return null;
+        }
+        if (name.startsWith("R.layout.")) {
+            name = name.substring("R.layout.".length());
+        }
+        if (name.endsWith(".xml")) {
+            name = name.substring(0, name.length() - ".xml".length());
+        }
+        if (name.isEmpty() || name.contains("/") || name.contains("\\") || name.contains("..")) {
+            return null;
+        }
+        return name + ".xml";
+    }
+
+    public static boolean layoutExists(String scId, String xmlName) {
         if (scId == null || scId.isEmpty()) {
-            return;
+            return false;
         }
-        try {
-            File layoutDir = getLayoutDir(scId);
-            if (!layoutDir.exists()) {
-                layoutDir.mkdirs();
-            }
-            hC fileManager = jC.b(scId);
-            eC projectDataManager = jC.a(scId);
-            if (fileManager == null || projectDataManager == null) {
-                return;
-            }
-
-            ArrayList<ProjectFileBean> allLayouts = new ArrayList<>();
-            ArrayList<ProjectFileBean> activities = fileManager.b();
-            if (activities != null) {
-                allLayouts.addAll(activities);
-            }
-            ArrayList<ProjectFileBean> customViews = fileManager.c();
-            if (customViews != null) {
-                allLayouts.addAll(customViews);
-            }
-
-            jq buildConfig = new jq();
-            buildConfig.sc_id = scId;
-
-            for (ProjectFileBean bean : allLayouts) {
-                if (bean == null) {
-                    continue;
-                }
-                String xmlName = bean.getXmlName();
-                if (xmlName == null || xmlName.isEmpty()) {
-                    continue;
-                }
-                File target = new File(layoutDir, xmlName);
-                if (!target.exists()) {
-                    Ox generator = new Ox(buildConfig, bean);
-                    generator.setExcludeAppCompat(true);
-                    generator.a(eC.a(projectDataManager.d(xmlName)), projectDataManager.h(xmlName));
-                    String xml = generator.b();
-                    if (xml != null && !xml.isEmpty()) {
-                        FileUtil.writeFile(target.getAbsolutePath(), xml);
-                    }
-                }
-            }
-        } catch (Exception ignored) {
+        String fileName = normalizeLayoutFileName(xmlName);
+        if (fileName == null) {
+            return false;
         }
+        File file = getLayoutFile(scId, fileName);
+        return file.isFile();
     }
 
     public static String readLayoutIfExists(String scId, String xmlName) {
-        if (scId == null || scId.isEmpty() || xmlName == null || xmlName.isEmpty()) {
+        if (!layoutExists(scId, xmlName)) {
             return null;
         }
-        File file = getLayoutFile(scId, xmlName);
-        if (file.exists() && file.isFile()) {
-            String content = FileUtil.readFile(file.getAbsolutePath());
-            if (content != null && !content.isEmpty()) {
-                return content;
-            }
+        String content = FileUtil.readFile(getLayoutFile(scId, normalizeLayoutFileName(xmlName)).getAbsolutePath());
+        if (content != null && !content.isEmpty()) {
+            return content;
         }
         return null;
     }
 
     public static void writeLayout(String scId, String xmlName, String content) {
-        if (scId == null || scId.isEmpty() || xmlName == null || xmlName.isEmpty() || content == null) {
+        if (scId == null || scId.isEmpty() || content == null) {
+            return;
+        }
+        String fileName = normalizeLayoutFileName(xmlName);
+        if (fileName == null) {
             return;
         }
         try {
@@ -107,8 +78,7 @@ public final class ProjectLayoutSync {
             if (!layoutDir.exists()) {
                 layoutDir.mkdirs();
             }
-            File target = new File(layoutDir, xmlName);
-            FileUtil.writeFile(target.getAbsolutePath(), content);
+            FileUtil.writeFile(new File(layoutDir, fileName).getAbsolutePath(), content);
         } catch (Exception ignored) {
         }
     }

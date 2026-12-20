@@ -31,6 +31,7 @@ import pro.androidx.blocks.CommandBlock;
 import pro.androidx.events.LogicHandler;
 import pro.androidx.viewbinding.ViewBindingBuilder;
 import pro.androidx.control.logic.PermissionManager;
+import pro.androidx.utility.ProjectLayoutSync;
 
 public class Jx {
 
@@ -104,7 +105,8 @@ public class Jx {
         isViewBindingEnabled = settings.getValue(ProjectSettings.SETTING_ENABLE_VIEWBINDING, BuildSettings.SETTING_GENERIC_VALUE_FALSE)
                 .equals(BuildSettings.SETTING_GENERIC_VALUE_TRUE);
         setContentViewLayout = getSetContentViewLayout(eCVar.a, projectFileBean);
-        hasSetContentView = setContentViewLayout != null && !setContentViewLayout.isEmpty();
+        hasSetContentView = setContentViewLayout != null && !setContentViewLayout.isEmpty()
+                && ProjectLayoutSync.layoutExists(eCVar.a, setContentViewLayout);
         materialLibraryManager = new Material3LibraryManager(projectDataManager.a);
     }
 
@@ -145,7 +147,8 @@ public class Jx {
     }
 
     public static boolean hasSetContentView(String scId, ProjectFileBean projectFileBean) {
-        return getSetContentViewLayout(scId, projectFileBean) != null;
+        String layout = getSetContentViewLayout(scId, projectFileBean);
+        return layout != null && !layout.isEmpty() && ProjectLayoutSync.layoutExists(scId, layout);
     }
 
     private static String findSetContentViewLayoutInBlocks(ArrayList<BlockBean> blocks) {
@@ -466,6 +469,7 @@ public class Jx {
         if (activityHasFields) sb.append(EOL);
 
         sb.append(EOL);
+        String createEventCode = initializeLogicMethod();
         String layoutName = hasSetContentView ? setContentViewLayout : projectFileBean.fileName;
         String bindingName = ViewBindingBuilder.generateFileNameForLayout(layoutName);
         if (isFragment) {
@@ -546,15 +550,10 @@ public class Jx {
         }
 
         if (!isFragment) {
-            // Adds initializeLogic() call too, don't worry
-            sb.append(permissionManager.writePermission(buildConfig.g, buildConfig.a(projectFileBean.getActivityName()).c));
+            sb.append(permissionManager.writePermission(buildConfig.g, buildConfig.a(projectFileBean.getActivityName()).c, createEventCode));
         } else {
-            if (isViewBindingEnabled) {
-                // Binding mode has no `_view` variable in onCreateView (it declares
-                // `binding` instead) - pass the root from the binding.
-                sb.append("initializeLogic(_savedInstanceState, binding.getRoot());").append(EOL);
-            } else {
-                sb.append("initializeLogic(_savedInstanceState, _view);").append(EOL);
+            if (!createEventCode.isEmpty()) {
+                sb.append(createEventCode).append(EOL);
             }
             if (isViewBindingEnabled) {
                 sb.append("return binding.getRoot();").append(EOL);
@@ -570,7 +569,10 @@ public class Jx {
             sb.append("public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {").append(EOL);
             sb.append("super.onRequestPermissionsResult(requestCode, permissions, grantResults);").append(EOL);
             sb.append("if (requestCode == 1000) {").append(EOL);
-            sb.append("initializeLogic(null);").append(EOL);
+            if (!createEventCode.isEmpty()) {
+                sb.append("Bundle _savedInstanceState = null;").append(EOL);
+                sb.append(createEventCode).append(EOL);
+            }
             sb.append("}").append(EOL);
             sb.append("}").append(EOL);
         }
@@ -642,19 +644,6 @@ public class Jx {
         sb.append(EOL);
         sb.append("}").append(EOL);
         sb.append(EOL);
-        // The legacy "On activity create" duplicate body (initializeLogic_initializeLogic,
-        // emitted by initializeLogicMethod()) references _savedInstanceState (and _view for
-        // fragments) because it used to run inside initialize(Bundle). Pass them through so
-        // user-entered raw source in that body still resolves.
-        if (isFragment) {
-            sb.append("private void initializeLogic(Bundle _savedInstanceState, View _view) {").append(EOL);
-        } else {
-            sb.append("private void initializeLogic(Bundle _savedInstanceState) {").append(EOL);
-        }
-        if (!TextUtils.isEmpty(initializeLogicMethod())) {
-            sb.append(initializeLogicMethod()).append(EOL);
-        }
-        sb.append("}").append(EOL);
 
         String agusComponentsOnActivityResultCode = getBillingResponseCode(buildConfig.x);
         String onActivityResultLogic = activityResult();

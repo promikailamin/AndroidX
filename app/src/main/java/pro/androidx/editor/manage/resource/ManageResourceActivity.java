@@ -46,7 +46,6 @@ import pro.androidx.databinding.ManageFileBinding;
 import pro.androidx.databinding.ManageJavaItemHsBinding;
 import pro.androidx.utility.FilePathUtil;
 import pro.androidx.utility.FileResConfig;
-import pro.androidx.utility.ProjectLayoutSync;
 import pro.androidx.utility.FileUtil;
 import pro.androidx.utility.AndroidXUtil;
 import pro.androidx.utility.SvgUtils;
@@ -128,7 +127,6 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
         } else {
             new File(resPath, "layout").mkdirs();
         }
-        ProjectLayoutSync.syncActivityLayouts(numProj);
         temp = resPath;
         handleAdapter(temp);
         handleFab();
@@ -195,7 +193,9 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
     @Override
     public void onResume() {
         super.onResume();
-        binding.filesListRecyclerView.getAdapter().notifyDataSetChanged();
+        if (temp != null) {
+            handleAdapter(temp);
+        }
     }
 
     private void createNewDialog(boolean isFolder) {

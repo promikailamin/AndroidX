@@ -276,8 +276,7 @@ public class XmlEditorFragment extends qA {
         generator.setExcludeAppCompat(true);
         generator.a(eC.a(projectDataManager.d(xmlName)), projectDataManager.h(xmlName));
         String xml = generator.b();
-        ProjectLayoutSync.writeLayout(scId, xmlName, xml);
-        return xml;
+        return xml != null ? xml : "";
     }
 
     private boolean applyContent(boolean notifyUser) {
@@ -324,7 +323,9 @@ public class XmlEditorFragment extends qA {
             historyManager.a(filename, historyBean);
 
             jC.a(scId).c.put(filename, parsedLayout);
-            ProjectLayoutSync.writeLayout(scId, filename, content);
+            if (ProjectLayoutSync.layoutExists(scId, filename)) {
+                ProjectLayoutSync.writeLayout(scId, filename, content);
+            }
             appliedContent = content;
             if (notifyUser) {
                 AndroidXUtil.toast(Helper.getResString(R.string.common_word_saved));

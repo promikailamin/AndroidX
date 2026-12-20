@@ -71,6 +71,11 @@ public class PermissionManager {
     }
 
     public String writePermission(boolean isAppCompat, int var1) {
+        return writePermission(isAppCompat, var1, "");
+    }
+
+    public String writePermission(boolean isAppCompat, int var1, String onCreateCode) {
+        String inlineCreateCode = onCreateCode == null ? "" : onCreateCode;
         ArrayList<String> checkPerm = new ArrayList<>();
         ArrayList<String> addPerm = new ArrayList<>();
         StringBuilder permissionCode = new StringBuilder();
@@ -121,7 +126,7 @@ public class PermissionManager {
 
                 permissionCode.append("}, 1000);" + Jx.EOL +
                         "} else {" + Jx.EOL +
-                        "initializeLogic(_savedInstanceState);" + Jx.EOL +
+                        inlineCreateCode + Jx.EOL +
                         "}" + Jx.EOL);
             }
 
@@ -169,10 +174,10 @@ public class PermissionManager {
 
                 permissionCode.append("}, 1000);" + Jx.EOL +
                         "} else {" + Jx.EOL +
-                        "initializeLogic(_savedInstanceState);" + Jx.EOL +
+                        inlineCreateCode + Jx.EOL +
                         "}" + Jx.EOL +
                         "} else {" + Jx.EOL +
-                        "initializeLogic(_savedInstanceState);" + Jx.EOL +
+                        inlineCreateCode + Jx.EOL +
                         "}" + Jx.EOL);
             }
         }
@@ -180,7 +185,7 @@ public class PermissionManager {
         hasPermission = !checkPerm.isEmpty() || !addPerm.isEmpty();
 
         if (permissionCode.toString().trim().isEmpty()) {
-            return "initializeLogic(_savedInstanceState);" + Jx.EOL;
+            return inlineCreateCode + Jx.EOL;
         } else {
             return Jx.EOL + permissionCode;
         }

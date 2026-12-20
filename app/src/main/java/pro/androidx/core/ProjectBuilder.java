@@ -220,7 +220,8 @@ public class ProjectBuilder {
         File outputDirectory = new File(yq.javaFilesPath + File.separator + yq.packageName.replace(".", File.separator) + File.separator + "databinding");
         outputDirectory.mkdirs();
 
-        List<File> layouts = FileUtil.listFiles(yq.layoutFilesPath, "xml").stream()
+        File projectLayoutDir = new File(fpu.getPathResource(yq.sc_id), "layout");
+        List<File> layouts = FileUtil.listFiles(projectLayoutDir.getAbsolutePath(), "xml").stream()
                 .map(File::new)
                 .collect(Collectors.toList());
 

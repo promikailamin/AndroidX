@@ -21,7 +21,6 @@ import pro.androidx.editor.manage.block.makeblock.BlockMenu;
 import pro.androidx.util.Helper;
 import pro.androidx.utility.CustomVariableUtil;
 import pro.androidx.utility.FileUtil;
-import pro.androidx.utility.ProjectLayoutSync;
 
 public class DefaultExtraMenuBean {
 
@@ -112,19 +111,9 @@ public class DefaultExtraMenuBean {
             case "menu", "layout", "anim", "drawable" -> {
                 String path = getPath(sc_id, menuName);
                 title = "Select a " + menuName;
-                LinkedHashSet<String> uniqueItems = new LinkedHashSet<>(menus);
-                if (menuName.equals("layout")) {
-                    ProjectLayoutSync.syncActivityLayouts(sc_id);
-                    for (String name : jC.b(sc_id).e()) {
-                        if (name != null && !name.isEmpty()) {
-                            int dotIndex = name.indexOf(".xml");
-                            String clean = dotIndex >= 0 ? name.substring(0, dotIndex) : name;
-                            if (!clean.isEmpty()) {
-                                uniqueItems.add(clean);
-                            }
-                        }
-                    }
-                }
+                LinkedHashSet<String> uniqueItems = "layout".equals(menuName)
+                        ? new LinkedHashSet<>()
+                        : new LinkedHashSet<>(menus);
                 for (String file : FileUtil.listFiles(path, ".xml")) {
                     String clean = getFilename(file, ".xml");
                     if (clean != null && !clean.isEmpty()) {
