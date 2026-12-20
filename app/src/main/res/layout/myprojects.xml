@@ -4,7 +4,6 @@
     android:id="@+id/swipe_refresh"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
     android:transitionGroup="true">
 
     <RelativeLayout
@@ -16,7 +15,7 @@
             android:id="@+id/nested_scroll"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:fadingEdgeLength="24dp"
+            android:fadingEdgeLength="30dp"
             android:fillViewport="true"
             android:requiresFadingEdge="vertical">
 
@@ -44,10 +43,9 @@
                         android:id="@+id/title_container"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:layout_marginBottom="6dp"
-                        android:layout_marginStart="20dp"
-                        android:layout_marginEnd="12dp"
+                        android:layout_marginVertical="4dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="4dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
@@ -56,17 +54,15 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/common_word_projects"
-                            android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                            android:textColor="?attr/colorOnSurface" />
+                            android:textAppearance="?attr/textAppearanceTitleLargeEmphasized" />
 
                         <ImageView
                             android:id="@+id/icon_sort"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="@dimen/mtrl_min_touch_target_size"
+                            android:layout_height="@dimen/mtrl_min_touch_target_size"
                             android:background="?attr/selectableItemBackgroundBorderless"
                             android:scaleType="centerInside"
-                            app:srcCompat="@drawable/ic_mtrl_sort"
-                            app:tint="?attr/colorOnSurfaceVariant" />
+                            app:srcCompat="@drawable/ic_mtrl_sort" />
                     </LinearLayout>
 
                     <FrameLayout
@@ -75,16 +71,15 @@
                         android:layout_height="match_parent">
 
                         <com.google.android.material.progressindicator.CircularProgressIndicator
+                            style="@style/Widget.Material3Expressive.CircularProgressIndicator.Wavy"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_marginBottom="80dp"
                             android:indeterminate="true"
-                            app:indicatorColor="?attr/colorPrimary"
-                            app:indicatorSize="40dp"
-                            app:trackColor="?attr/colorSurfaceVariant"
-                            app:trackCornerRadius="4dp"
-                            app:trackThickness="4dp" />
+                            app:indicatorSize="64dp"
+                            app:waveAmplitude="2dp"
+                            app:wavelength="20dp" />
                     </FrameLayout>
 
                     <androidx.recyclerview.widget.RecyclerView
@@ -93,7 +88,6 @@
                         android:layout_height="match_parent"
                         android:clipToPadding="false"
                         android:nestedScrollingEnabled="true"
-                        android:paddingTop="4dp"
                         android:paddingBottom="96dp"
                         android:splitMotionEvents="false"
                         android:transitionGroup="true"

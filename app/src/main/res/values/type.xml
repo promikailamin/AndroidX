@@ -1,82 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Miuix (HyperOS) Typography Scale -->
 
-    <style name="TextAppearance.AndroidX.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
-        <item name="android:textSize">36sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">-0.02</item>
-    </style>
+    <style name="TextAppearance.AndroidX.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge" />
 
-    <style name="TextAppearance.AndroidX.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
-        <item name="android:textSize">32sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">-0.015</item>
-    </style>
+    <style name="TextAppearance.AndroidX.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium" />
 
-    <style name="TextAppearance.AndroidX.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
-        <item name="android:textSize">28sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">-0.01</item>
-    </style>
+    <style name="TextAppearance.AndroidX.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall" />
 
-    <style name="TextAppearance.AndroidX.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
-        <item name="android:textSize">30sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">-0.01</item>
-    </style>
+    <style name="TextAppearance.AndroidX.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge" />
 
-    <style name="TextAppearance.AndroidX.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="android:textSize">24sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
+    <style name="TextAppearance.AndroidX.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium" />
 
-    <style name="TextAppearance.AndroidX.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
-        <item name="android:textSize">20sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
+    <style name="TextAppearance.AndroidX.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall" />
 
-    <style name="TextAppearance.AndroidX.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textSize">18sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
+    <style name="TextAppearance.AndroidX.TitleLarge" parent="TextAppearance.Material3.TitleLarge" />
 
-    <style name="TextAppearance.AndroidX.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:textSize">16sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
+    <style name="TextAppearance.AndroidX.TitleMedium" parent="TextAppearance.Material3.TitleMedium" />
 
-    <style name="TextAppearance.AndroidX.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
-        <item name="android:textSize">14sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
+    <style name="TextAppearance.AndroidX.TitleSmall" parent="TextAppearance.Material3.TitleSmall" />
 
-    <style name="TextAppearance.AndroidX.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
-        <item name="android:textSize">16sp</item>
-        <item name="android:lineSpacingExtra">2dp</item>
-    </style>
+    <style name="TextAppearance.AndroidX.BodyLarge" parent="TextAppearance.Material3.BodyLarge" />
 
-    <style name="TextAppearance.AndroidX.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
-        <item name="android:textSize">14sp</item>
-        <item name="android:lineSpacingExtra">1.5dp</item>
-    </style>
+    <style name="TextAppearance.AndroidX.BodyMedium" parent="TextAppearance.Material3.BodyMedium" />
 
-    <style name="TextAppearance.AndroidX.BodySmall" parent="TextAppearance.Material3.BodySmall">
-        <item name="android:textSize">12sp</item>
-        <item name="android:lineSpacingExtra">1dp</item>
-    </style>
+    <style name="TextAppearance.AndroidX.BodySmall" parent="TextAppearance.Material3.BodySmall" />
 
-    <style name="TextAppearance.AndroidX.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
-        <item name="android:textSize">15sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
+    <style name="TextAppearance.AndroidX.LabelLarge" parent="TextAppearance.Material3.LabelLarge" />
 
-    <style name="TextAppearance.AndroidX.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
-        <item name="android:textSize">13sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
+    <style name="TextAppearance.AndroidX.LabelMedium" parent="TextAppearance.Material3.LabelMedium" />
 
-    <style name="TextAppearance.AndroidX.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
-        <item name="android:textSize">11sp</item>
-    </style>
+    <style name="TextAppearance.AndroidX.LabelSmall" parent="TextAppearance.Material3.LabelSmall" />
 </resources>
