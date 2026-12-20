@@ -27,7 +27,10 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled = true
+            // R8 takes several minutes and dominates CI build time. The release build is
+            // signed with the test key and only unshrunk classes are packaged (as with debug),
+            // so skip minification to keep pushes fast. Re-enable if APK size becomes critical.
+            minifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.debug
         }
