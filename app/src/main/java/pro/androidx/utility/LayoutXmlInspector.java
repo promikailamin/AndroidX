@@ -345,7 +345,7 @@ public final class LayoutXmlInspector {
     private static String toInjectAttributes(Map<String, String> attributes) {
         StringBuilder builder = new StringBuilder();
         for (Map.Entry<String, String> entry : attributes.entrySet()) {
-            if (!builder.isEmpty()) {
+            if (builder.length() > 0) {
                 builder.append('\n');
             }
             builder.append(entry.getKey())
