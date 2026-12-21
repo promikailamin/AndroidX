@@ -7,6 +7,9 @@ import static pro.androidx.build.BuildSettings.SETTING_ENABLE_LOGCAT;
 import static pro.androidx.build.BuildSettings.SETTING_JAVA_VERSION;
 import static pro.androidx.build.BuildSettings.SETTING_JAVA_VERSION_10;
 import static pro.androidx.build.BuildSettings.SETTING_JAVA_VERSION_11;
+import static pro.androidx.build.BuildSettings.SETTING_JAVA_VERSION_12;
+import static pro.androidx.build.BuildSettings.SETTING_JAVA_VERSION_13;
+import static pro.androidx.build.BuildSettings.SETTING_JAVA_VERSION_14;
 import static pro.androidx.build.BuildSettings.SETTING_JAVA_VERSION_1_7;
 import static pro.androidx.build.BuildSettings.SETTING_JAVA_VERSION_1_8;
 import static pro.androidx.build.BuildSettings.SETTING_JAVA_VERSION_1_9;
@@ -56,7 +59,7 @@ public class BuildSettingsBottomSheet extends BottomSheetDialogFragment {
     }
 
     public static String[] getAvailableJavaVersions() {
-        return new String[]{SETTING_JAVA_VERSION_1_7, SETTING_JAVA_VERSION_1_8, SETTING_JAVA_VERSION_1_9, SETTING_JAVA_VERSION_10, SETTING_JAVA_VERSION_11,};
+        return new String[]{SETTING_JAVA_VERSION_1_7, SETTING_JAVA_VERSION_1_8, SETTING_JAVA_VERSION_1_9, SETTING_JAVA_VERSION_10, SETTING_JAVA_VERSION_11, SETTING_JAVA_VERSION_12, SETTING_JAVA_VERSION_13, SETTING_JAVA_VERSION_14,};
     }
 
     public static void handleJavaVersionChange(String choice) {
